@@ -1,3 +1,7 @@
-#AI MASTERS BIG DATA AND DE 2026
-my repo
-дорожкин даниил
+# HW1 Service
+
+## Сборка и запуск
+
+```bash
+docker build --tag hw1 .
+docker run --publish 8080:8080 hw1
