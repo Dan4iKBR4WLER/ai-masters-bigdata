@@ -1,0 +1,76 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 380B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#2 DONE 17.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 16.69kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3 0.0s done
+#5 CACHED
+
+#6 [2/4] COPY requirements.txt /check/requirements.txt
+#6 DONE 0.0s
+
+#7 [3/4] RUN pip install --no-cache-dir -r /check/requirements.txt
+#7 1.576 Collecting boto3==1.36.3 (from -r /check/requirements.txt (line 1))
+#7 2.339   Downloading boto3-1.36.3-py3-none-any.whl.metadata (6.6 kB)
+#7 2.658 Collecting botocore==1.36.3 (from -r /check/requirements.txt (line 2))
+#7 2.861   Downloading botocore-1.36.3-py3-none-any.whl.metadata (5.7 kB)
+#7 3.026 Collecting jmespath==1.0.1 (from -r /check/requirements.txt (line 3))
+#7 3.163   Downloading jmespath-1.0.1-py3-none-any.whl.metadata (7.6 kB)
+#7 3.393 Collecting python-dateutil==2.9.0.post0 (from -r /check/requirements.txt (line 4))
+#7 3.529   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#7 3.678 Collecting six==1.17.0 (from -r /check/requirements.txt (line 5))
+#7 3.810   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#7 3.959 Collecting s3transfer==0.11.2 (from -r /check/requirements.txt (line 6))
+#7 4.099   Downloading s3transfer-0.11.2-py3-none-any.whl.metadata (1.7 kB)
+#7 4.258 Collecting urllib3==2.3.0 (from -r /check/requirements.txt (line 7))
+#7 4.434   Downloading urllib3-2.3.0-py3-none-any.whl.metadata (6.5 kB)
+#7 4.647 Collecting pyarrow==19.0.0 (from -r /check/requirements.txt (line 8))
+#7 4.781   Downloading pyarrow-19.0.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (3.3 kB)
+#7 4.976 Collecting redis==5.2.1 (from -r /check/requirements.txt (line 9))
+#7 5.118   Downloading redis-5.2.1-py3-none-any.whl.metadata (9.1 kB)
+#7 5.390 Downloading boto3-1.36.3-py3-none-any.whl (139 kB)
+#7 5.628 Downloading botocore-1.36.3-py3-none-any.whl (13.3 MB)
+#7 7.360    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 8.3 MB/s eta 0:00:00
+#7 7.581 Downloading jmespath-1.0.1-py3-none-any.whl (20 kB)
+#7 7.718 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#7 7.862 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#7 8.004 Downloading s3transfer-0.11.2-py3-none-any.whl (84 kB)
+#7 8.147 Downloading urllib3-2.3.0-py3-none-any.whl (128 kB)
+#7 8.307 Downloading pyarrow-19.0.0-cp312-cp312-manylinux_2_28_aarch64.whl (40.5 MB)
+#7 11.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.5/40.5 MB 11.0 MB/s eta 0:00:00
+#7 12.14 Downloading redis-5.2.1-py3-none-any.whl (261 kB)
+#7 12.21 Installing collected packages: urllib3, six, redis, pyarrow, jmespath, python-dateutil, botocore, s3transfer, boto3
+#7 13.26 Successfully installed boto3-1.36.3 botocore-1.36.3 jmespath-1.0.1 pyarrow-19.0.0 python-dateutil-2.9.0.post0 redis-5.2.1 s3transfer-0.11.2 six-1.17.0 urllib3-2.3.0
+#7 13.26 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#7 13.99 
+#7 13.99 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#7 13.99 [notice] To update, run: pip install --upgrade pip
+#7 DONE 14.2s
+
+#8 [4/4] COPY observe.py /check/observe.py
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 2.8s done
+#9 exporting manifest sha256:12c77f2ee4e36d3a9b4857f6f0109c109977f0f29958dd27746a8271d210ae8e done
+#9 exporting config sha256:42e40dc42cad53c75f344a2f29b04993372199e7b856d43d07f2d2c25fe53b05 done
+#9 exporting attestation manifest sha256:4bec772c6a34321a7017bd90accae947f98cae86d5f9df96845c5935562a33ab done
+#9 exporting manifest list sha256:10de7f62ff9781b064c20e29c552cdcdd9d2955374381bf81c4c275d3126634a done
+#9 naming to moby-dangling@sha256:10de7f62ff9781b064c20e29c552cdcdd9d2955374381bf81c4c275d3126634a done
+#9 unpacking to moby-dangling@sha256:10de7f62ff9781b064c20e29c552cdcdd9d2955374381bf81c4c275d3126634a
+#9 unpacking to moby-dangling@sha256:10de7f62ff9781b064c20e29c552cdcdd9d2955374381bf81c4c275d3126634a 0.7s done
+#9 DONE 3.5s

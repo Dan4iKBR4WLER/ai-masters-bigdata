@@ -1,0 +1,898 @@
+time="2026-11-16T14:29:36+03:00" level=warning msg="/Users/Daniil/Downloads/ai-masters-bigdata/hw2/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+redis-1  | 1:C 16 Nov 2026 11:27:56.940 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1  | 1:C 16 Nov 2026 11:27:56.940 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1  | 1:C 16 Nov 2026 11:27:56.940 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis-1  | 1:M 16 Nov 2026 11:27:56.940 * monotonic clock: POSIX clock_gettime
+redis-1  | 1:M 16 Nov 2026 11:27:56.941 * Running mode=standalone, port=6379.
+redis-1  | 1:M 16 Nov 2026 11:27:56.941 * Server initialized
+redis-1  | 1:M 16 Nov 2026 11:27:56.941 * Ready to accept connections tcp
+airflow-init-1  | 
+airflow-init-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-init-1  | DB: postgresql+psycopg2://airflow:***@postgres:5432/airflow
+airflow-init-1  | Performing upgrade to the metadata database postgresql+psycopg2://airflow:***@postgres:5432/airflow
+airflow-init-1  | [2026-11-16T11:28:11.662+0000] {migration.py:207} INFO - Context impl PostgresqlImpl.
+airflow-init-1  | [2026-11-16T11:28:11.662+0000] {migration.py:210} INFO - Will assume transactional DDL.
+airflow-init-1  | [2026-11-16T11:28:11.663+0000] {migration.py:207} INFO - Context impl PostgresqlImpl.
+airflow-init-1  | [2026-11-16T11:28:11.663+0000] {migration.py:210} INFO - Will assume transactional DDL.
+airflow-init-1  | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+airflow-init-1  | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+airflow-init-1  | INFO  [alembic.runtime.migration] Running stamp_revision  -> 5f2621c13b39
+airflow-init-1  | Database migrating done!
+airflow-init-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-init-1  | /home/airflow/.local/lib/python3.12/site-packages/flask_limiter/extension.py:333 UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+airflow-init-1  | [2026-11-16T11:28:13.184+0000] {override.py:1508} INFO - Inserted Role: Admin
+airflow-init-1  | [2026-11-16T11:28:13.186+0000] {override.py:965} WARNING - No user yet created, use flask fab command to do it.
+airflow-init-1  | [2026-11-16T11:28:13.198+0000] {override.py:1912} INFO - Created Permission View: can edit on Passwords
+airflow-init-1  | [2026-11-16T11:28:13.200+0000] {override.py:1963} INFO - Added Permission can edit on Passwords to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.201+0000] {override.py:1912} INFO - Created Permission View: can read on Passwords
+airflow-init-1  | [2026-11-16T11:28:13.202+0000] {override.py:1963} INFO - Added Permission can read on Passwords to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.206+0000] {override.py:1912} INFO - Created Permission View: can edit on My Password
+airflow-init-1  | [2026-11-16T11:28:13.207+0000] {override.py:1963} INFO - Added Permission can edit on My Password to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.208+0000] {override.py:1912} INFO - Created Permission View: can read on My Password
+airflow-init-1  | [2026-11-16T11:28:13.209+0000] {override.py:1963} INFO - Added Permission can read on My Password to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.212+0000] {override.py:1912} INFO - Created Permission View: can edit on My Profile
+airflow-init-1  | [2026-11-16T11:28:13.213+0000] {override.py:1963} INFO - Added Permission can edit on My Profile to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.215+0000] {override.py:1912} INFO - Created Permission View: can read on My Profile
+airflow-init-1  | [2026-11-16T11:28:13.216+0000] {override.py:1963} INFO - Added Permission can read on My Profile to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.225+0000] {override.py:1912} INFO - Created Permission View: can create on Users
+airflow-init-1  | [2026-11-16T11:28:13.226+0000] {override.py:1963} INFO - Added Permission can create on Users to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.228+0000] {override.py:1912} INFO - Created Permission View: can read on Users
+airflow-init-1  | [2026-11-16T11:28:13.229+0000] {override.py:1963} INFO - Added Permission can read on Users to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.230+0000] {override.py:1912} INFO - Created Permission View: can edit on Users
+airflow-init-1  | [2026-11-16T11:28:13.231+0000] {override.py:1963} INFO - Added Permission can edit on Users to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.232+0000] {override.py:1912} INFO - Created Permission View: can delete on Users
+airflow-init-1  | [2026-11-16T11:28:13.233+0000] {override.py:1963} INFO - Added Permission can delete on Users to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.236+0000] {override.py:1912} INFO - Created Permission View: menu access on List Users
+airflow-init-1  | [2026-11-16T11:28:13.237+0000] {override.py:1963} INFO - Added Permission menu access on List Users to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.239+0000] {override.py:1912} INFO - Created Permission View: menu access on Security
+airflow-init-1  | [2026-11-16T11:28:13.240+0000] {override.py:1963} INFO - Added Permission menu access on Security to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.248+0000] {override.py:1912} INFO - Created Permission View: can create on Roles
+airflow-init-1  | [2026-11-16T11:28:13.249+0000] {override.py:1963} INFO - Added Permission can create on Roles to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.251+0000] {override.py:1912} INFO - Created Permission View: can read on Roles
+airflow-init-1  | [2026-11-16T11:28:13.252+0000] {override.py:1963} INFO - Added Permission can read on Roles to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.253+0000] {override.py:1912} INFO - Created Permission View: can edit on Roles
+airflow-init-1  | [2026-11-16T11:28:13.254+0000] {override.py:1963} INFO - Added Permission can edit on Roles to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.255+0000] {override.py:1912} INFO - Created Permission View: can delete on Roles
+airflow-init-1  | [2026-11-16T11:28:13.256+0000] {override.py:1963} INFO - Added Permission can delete on Roles to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.259+0000] {override.py:1912} INFO - Created Permission View: menu access on List Roles
+airflow-init-1  | [2026-11-16T11:28:13.261+0000] {override.py:1963} INFO - Added Permission menu access on List Roles to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.265+0000] {override.py:1912} INFO - Created Permission View: can read on User Stats Chart
+airflow-init-1  | [2026-11-16T11:28:13.266+0000] {override.py:1963} INFO - Added Permission can read on User Stats Chart to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.268+0000] {override.py:1912} INFO - Created Permission View: menu access on User's Statistics
+airflow-init-1  | [2026-11-16T11:28:13.269+0000] {override.py:1963} INFO - Added Permission menu access on User's Statistics to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.278+0000] {override.py:1912} INFO - Created Permission View: can read on Permissions
+airflow-init-1  | [2026-11-16T11:28:13.279+0000] {override.py:1963} INFO - Added Permission can read on Permissions to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.282+0000] {override.py:1912} INFO - Created Permission View: menu access on Actions
+airflow-init-1  | [2026-11-16T11:28:13.283+0000] {override.py:1963} INFO - Added Permission menu access on Actions to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.291+0000] {override.py:1912} INFO - Created Permission View: can read on View Menus
+airflow-init-1  | [2026-11-16T11:28:13.292+0000] {override.py:1963} INFO - Added Permission can read on View Menus to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.295+0000] {override.py:1912} INFO - Created Permission View: menu access on Resources
+airflow-init-1  | [2026-11-16T11:28:13.296+0000] {override.py:1963} INFO - Added Permission menu access on Resources to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.304+0000] {override.py:1912} INFO - Created Permission View: can read on Permission Views
+airflow-init-1  | [2026-11-16T11:28:13.305+0000] {override.py:1963} INFO - Added Permission can read on Permission Views to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.307+0000] {override.py:1912} INFO - Created Permission View: menu access on Permission Pairs
+airflow-init-1  | [2026-11-16T11:28:13.308+0000] {override.py:1963} INFO - Added Permission menu access on Permission Pairs to role Admin
+airflow-init-1  | [2026-11-16T11:28:13.668+0000] {override.py:1597} INFO - Added user airflow
+airflow-init-1  | User "airflow" created with role "Admin"
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22218 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22559 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22626 SyntaxWarning: invalid escape sequence '\d'
+postgres-1           | The files belonging to this database system will be owned by user "postgres".
+postgres-1           | This user must also own the server process.
+postgres-1           | 
+postgres-1           | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1           | The default database encoding has accordingly been set to "UTF8".
+postgres-1           | The default text search configuration will be set to "english".
+postgres-1           | 
+postgres-1           | Data page checksums are disabled.
+spark-worker-1       | /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+spark-worker-1       | Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+spark-worker-1       | 26/11/16 11:28:07 INFO Worker: Started daemon with process name: 1@91f76f810b26
+spark-worker-1       | 26/11/16 11:28:07 INFO SignalUtils: Registering signal handler for TERM
+spark-worker-1       | 26/11/16 11:28:07 INFO SignalUtils: Registering signal handler for HUP
+spark-worker-1       | 26/11/16 11:28:07 INFO SignalUtils: Registering signal handler for INT
+spark-worker-1       | 26/11/16 11:28:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+spark-worker-1       | 26/11/16 11:28:08 INFO SecurityManager: Changing view acls to: root
+spark-worker-1       | 26/11/16 11:28:08 INFO SecurityManager: Changing modify acls to: root
+spark-worker-1       | 26/11/16 11:28:08 INFO SecurityManager: Changing view acls groups to: 
+spark-worker-1       | 26/11/16 11:28:08 INFO SecurityManager: Changing modify acls groups to: 
+spark-worker-1       | 26/11/16 11:28:08 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-worker-1       | 26/11/16 11:28:08 INFO Utils: Successfully started service 'sparkWorker' on port 39921.
+spark-worker-1       | 26/11/16 11:28:08 INFO Worker: Worker decommissioning not enabled.
+spark-worker-1       | 26/11/16 11:28:08 INFO Worker: Starting Spark worker 172.18.0.7:39921 with 14 cores, 6.7 GiB RAM
+postgres-1           | 
+postgres-1           | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1           | creating subdirectories ... ok
+postgres-1           | selecting dynamic shared memory implementation ... posix
+spark-worker-1       | 26/11/16 11:28:08 INFO Worker: Running Spark version 3.5.4
+spark-worker-1       | 26/11/16 11:28:08 INFO Worker: Spark home: /usr/local/lib/python3.12/site-packages/pyspark
+spark-worker-1       | 26/11/16 11:28:08 INFO ResourceUtils: ==============================================================
+spark-worker-1       | 26/11/16 11:28:08 INFO ResourceUtils: No custom resources configured for spark.worker.
+spark-worker-1       | 26/11/16 11:28:08 INFO ResourceUtils: ==============================================================
+spark-worker-1       | 26/11/16 11:28:08 INFO JettyUtils: Start Jetty 0.0.0.0:8081 for WorkerUI
+spark-worker-1       | 26/11/16 11:28:08 INFO Utils: Successfully started service 'WorkerUI' on port 8081.
+spark-worker-1       | 26/11/16 11:28:08 INFO WorkerWebUI: Bound WorkerWebUI to 0.0.0.0, and started at http://91f76f810b26:8081
+spark-worker-1       | 26/11/16 11:28:08 INFO Worker: Connecting to master spark-master:7077...
+spark-worker-1       | 26/11/16 11:28:08 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.3:7077 after 11 ms (0 ms spent in bootstraps)
+spark-worker-1       | 26/11/16 11:28:08 INFO Worker: Successfully registered with master spark://spark-master:7077
+spark-worker-1       | 26/11/16 11:29:14 INFO Worker: Asked to launch executor app-20261116112914-0000/0 for online_retail_features
+spark-worker-1       | 26/11/16 11:29:14 INFO SecurityManager: Changing view acls to: root
+spark-worker-1       | 26/11/16 11:29:14 INFO SecurityManager: Changing modify acls to: root
+spark-worker-1       | 26/11/16 11:29:14 INFO SecurityManager: Changing view acls groups to: 
+spark-worker-1       | 26/11/16 11:29:14 INFO SecurityManager: Changing modify acls groups to: 
+spark-worker-1       | 26/11/16 11:29:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+postgres-1           | selecting default max_connections ... 100
+postgres-1           | selecting default shared_buffers ... 128MB
+spark-worker-1       | 26/11/16 11:29:14 INFO ExecutorRunner: Launch command: "/opt/java/openjdk/bin/java" "-cp" "/usr/local/lib/python3.12/site-packages/pyspark/conf:/usr/local/lib/python3.12/site-packages/pyspark/jars/*" "-Xmx1024M" "-Dspark.driver.port=39141" "-Djava.net.preferIPv6Addresses=false" "-XX:+IgnoreUnrecognizedVMOptions" "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED" "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" "--add-opens=java.base/java.io=ALL-UNNAMED" "--add-opens=java.base/java.net=ALL-UNNAMED" "--add-opens=java.base/java.nio=ALL-UNNAMED" "--add-opens=java.base/java.util=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED" "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED" "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED" "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED" "--add-opens=java.base/sun.security.action=ALL-UNNAMED" "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED" "--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED" "-Djdk.reflect.useDirectMethodHandle=false" "org.apache.spark.executor.CoarseGrainedExecutorBackend" "--driver-url" "spark://CoarseGrainedScheduler@9e18be317ecd:39141" "--executor-id" "0" "--hostname" "172.18.0.7" "--cores" "14" "--app-id" "app-20261116112914-0000" "--worker-url" "spark://Worker@172.18.0.7:39921" "--resourceProfileId" "0"
+spark-worker-1       | 26/11/16 11:29:19 INFO Worker: Asked to kill executor app-20261116112914-0000/0
+spark-worker-1       | 26/11/16 11:29:19 INFO ExecutorRunner: Runner thread for executor app-20261116112914-0000/0 interrupted
+spark-worker-1       | 26/11/16 11:29:19 INFO ExecutorRunner: Killing process!
+spark-worker-1       | 26/11/16 11:29:19 INFO Worker: Executor app-20261116112914-0000/0 finished with state KILLED exitStatus 0
+spark-worker-1       | 26/11/16 11:29:19 INFO ExternalShuffleBlockResolver: Clean up non-shuffle and non-RDD files associated with the finished executor 0
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22671 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22722 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23061 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23128 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23173 SyntaxWarning: invalid escape sequence '\d'
+postgres-1           | selecting default time zone ... Etc/UTC
+postgres-1           | creating configuration files ... ok
+postgres-1           | running bootstrap script ... ok
+postgres-1           | performing post-bootstrap initialization ... ok
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23224 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23511 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23567 SyntaxWarning: invalid escape sequence '\d'
+spark-worker-1       | 26/11/16 11:29:19 INFO ExternalShuffleBlockResolver: Executor is not registered (appId=app-20261116112914-0000, execId=0)
+spark-worker-1       | 26/11/16 11:29:19 INFO ExternalShuffleBlockResolver: Application app-20261116112914-0000 removed, cleanupLocalDirs = true
+spark-worker-1       | 26/11/16 11:29:19 INFO Worker: Cleaning up local directories for application app-20261116112914-0000
+spark-worker-1       | 26/11/16 11:29:28 INFO Worker: Asked to launch executor app-20261116112928-0001/0 for online_retail_features
+spark-worker-1       | 26/11/16 11:29:28 INFO SecurityManager: Changing view acls to: root
+spark-worker-1       | 26/11/16 11:29:28 INFO SecurityManager: Changing modify acls to: root
+spark-worker-1       | 26/11/16 11:29:28 INFO SecurityManager: Changing view acls groups to: 
+spark-worker-1       | 26/11/16 11:29:28 INFO SecurityManager: Changing modify acls groups to: 
+spark-worker-1       | 26/11/16 11:29:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+airflow-scheduler-1  | 
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-scheduler-1  |   ____________       _____________
+airflow-scheduler-1  |  ____    |__( )_________  __/__  /________      __
+airflow-scheduler-1  | ____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+airflow-scheduler-1  | ___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+airflow-scheduler-1  |  _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+airflow-scheduler-1  | [2026-11-16T11:28:20.331+0000] {executor_loader.py:258} INFO - Loaded executor: LocalExecutor
+airflow-scheduler-1  | [2026-11-16 11:28:20 +0000] [30] [INFO] Starting gunicorn 23.0.0
+airflow-scheduler-1  | [2026-11-16 11:28:20 +0000] [30] [INFO] Listening at: http://[::]:8793 (30)
+airflow-scheduler-1  | [2026-11-16 11:28:20 +0000] [30] [INFO] Using worker: sync
+airflow-scheduler-1  | [2026-11-16 11:28:20 +0000] [32] [INFO] Booting worker with pid: 32
+airflow-scheduler-1  | [2026-11-16T11:28:20.384+0000] {scheduler_job_runner.py:950} INFO - Starting the scheduler
+postgres-1           | syncing data to disk ... ok
+postgres-1           | 
+postgres-1           | 
+postgres-1           | Success. You can now start the database server using:
+postgres-1           | 
+airflow-scheduler-1  | [2026-11-16T11:28:20.389+0000] {scheduler_job_runner.py:957} INFO - Processing each file at most -1 times
+airflow-scheduler-1  | [2026-11-16T11:28:20.474+0000] {manager.py:174} INFO - Launched DagFileProcessorManager with pid: 168
+airflow-scheduler-1  | [2026-11-16T11:28:20.475+0000] {scheduler_job_runner.py:1949} INFO - Adopting or resetting orphaned tasks for active dag runs
+airflow-scheduler-1  | [2026-11-16T11:28:20.480+0000] {settings.py:63} INFO - Configured default timezone UTC
+airflow-scheduler-1  | [2026-11-16 11:28:20 +0000] [172] [INFO] Booting worker with pid: 172
+airflow-scheduler-1  | 127.0.0.1 - - [16/Nov/2026 11:28:24] "GET /health HTTP/1.1" 200 -
+airflow-scheduler-1  | 127.0.0.1 - - [16/Nov/2026 11:28:34] "GET /health HTTP/1.1" 200 -
+airflow-scheduler-1  | [2026-11-16T11:28:37.670+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.setup_conn course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23968 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:24018 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:25343 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:25398 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:25434 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:25485 SyntaxWarning: invalid escape sequence '\d'
+airflow-scheduler-1  | [2026-11-16T11:28:37.670+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-scheduler-1  | [2026-11-16T11:28:37.670+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.setup_conn course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:28:37.671+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.setup_conn course_check_b12862ed46d846a592de87b38682d742 [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | [2026-11-16T11:28:37.671+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='setup_conn', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1) to LocalExecutor with priority 5 and queue default
+airflow-scheduler-1  | [2026-11-16T11:28:37.671+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'setup_conn', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:28:37.673+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'setup_conn', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=41) is multi-threaded, use of fork() may lead to deadlocks in the child.
+postgres-1           |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1           | 
+postgres-1           | initdb: warning: enabling "trust" authentication for local connections
+airflow-scheduler-1  | [2026-11-16T11:28:37.698+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-scheduler-1  | [2026-11-16T11:28:37.792+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.setup_conn course_check_b12862ed46d846a592de87b38682d742 [queued]> on host 9e18be317ecd
+airflow-scheduler-1  | [2026-11-16T11:28:38.730+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.get_dataset course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:28:38.730+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-scheduler-1  | [2026-11-16T11:28:38.730+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.get_dataset course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:26723 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:26779 SyntaxWarning: invalid escape sequence '\d'
+airflow-scheduler-1  | [2026-11-16T11:28:38.731+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.get_dataset course_check_b12862ed46d846a592de87b38682d742 [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | [2026-11-16T11:28:38.732+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='get_dataset', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1) to LocalExecutor with priority 4 and queue default
+airflow-scheduler-1  | [2026-11-16T11:28:38.732+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'get_dataset', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:28:38.733+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='setup_conn', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1)
+seaweedfs-1          | I1116 11:27:57.148616 master.go:400 current: 172.18.0.5:9333 peers:
+seaweedfs-1          | I1116 11:27:57.148680 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+seaweedfs-1          | I1116 11:27:57.148758 master.go:400 current: 172.18.0.5:9333 peers:
+seaweedfs-1          | I1116 11:27:57.148818 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+seaweedfs-1          | I1116 11:27:57.149105 master_server.go:161 Volume Size Limit is 1024 MB
+seaweedfs-1          | I1116 11:27:57.149205 collector.go:84 Reporting anonymous cluster statistics to https://telemetry.seaweedfs.com/api/collect every 24h0m0s once 10 GiB are stored, use -telemetry=false to opt out
+seaweedfs-1          | I1116 11:27:57.149519 master.go:209 Start Seaweed Master 30GB 4.48 530be3e37 at 172.18.0.5:9333
+airflow-scheduler-1  | [2026-11-16T11:28:38.733+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'get_dataset', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:28:38.737+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=setup_conn, run_id=course_check_b12862ed46d846a592de87b38682d742, map_index=-1, run_start_date=2026-11-16 11:28:37.823083+00:00, run_end_date=2026-11-16 11:28:37.923332+00:00, run_duration=0.100249, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=2, pool=default_pool, queue=default, priority_weight=5, operator=PythonOperator, queued_dttm=2026-11-16 11:28:37.670789+00:00, queued_by_job_id=1, pid=198
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=44) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | [2026-11-16T11:28:38.753+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-scheduler-1  | [2026-11-16T11:28:38.832+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.get_dataset course_check_b12862ed46d846a592de87b38682d742 [queued]> on host 9e18be317ecd
+airflow-scheduler-1  | [2026-11-16T11:28:39.799+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.put_dataset course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:28:39.799+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-scheduler-1  | [2026-11-16T11:28:39.799+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.put_dataset course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:28:39.800+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.put_dataset course_check_b12862ed46d846a592de87b38682d742 [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | [2026-11-16T11:28:39.800+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='put_dataset', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1) to LocalExecutor with priority 3 and queue default
+airflow-scheduler-1  | [2026-11-16T11:28:39.801+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'put_dataset', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:28:39.802+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='get_dataset', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1)
+airflow-scheduler-1  | [2026-11-16T11:28:39.802+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'put_dataset', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:28:39.804+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=get_dataset, run_id=course_check_b12862ed46d846a592de87b38682d742, map_index=-1, run_start_date=2026-11-16 11:28:38.860095+00:00, run_end_date=2026-11-16 11:28:38.939012+00:00, run_duration=0.078917, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=3, pool=default_pool, queue=default, priority_weight=4, operator=PythonOperator, queued_dttm=2026-11-16 11:28:38.731170+00:00, queued_by_job_id=1, pid=201
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=46) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | [2026-11-16T11:28:39.824+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-scheduler-1  | [2026-11-16T11:28:39.900+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.put_dataset course_check_b12862ed46d846a592de87b38682d742 [queued]> on host 9e18be317ecd
+airflow-scheduler-1  | [2026-11-16T11:28:40.546+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:27121 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:27177 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:27461 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:27517 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28053 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28109 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:27:57.150039 volume_grpc_client_to_master.go:98 checkWithMaster 172.18.0.5:9333: get master 172.18.0.5:9333 configuration: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-master-grpc-19333.sock: connect: no such file or directory"
+seaweedfs-1          | I1116 11:27:57.152674 raft_server.go:145 Starting RaftServer with 172.18.0.5:9333
+seaweedfs-1          | I1116 11:27:57.168940 raft_server.go:231 current cluster leader: 
+seaweedfs-1          | I1116 11:27:57.168960 master_server.go:291 [172.18.0.5:9333.19333]  - is the leader.
+seaweedfs-1          | I1116 11:27:57.169408 master.go:279 Start Seaweed Master 30GB 4.48 530be3e37 grpc server at 172.18.0.5:19333
+seaweedfs-1          | I1116 11:27:57.170052 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-master-grpc-19333.sock
+seaweedfs-1          | I1116 11:27:57.170101 master.go:300 bootstrap check in 1.72808187s (peer index 0 of 1)
+seaweedfs-1          | I1116 11:27:57.170868 masterclient.go:271 .master masterClient failed to receive from 172.18.0.5:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1          | I1116 11:27:58.149843 filer.go:370 Initialized credential manager: filer_etc
+postgres-1           | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1           | waiting for server to start....2026-11-16 11:27:57.240 UTC [47] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+spark-master-1       | /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+spark-master-1       | Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+spark-master-1       | 26/11/16 11:27:57 INFO Master: Started daemon with process name: 1@0a923756eb88
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28536 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28592 SyntaxWarning: invalid escape sequence '\d'
+postgres-1           | 2026-11-16 11:27:57.240 UTC [47] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1           | 2026-11-16 11:27:57.243 UTC [50] LOG:  database system was shut down at 2026-11-16 11:27:57 UTC
+postgres-1           | 2026-11-16 11:27:57.246 UTC [47] LOG:  database system is ready to accept connections
+spark-worker-1       | 26/11/16 11:29:28 INFO ExecutorRunner: Launch command: "/opt/java/openjdk/bin/java" "-cp" "/usr/local/lib/python3.12/site-packages/pyspark/conf:/usr/local/lib/python3.12/site-packages/pyspark/jars/*" "-Xmx1024M" "-Dspark.driver.port=40619" "-Djava.net.preferIPv6Addresses=false" "-XX:+IgnoreUnrecognizedVMOptions" "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED" "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" "--add-opens=java.base/java.io=ALL-UNNAMED" "--add-opens=java.base/java.net=ALL-UNNAMED" "--add-opens=java.base/java.nio=ALL-UNNAMED" "--add-opens=java.base/java.util=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED" "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED" "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED" "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED" "--add-opens=java.base/sun.security.action=ALL-UNNAMED" "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED" "--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED" "-Djdk.reflect.useDirectMethodHandle=false" "org.apache.spark.executor.CoarseGrainedExecutorBackend" "--driver-url" "spark://CoarseGrainedScheduler@9e18be317ecd:40619" "--executor-id" "0" "--hostname" "172.18.0.7" "--cores" "14" "--app-id" "app-20261116112928-0001" "--worker-url" "spark://Worker@172.18.0.7:39921" "--resourceProfileId" "0"
+spark-worker-1       | 26/11/16 11:29:33 INFO Worker: Asked to kill executor app-20261116112928-0001/0
+spark-worker-1       | 26/11/16 11:29:33 INFO ExecutorRunner: Runner thread for executor app-20261116112928-0001/0 interrupted
+spark-worker-1       | 26/11/16 11:29:33 INFO ExecutorRunner: Killing process!
+spark-master-1       | 26/11/16 11:27:57 INFO SignalUtils: Registering signal handler for TERM
+spark-master-1       | 26/11/16 11:27:57 INFO SignalUtils: Registering signal handler for HUP
+spark-master-1       | 26/11/16 11:27:57 INFO SignalUtils: Registering signal handler for INT
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.features_engineering course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:28:40.546+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-scheduler-1  | [2026-11-16T11:28:40.546+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+postgres-1           |  done
+postgres-1           | server started
+postgres-1           | CREATE DATABASE
+seaweedfs-1          | W1116 11:27:58.150247 filer_server.go:227 skipping default store dir in /data/filerldb2
+seaweedfs-1          | I1116 11:27:58.150422 filer_server.go:233 max_file_name_length 255
+seaweedfs-1          | I1116 11:27:58.158721 leveldb2_store.go:43 filer store leveldb2 dir: /data/filerldb2
+seaweedfs-1          | I1116 11:27:58.158740 file_util.go:29 Folder /data/filerldb2 Permission: -rwxr-xr-x
+seaweedfs-1          | I1116 11:27:58.159139 masterclient.go:271 .filer masterClient failed to receive from 172.18.0.5:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+spark-master-1       | 26/11/16 11:27:57 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+spark-master-1       | 26/11/16 11:27:57 INFO SecurityManager: Changing view acls to: root
+spark-master-1       | 26/11/16 11:27:57 INFO SecurityManager: Changing modify acls to: root
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28932 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28982 SyntaxWarning: invalid escape sequence '\d'
+spark-worker-1       | 26/11/16 11:29:33 INFO Worker: Executor app-20261116112928-0001/0 finished with state KILLED exitStatus 143
+spark-worker-1       | 26/11/16 11:29:33 INFO ExternalShuffleBlockResolver: Clean up non-shuffle and non-RDD files associated with the finished executor 0
+spark-worker-1       | 26/11/16 11:29:33 INFO ExternalShuffleBlockResolver: Executor is not registered (appId=app-20261116112928-0001, execId=0)
+spark-worker-1       | 26/11/16 11:29:33 INFO ExternalShuffleBlockResolver: Application app-20261116112928-0001 removed, cleanupLocalDirs = true
+postgres-1           | 
+postgres-1           | 
+postgres-1           | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1           | 
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.features_engineering course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:28:40.547+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.features_engineering course_check_b12862ed46d846a592de87b38682d742 [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | [2026-11-16T11:28:40.547+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='features_engineering', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1) to LocalExecutor with priority 2 and queue default
+airflow-scheduler-1  | [2026-11-16T11:28:40.547+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'features_engineering', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:30727 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:30783 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:31296 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:31344 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:31617 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:31673 SyntaxWarning: invalid escape sequence '\d'
+spark-master-1       | 26/11/16 11:27:57 INFO SecurityManager: Changing view acls groups to: 
+spark-master-1       | 26/11/16 11:27:57 INFO SecurityManager: Changing modify acls groups to: 
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32120 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32176 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32339 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:27:58.171259 masterclient.go:617 .master masterClient reconnection attempt #1
+seaweedfs-1          | I1116 11:27:58.171886 masterclient.go:271 .master masterClient failed to receive from 172.18.0.5:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1          | I1116 11:27:58.176890 filer.go:224 create filer.store.id to -1714125961
+seaweedfs-1          | I1116 11:27:58.176909 configuration.go:29 configured filer store to leveldb2
+seaweedfs-1          | I1116 11:27:58.177013 filer_server_tus_session.go:637 TUS session cleanup started with interval 1h0m0s
+seaweedfs-1          | I1116 11:27:58.898741 masterclient.go:650 No existing leader found!
+seaweedfs-1          | I1116 11:27:58.898781 raft_server.go:311 Initializing new cluster
+airflow-scheduler-1  | [2026-11-16T11:28:40.548+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='put_dataset', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1)
+airflow-scheduler-1  | [2026-11-16T11:28:40.548+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'features_engineering', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:28:40.550+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=put_dataset, run_id=course_check_b12862ed46d846a592de87b38682d742, map_index=-1, run_start_date=2026-11-16 11:28:39.929883+00:00, run_end_date=2026-11-16 11:28:40.395969+00:00, run_duration=0.466086, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=4, pool=default_pool, queue=default, priority_weight=3, operator=PythonOperator, queued_dttm=2026-11-16 11:28:39.800108+00:00, queued_by_job_id=1, pid=204
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=50) is multi-threaded, use of fork() may lead to deadlocks in the child.
+seaweedfs-1          | I1116 11:27:58.898905 master_server.go:256 leader change event:  => 172.18.0.5:9333.19333
+seaweedfs-1          | I1116 11:27:58.898954 master_server.go:259 [172.18.0.5:9333.19333] 172.18.0.5:9333.19333 becomes leader.
+seaweedfs-1          | I1116 11:27:58.903370 cluster_commands.go:40 TopologyId generated and applied on leader: 63b46750-5ea3-44e6-86df-b5f8e582d589
+seaweedfs-1          | I1116 11:27:58.903415 raft_common.go:60 TopologyId generated: 63b46750-5ea3-44e6-86df-b5f8e582d589
+seaweedfs-1          | I1116 11:27:58.907283 master_server.go:359 snapshot taken to persist TopologyId 63b46750-5ea3-44e6-86df-b5f8e582d589
+seaweedfs-1          | I1116 11:27:58.942533 volume_grpc_client_to_master.go:107 Volume server start with seed master nodes: [172.18.0.5:9333]
+seaweedfs-1          | I1116 11:27:58.942712 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-volume-grpc-18080.sock
+seaweedfs-1          | I1116 11:27:58.942724 volume.go:626 Start Seaweed volume server 30GB 4.48 530be3e37 at 172.18.0.5:8080
+seaweedfs-1          | I1116 11:27:58.942887 volume_grpc_client_to_master.go:181 Heartbeat to: 172.18.0.5:9333
+seaweedfs-1          | I1116 11:27:58.943276 node.go:523 topo adds child DefaultDataCenter
+seaweedfs-1          | I1116 11:27:58.943297 node.go:523 topo:DefaultDataCenter adds child DefaultRack
+spark-worker-1       | 26/11/16 11:29:33 INFO Worker: Cleaning up local directories for application app-20261116112928-0001
+spark-master-1       | 26/11/16 11:27:57 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-master-1       | 26/11/16 11:27:57 INFO Utils: Successfully started service 'sparkMaster' on port 7077.
+spark-master-1       | 26/11/16 11:27:57 INFO Master: Starting Spark master at spark://spark-master:7077
+airflow-scheduler-1  | [2026-11-16T11:28:40.563+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-scheduler-1  | [2026-11-16T11:28:40.637+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.features_engineering course_check_b12862ed46d846a592de87b38682d742 [queued]> on host 9e18be317ecd
+airflow-scheduler-1  | 127.0.0.1 - - [16/Nov/2026 11:28:44] "GET /health HTTP/1.1" 200 -
+airflow-scheduler-1  | 127.0.0.1 - - [16/Nov/2026 11:28:54] "GET /health HTTP/1.1" 200 -
+airflow-scheduler-1  | 127.0.0.1 - - [16/Nov/2026 11:29:04] "GET /health HTTP/1.1" 200 -
+airflow-scheduler-1  | 127.0.0.1 - - [16/Nov/2026 11:29:14] "GET /health HTTP/1.1" 200 -
+airflow-scheduler-1  | [2026-11-16T11:29:20.021+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.load_features course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+spark-master-1       | 26/11/16 11:27:57 INFO Master: Running Spark version 3.5.4
+spark-master-1       | 26/11/16 11:27:57 INFO JettyUtils: Start Jetty 0.0.0.0:8080 for MasterUI
+spark-master-1       | 26/11/16 11:27:57 INFO Utils: Successfully started service 'MasterUI' on port 8080.
+spark-master-1       | 26/11/16 11:27:57 INFO MasterWebUI: Bound MasterWebUI to 0.0.0.0, and started at http://0a923756eb88:8080
+spark-master-1       | 26/11/16 11:27:57 INFO Master: I have been elected leader! New state: ALIVE
+spark-master-1       | 26/11/16 11:28:08 INFO Master: Registering worker 172.18.0.7:39921 with 14 cores, 6.7 GiB RAM
+postgres-1           | waiting for server to shut down....2026-11-16 11:27:57.379 UTC [47] LOG:  received fast shutdown request
+postgres-1           | 2026-11-16 11:27:57.379 UTC [47] LOG:  aborting any active transactions
+postgres-1           | 2026-11-16 11:27:57.380 UTC [47] LOG:  background worker "logical replication launcher" (PID 53) exited with exit code 1
+seaweedfs-1          | I1116 11:27:58.943303 node.go:523 topo:DefaultDataCenter:DefaultRack adds child 172.18.0.5:8080
+seaweedfs-1          | I1116 11:27:58.943310 node.go:523 topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080 adds child 
+seaweedfs-1          | I1116 11:27:58.943313 master_grpc_server.go:191 added volume server 0: 172.18.0.5:8080 (id=172.18.0.5:8080, ip=172.18.0.5:8080) [4ec6f7e5-1609-469c-8e7c-9e700ea2f01e]
+seaweedfs-1          | I1116 11:27:58.943319 master_grpc_server.go:75 found new uuid:172.18.0.5:8080 [4ec6f7e5-1609-469c-8e7c-9e700ea2f01e] , map[172.18.0.5:8080:[4ec6f7e5-1609-469c-8e7c-9e700ea2f01e]]
+seaweedfs-1          | I1116 11:27:59.159811 masterclient.go:617 .filer masterClient reconnection attempt #1
+seaweedfs-1          | I1116 11:27:59.160924 master_grpc_server.go:598 + client .filer@172.18.0.5:8888.18888
+airflow-scheduler-1  | [2026-11-16T11:29:20.022+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-scheduler-1  | [2026-11-16T11:29:20.022+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.load_features course_check_b12862ed46d846a592de87b38682d742 [scheduled]>
+seaweedfs-1          | I1116 11:27:59.173943 masterclient.go:617 .master masterClient reconnection attempt #2
+seaweedfs-1          | I1116 11:27:59.174914 master_grpc_server.go:598 + client .master@172.18.0.5:9333.19333
+seaweedfs-1          | I1116 11:27:59.175129 masterclient.go:331 + master@172.18.0.5:9333 noticed .filer 172.18.0.5:8888.18888
+airflow-scheduler-1  | [2026-11-16T11:29:20.023+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.load_features course_check_b12862ed46d846a592de87b38682d742 [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | [2026-11-16T11:29:20.023+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='load_features', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1) to LocalExecutor with priority 1 and queue default
+airflow-scheduler-1  | [2026-11-16T11:29:20.023+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'load_features', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+spark-master-1       | 26/11/16 11:29:14 INFO Master: Registering app online_retail_features
+spark-master-1       | 26/11/16 11:29:14 INFO Master: Registered app online_retail_features with ID app-20261116112914-0000
+spark-master-1       | 26/11/16 11:29:14 INFO Master: Start scheduling for app app-20261116112914-0000 with rpId: 0
+spark-master-1       | 26/11/16 11:29:14 INFO Master: Launching executor app-20261116112914-0000/0 on worker worker-20261116112808-172.18.0.7-39921
+spark-master-1       | 26/11/16 11:29:14 INFO Master: Start scheduling for app app-20261116112914-0000 with rpId: 0
+spark-master-1       | 26/11/16 11:29:19 INFO Master: Received unregister request from application app-20261116112914-0000
+spark-master-1       | 26/11/16 11:29:19 INFO Master: Removing app app-20261116112914-0000
+spark-master-1       | 26/11/16 11:29:19 INFO Master: 172.18.0.6:39906 got disassociated, removing it.
+spark-master-1       | 26/11/16 11:29:19 INFO Master: 9e18be317ecd:39141 got disassociated, removing it.
+spark-master-1       | 26/11/16 11:29:19 WARN Master: Got status update for unknown executor app-20261116112914-0000/0
+spark-master-1       | 26/11/16 11:29:28 INFO Master: Registering app online_retail_features
+spark-master-1       | 26/11/16 11:29:28 INFO Master: Registered app online_retail_features with ID app-20261116112928-0001
+spark-master-1       | 26/11/16 11:29:28 INFO Master: Start scheduling for app app-20261116112928-0001 with rpId: 0
+spark-master-1       | 26/11/16 11:29:28 INFO Master: Launching executor app-20261116112928-0001/0 on worker worker-20261116112808-172.18.0.7-39921
+spark-master-1       | 26/11/16 11:29:28 INFO Master: Start scheduling for app app-20261116112928-0001 with rpId: 0
+spark-master-1       | 26/11/16 11:29:33 INFO Master: Received unregister request from application app-20261116112928-0001
+spark-master-1       | 26/11/16 11:29:33 INFO Master: Removing app app-20261116112928-0001
+postgres-1           | 2026-11-16 11:27:57.380 UTC [48] LOG:  shutting down
+postgres-1           | 2026-11-16 11:27:57.381 UTC [48] LOG:  checkpoint starting: shutdown immediate
+spark-master-1       | 26/11/16 11:29:33 INFO Master: 172.18.0.6:57232 got disassociated, removing it.
+spark-master-1       | 26/11/16 11:29:33 INFO Master: 9e18be317ecd:40619 got disassociated, removing it.
+airflow-scheduler-1  | [2026-11-16T11:29:20.025+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='features_engineering', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1)
+airflow-scheduler-1  | [2026-11-16T11:29:20.028+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=features_engineering, run_id=course_check_b12862ed46d846a592de87b38682d742, map_index=-1, run_start_date=2026-11-16 11:28:40.666773+00:00, run_end_date=2026-11-16 11:29:19.458388+00:00, run_duration=38.791615, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=5, pool=default_pool, queue=default, priority_weight=2, operator=SparkSubmitOperator, queued_dttm=2026-11-16 11:28:40.546916+00:00, queued_by_job_id=1, pid=207
+airflow-scheduler-1  | [2026-11-16T11:29:20.027+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'load_features', 'course_check_b12862ed46d846a592de87b38682d742', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=53) is multi-threaded, use of fork() may lead to deadlocks in the child.
+postgres-1           | 2026-11-16 11:27:57.409 UTC [48] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.014 s, sync=0.014 s, total=0.030 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4255 kB, estimate=4255 kB; lsn=0/1912070, redo lsn=0/1912070
+postgres-1           | 2026-11-16 11:27:57.414 UTC [47] LOG:  database system is shut down
+postgres-1           |  done
+postgres-1           | server stopped
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32395 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32432 SyntaxWarning: invalid escape sequence '\d'
+airflow-scheduler-1  | [2026-11-16T11:29:20.055+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-scheduler-1  | [2026-11-16T11:29:20.168+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.load_features course_check_b12862ed46d846a592de87b38682d742 [queued]> on host 9e18be317ecd
+airflow-scheduler-1  | [2026-11-16T11:29:21.780+0000] {dagrun.py:854} INFO - Marking run <DagRun online_retail_features @ 2026-11-16 11:28:37.094262+00:00: course_check_b12862ed46d846a592de87b38682d742, state:running, queued_at: 2026-11-16 11:28:37.097229+00:00. externally triggered: True> successful
+airflow-scheduler-1  | [2026-11-16T11:29:21.782+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=online_retail_features, execution_date=2026-11-16 11:28:37.094262+00:00, run_id=course_check_b12862ed46d846a592de87b38682d742, run_start_date=2026-11-16 11:28:37.652391+00:00, run_end_date=2026-11-16 11:29:21.781913+00:00, run_duration=44.129522, state=success, external_trigger=True, run_type=manual, data_interval_start=2026-11-16 11:28:37.094262+00:00, data_interval_end=2026-11-16 11:28:37.094262+00:00, dag_hash=dbb4925b76bb9815262d7999b90f84ad
+airflow-scheduler-1  | [2026-11-16T11:29:21.788+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='load_features', run_id='course_check_b12862ed46d846a592de87b38682d742', try_number=1, map_index=-1)
+airflow-scheduler-1  | [2026-11-16T11:29:21.789+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=load_features, run_id=course_check_b12862ed46d846a592de87b38682d742, map_index=-1, run_start_date=2026-11-16 11:29:20.200724+00:00, run_end_date=2026-11-16 11:29:21.013612+00:00, run_duration=0.812888, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=6, pool=default_pool, queue=default, priority_weight=1, operator=PythonOperator, queued_dttm=2026-11-16 11:29:20.022804+00:00, queued_by_job_id=1, pid=518
+airflow-scheduler-1  | [2026-11-16T11:29:23.857+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.setup_conn course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:29:23.857+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32487 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33502 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33558 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33869 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33928 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33967 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34021 SyntaxWarning: invalid escape sequence '\d'
+spark-master-1       | 26/11/16 11:29:33 WARN Master: Got status update for unknown executor app-20261116112928-0001/0
+seaweedfs-1          | I1116 11:27:59.175165 masterclient.go:331 + master@172.18.0.5:9333 noticed .master 172.18.0.5:9333.19333
+seaweedfs-1          | I1116 11:27:59.226276 master_client.go:24 the cluster has 1 filer
+seaweedfs-1          | I1116 11:27:59.226327 filer_server.go:304 172.18.0.5:8888 bootstrap from peers [node_type:"filer" address:"172.18.0.5:8888.18888" is_add:true created_at_ns:1794828479160957795]
+seaweedfs-1          | I1116 11:27:59.226472 filer.go:159 172.18.0.5:8888 aggregate from peers [172.18.0.5:8888]
+seaweedfs-1          | I1116 11:27:59.232079 filer.go:448 Start Seaweed Filer 30GB 4.48 530be3e37 at 172.18.0.5:8888
+airflow-scheduler-1  | [2026-11-16T11:29:23.858+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.setup_conn course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:29:23.858+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.setup_conn course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>] for executor: LocalExecutor(parallelism=32)
+seaweedfs-1          | I1116 11:27:59.232028 meta_aggregator.go:335 loopSubscribeToOneFiler read 172.18.0.5:8888 start from 2026-11-16 11:26:59.226309836 +0000 UTC 1794828419226309836
+seaweedfs-1          | I1116 11:27:59.232849 meta_aggregator.go:351 subscribing remote 172.18.0.5:8888 meta change: connecting to peer filer 172.18.0.5:8888: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-filer-grpc-18888.sock: connect: no such file or directory"
+seaweedfs-1          | I1116 11:27:59.232857 filer.go:477 Registered IAM gRPC service on filer (unauthenticated; set jwt.filer_signing.key in security.toml to require admin Bearer token)
+seaweedfs-1          | I1116 11:27:59.233193 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-filer-grpc-18888.sock
+seaweedfs-1          | I1116 11:28:00.156995 s3.go:312 S3 read filer buckets dir: /buckets
+seaweedfs-1          | I1116 11:28:00.157016 s3.go:313 S3 read filer maxMB: 4
+seaweedfs-1          | I1116 11:28:00.157021 s3.go:315 S3 read master addresses for discovery: [172.18.0.5:9333]
+postgres-1           | 
+postgres-1           | PostgreSQL init process complete; ready for start up.
+postgres-1           | 
+postgres-1           | 2026-11-16 11:27:57.490 UTC [1] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+postgres-1           | 2026-11-16 11:27:57.490 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+seaweedfs-1          | I1116 11:28:00.157029 s3.go:323 connected to filers [172.18.0.5:8888]
+seaweedfs-1          | I1116 11:28:00.157046 s3.go:344 Starting S3 API Server with standard IAM
+seaweedfs-1          | I1116 11:28:00.158867 filer_client.go:177 FilerClient: started filer discovery for group '' (refresh interval: 5m0s)
+seaweedfs-1          | W1116 11:28:00.158948 s3_sse_s3.go:861 SSE-S3 KeyManager: neither s3.sse.kek.passphrase nor WEED_S3_SSE_KEK_PASSPHRASE is set; the KEK will be stored on the filer in plaintext. Set one to enable encrypted-at-rest KEK storage.
+seaweedfs-1          | I1116 11:28:00.159134 s3_sse_s3.go:566 SSE-S3 KeyManager: No KEK configured. SSE-S3 encryption is disabled. Set s3.sse.kek or s3.sse.key in security.toml to enable it.
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34739 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34806 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34852 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34908 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:36915 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:36971 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:37417 SyntaxWarning: invalid escape sequence '\d'
+postgres-1           | 2026-11-16 11:27:57.490 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1           | 2026-11-16 11:27:57.491 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1           | 2026-11-16 11:27:57.493 UTC [63] LOG:  database system was shut down at 2026-11-16 11:27:57 UTC
+seaweedfs-1          | E1116 11:28:00.159431 s3api_server.go:403 Failed to load IAM configuration: no signing key found for STS service; please provide 'signingKey' in IAM config, configure 'jwt.filer_signing.key' in security.toml, or ensure SSE-S3 is initialized
+seaweedfs-1          | I1116 11:28:00.163218 lock_ring_manager.go:159 LockRing: broadcasting ring update for group "" version 1794828480163173920: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:28:00.163414 masterclient.go:346 LockRing: filer@172.18.0.5:8888 received ring update v1794828480163173920: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:28:00.163429 filer.go:181 LockRing: applying master ring update v1794828480163173920: [172.18.0.5:8888]
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:37473 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:37845 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:37901 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38208 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:00.165349 s3.go:591 Start Iceberg REST Catalog Server at http://172.18.0.5:8181
+seaweedfs-1          | I1116 11:28:00.165351 s3.go:636 Start Lance Namespace Server at http://172.18.0.5:9101
+seaweedfs-1          | I1116 11:28:00.165633 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-s3-grpc-18333.sock
+seaweedfs-1          | I1116 11:28:00.165658 s3.go:538 Start Seaweed S3 API Server 30GB 4.48 530be3e37 at http port 8333
+seaweedfs-1          | I1116 11:28:00.165757 master_grpc_server.go:598 + client .s3@172.18.0.5:18333
+seaweedfs-1          | I1116 11:28:00.165916 masterclient.go:331 + filer@172.18.0.5:8888 noticed .s3 172.18.0.5:18333
+seaweedfs-1          | I1116 11:28:00.165967 masterclient.go:331 + master@172.18.0.5:9333 noticed .s3 172.18.0.5:18333
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38264 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38301 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38351 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38690 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38758 SyntaxWarning: invalid escape sequence '\d'
+postgres-1           | 2026-11-16 11:27:57.496 UTC [1] LOG:  database system is ready to accept connections
+postgres-1           | 2026-11-16 11:28:10.278 UTC [74] ERROR:  relation "log" does not exist at character 13
+postgres-1           | 2026-11-16 11:28:10.278 UTC [74] STATEMENT:  INSERT INTO log (dttm, event, owner, extra) VALUES ('2026-11-16T11:28:10.271387+00:00'::timestamptz, 'cli_check', 'airflow', '{"host_name": "e850693c0890", "full_command": "[''/home/airflow/.local/bin/airflow'', ''db'', ''check'']"}') RETURNING log.id
+postgres-1           | 2026-11-16 11:28:11.387 UTC [75] ERROR:  relation "log" does not exist at character 13
+seaweedfs-1          | I1116 11:28:00.166118 masterclient.go:346 LockRing: s3@172.18.0.5:18333 received ring update v1794828480163173920: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:28:00.166221 filer_grpc_server_sub_meta.go:1534 + local listener s3@@ clientId -1237482893 clientEpoch 2
+seaweedfs-1          | I1116 11:28:00.166270 filer_grpc_server_sub_meta.go:973  + s3@@ local subscribe /etc/ from {Time:2026-11-16 11:28:00.157080712 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:-1237482893
+seaweedfs-1          | I1116 11:28:00.182974 s3api_bucket_owner_index.go:277 bucket owner index ready
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39141 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39192 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39419 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39487 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39683 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39738 SyntaxWarning: invalid escape sequence '\d'
+postgres-1           | 2026-11-16 11:28:11.387 UTC [75] STATEMENT:  INSERT INTO log (dttm, event, owner, extra) VALUES ('2026-11-16T11:28:11.382399+00:00'::timestamptz, 'cli_migratedb', 'airflow', '{"host_name": "e850693c0890", "full_command": "[''/home/airflow/.local/bin/airflow'', ''db'', ''migrate'']"}') RETURNING log.id
+postgres-1           | 2026-11-16 11:28:11.651 UTC [75] ERROR:  relation "connection" does not exist at character 33
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:40019 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:40084 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41138 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41196 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41359 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41415 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41452 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41507 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41875 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41947 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42441 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:00.296606 master_client.go:24 the cluster has 1 filer
+seaweedfs-1          | I1116 11:28:00.296636 filer_client.go:430 FilerClient: removed 1 filer(s) no longer in group '': [172.18.0.5:8888]
+seaweedfs-1          | I1116 11:28:00.296644 filer_client.go:433 FilerClient: discovered 1 new filer(s) in group '': [172.18.0.5:8888]
+seaweedfs-1          | I1116 11:28:00.967458 meta_aggregator.go:335 loopSubscribeToOneFiler read 172.18.0.5:8888 start from 2026-11-16 11:26:59.226309836 +0000 UTC 1794828419226309836
+seaweedfs-1          | I1116 11:28:00.970212 meta_aggregator.go:462 subscribing remote 172.18.0.5:8888 meta change: 2026-11-16 11:26:59.226309836 +0000 UTC, clientId:320103881
+seaweedfs-1          | I1116 11:28:00.971275 filer_grpc_server_sub_meta.go:1534 + local listener filer:172.18.0.5:8888.18888@@ clientId -320103881 clientEpoch 1
+airflow-scheduler-1  | [2026-11-16T11:29:23.858+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='setup_conn', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1) to LocalExecutor with priority 5 and queue default
+airflow-scheduler-1  | [2026-11-16T11:29:23.858+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'setup_conn', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:29:23.861+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'setup_conn', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42497 SyntaxWarning: invalid escape sequence '\d'
+postgres-1           | 2026-11-16 11:28:11.651 UTC [75] STATEMENT:  SELECT connection.conn_id 
+postgres-1           | 	FROM connection GROUP BY connection.conn_id 
+postgres-1           | 	HAVING count(*) > 1
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42534 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42590 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42627 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42692 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43020 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43079 SyntaxWarning: invalid escape sequence '\d'
+postgres-1           | 2026-11-16 11:28:11.651 UTC [75] ERROR:  relation "connection" does not exist at character 33
+postgres-1           | 2026-11-16 11:28:11.651 UTC [75] STATEMENT:  SELECT connection.conn_id 
+postgres-1           | 	FROM connection 
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43118 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43168 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43514 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43573 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43612 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43666 SyntaxWarning: invalid escape sequence '\d'
+postgres-1           | 	WHERE connection.conn_type IS NULL
+postgres-1           | 2026-11-16 11:28:11.660 UTC [75] ERROR:  relation "ab_user" does not exist at character 31
+postgres-1           | 2026-11-16 11:28:11.660 UTC [75] STATEMENT:  SELECT ab_user.username 
+postgres-1           | 	FROM ab_user GROUP BY ab_user.username 
+postgres-1           | 	HAVING count(*) > 1
+postgres-1           | 2026-11-16 11:28:11.661 UTC [75] ERROR:  relation "ab_register_user" does not exist at character 40
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=58) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | [2026-11-16T11:29:23.877+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-scheduler-1  | [2026-11-16T11:29:23.954+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.setup_conn course_check_7b705111df374fad9e3cd32d3fa4432f [queued]> on host 9e18be317ecd
+airflow-scheduler-1  | 127.0.0.1 - - [16/Nov/2026 11:29:24] "GET /health HTTP/1.1" 200 -
+airflow-scheduler-1  | [2026-11-16T11:29:24.918+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.get_dataset course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:29:24.918+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-scheduler-1  | [2026-11-16T11:29:24.918+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+seaweedfs-1          | I1116 11:28:00.971296 filer_grpc_server_sub_meta.go:973  + filer:172.18.0.5:8888.18888@@ local subscribe / from {Time:2026-11-16 11:26:59.226309836 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:-320103881
+seaweedfs-1          | I1116 11:28:30.166316 lock_ring_manager.go:159 LockRing: broadcasting ring update for group "" version 1794828510164243337: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:28:30.167519 masterclient.go:346 LockRing: s3@172.18.0.5:18333 received ring update v1794828510164243337: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:28:30.167519 masterclient.go:346 LockRing: filer@172.18.0.5:8888 received ring update v1794828510164243337: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:28:30.167628 filer.go:181 LockRing: applying master ring update v1794828510164243337: [172.18.0.5:8888]
+seaweedfs-1          | I1116 11:28:40.163068 lock_client.go:275 Lock owner changed from  to 172.18.0.5:8888-s3-metrics
+seaweedfs-1          | I1116 11:28:40.165761 master_grpc_server_volume.go:143 volume grow &{Option:{"collection":"hw2","replication":{},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:grpc assign}
+seaweedfs-1          | I1116 11:28:40.166569 store.go:338 In dir /data (disk ID 0) adds volume:1 collection:hw2 replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:40.167907 store.go:343 add volume 1 on disk ID 0
+postgres-1           | 2026-11-16 11:28:11.661 UTC [75] STATEMENT:  SELECT ab_register_user.username 
+postgres-1           | 	FROM ab_register_user GROUP BY ab_register_user.username 
+postgres-1           | 	HAVING count(*) > 1
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.get_dataset course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:29:24.919+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.get_dataset course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | [2026-11-16T11:29:24.919+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='get_dataset', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1) to LocalExecutor with priority 4 and queue default
+airflow-scheduler-1  | [2026-11-16T11:29:24.919+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'get_dataset', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:29:24.921+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='setup_conn', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1)
+airflow-scheduler-1  | [2026-11-16T11:29:24.922+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'get_dataset', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43989 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:44045 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:44386 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:44442 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:45003 SyntaxWarning: invalid escape sequence '\d'
+airflow-scheduler-1  | [2026-11-16T11:29:24.923+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=setup_conn, run_id=course_check_7b705111df374fad9e3cd32d3fa4432f, map_index=-1, run_start_date=2026-11-16 11:29:23.984496+00:00, run_end_date=2026-11-16 11:29:24.059477+00:00, run_duration=0.074981, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=7, pool=default_pool, queue=default, priority_weight=5, operator=PythonOperator, queued_dttm=2026-11-16 11:29:23.858241+00:00, queued_by_job_id=1, pid=532
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=62) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | [2026-11-16T11:29:24.941+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-scheduler-1  | [2026-11-16T11:29:25.019+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.get_dataset course_check_7b705111df374fad9e3cd32d3fa4432f [queued]> on host 9e18be317ecd
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:45058 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:45444 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:45499 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:46042 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:46098 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:46702 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:46758 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:40.167958 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 1
+seaweedfs-1          | I1116 11:28:40.168083 volume_growth.go:395 Created Volume 1 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:47000 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:47050 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:47648 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:47704 SyntaxWarning: invalid escape sequence '\d'
+airflow-scheduler-1  | [2026-11-16T11:29:25.777+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.put_dataset course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:29:25.777+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-scheduler-1  | [2026-11-16T11:29:25.777+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+seaweedfs-1          | I1116 11:28:40.168095 volume_growth.go:408 Registered Volume 1 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:40.168191 store.go:338 In dir /data (disk ID 0) adds volume:2 collection:hw2 replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:40.169084 store.go:343 add volume 2 on disk ID 0
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.put_dataset course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:29:25.778+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.put_dataset course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | [2026-11-16T11:29:25.778+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='put_dataset', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1) to LocalExecutor with priority 3 and queue default
+airflow-scheduler-1  | [2026-11-16T11:29:25.778+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'put_dataset', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:29:25.780+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='get_dataset', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1)
+airflow-scheduler-1  | [2026-11-16T11:29:25.781+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=get_dataset, run_id=course_check_7b705111df374fad9e3cd32d3fa4432f, map_index=-1, run_start_date=2026-11-16 11:29:25.050747+00:00, run_end_date=2026-11-16 11:29:25.122638+00:00, run_duration=0.071891, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=8, pool=default_pool, queue=default, priority_weight=4, operator=PythonOperator, queued_dttm=2026-11-16 11:29:24.919003+00:00, queued_by_job_id=1, pid=541
+seaweedfs-1          | I1116 11:28:40.169116 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 2
+seaweedfs-1          | I1116 11:28:40.169181 volume_growth.go:395 Created Volume 2 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+airflow-scheduler-1  | [2026-11-16T11:29:25.781+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'put_dataset', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=66) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | [2026-11-16T11:29:25.798+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:48113 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:48190 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:48244 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:48321 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:49499 SyntaxWarning: invalid escape sequence '\d'
+airflow-scheduler-1  | [2026-11-16T11:29:25.874+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.put_dataset course_check_7b705111df374fad9e3cd32d3fa4432f [queued]> on host 9e18be317ecd
+airflow-scheduler-1  | [2026-11-16T11:29:26.842+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.features_engineering course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:29:26.842+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-scheduler-1  | [2026-11-16T11:29:26.842+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+seaweedfs-1          | I1116 11:28:40.169194 volume_growth.go:408 Registered Volume 2 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:40.169295 store.go:338 In dir /data (disk ID 0) adds volume:3 collection:hw2 replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:40.170275 store.go:343 add volume 3 on disk ID 0
+seaweedfs-1          | I1116 11:28:40.170294 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 3
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:49555 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:49932 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50002 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50052 SyntaxWarning: invalid escape sequence '\d'
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.features_engineering course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:29:26.843+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.features_engineering course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | [2026-11-16T11:29:26.843+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='features_engineering', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1) to LocalExecutor with priority 2 and queue default
+airflow-scheduler-1  | [2026-11-16T11:29:26.843+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'features_engineering', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50107 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50379 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50449 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:40.170341 volume_growth.go:395 Created Volume 3 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:40.170358 volume_growth.go:408 Registered Volume 3 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50499 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50554 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50590 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50660 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50710 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50770 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51046 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51116 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51166 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51226 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51485 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51540 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51787 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51851 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51895 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51958 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:40.170455 store.go:338 In dir /data (disk ID 0) adds volume:4 collection:hw2 replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:40.171360 store.go:343 add volume 4 on disk ID 0
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:52212 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:52275 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:40.171385 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 4
+seaweedfs-1          | I1116 11:28:40.171456 volume_growth.go:395 Created Volume 4 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:40.171461 volume_growth.go:408 Registered Volume 4 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:40.171623 store.go:338 In dir /data (disk ID 0) adds volume:5 collection:hw2 replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:40.172443 store.go:343 add volume 5 on disk ID 0
+seaweedfs-1          | I1116 11:28:40.172464 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 5
+seaweedfs-1          | I1116 11:28:40.172556 volume_growth.go:395 Created Volume 5 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:40.172568 volume_growth.go:408 Registered Volume 5 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:52463 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:52532 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53040 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53111 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:40.172731 store.go:338 In dir /data (disk ID 0) adds volume:6 collection:hw2 replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:40.173656 store.go:343 add volume 6 on disk ID 0
+seaweedfs-1          | I1116 11:28:40.173681 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 6
+seaweedfs-1          | I1116 11:28:40.173734 volume_growth.go:395 Created Volume 6 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:40.173745 volume_growth.go:408 Registered Volume 6 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:40.173812 store.go:338 In dir /data (disk ID 0) adds volume:7 collection:hw2 replicaPlacement:000 ttl:
+airflow-scheduler-1  | [2026-11-16T11:29:26.845+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='put_dataset', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1)
+airflow-scheduler-1  | [2026-11-16T11:29:26.846+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'features_engineering', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+seaweedfs-1          | I1116 11:28:40.174878 store.go:343 add volume 7 on disk ID 0
+airflow-scheduler-1  | [2026-11-16T11:29:26.847+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=put_dataset, run_id=course_check_7b705111df374fad9e3cd32d3fa4432f, map_index=-1, run_start_date=2026-11-16 11:29:25.905913+00:00, run_end_date=2026-11-16 11:29:26.119104+00:00, run_duration=0.213191, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=9, pool=default_pool, queue=default, priority_weight=3, operator=PythonOperator, queued_dttm=2026-11-16 11:29:25.777859+00:00, queued_by_job_id=1, pid=544
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=70) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | [2026-11-16T11:29:26.864+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-scheduler-1  | [2026-11-16T11:29:26.943+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.features_engineering course_check_7b705111df374fad9e3cd32d3fa4432f [queued]> on host 9e18be317ecd
+airflow-scheduler-1  | [2026-11-16T11:29:33.895+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.load_features course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53334 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53407 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53961 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:54059 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:54322 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:54398 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:55022 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:40.174912 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 7
+seaweedfs-1          | I1116 11:28:40.174987 volume_growth.go:395 Created Volume 7 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:40.175007 volume_growth.go:408 Registered Volume 7 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.159172 master_grpc_server_volume.go:143 volume grow &{Option:{"replication":{},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:grpc assign}
+seaweedfs-1          | I1116 11:28:58.159498 store.go:338 In dir /data (disk ID 0) adds volume:8 collection: replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:58.161624 store.go:343 add volume 8 on disk ID 0
+seaweedfs-1          | I1116 11:28:58.161689 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 8
+seaweedfs-1          | I1116 11:28:58.161860 volume_growth.go:395 Created Volume 8 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:55078 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:55310 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:55365 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:58.161895 volume_growth.go:408 Registered Volume 8 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.162153 store.go:338 In dir /data (disk ID 0) adds volume:9 collection: replicaPlacement:000 ttl:
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:56196 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:56248 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:56508 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:56564 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57087 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:58.163816 store.go:343 add volume 9 on disk ID 0
+seaweedfs-1          | I1116 11:28:58.163854 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 9
+seaweedfs-1          | I1116 11:28:58.163927 volume_growth.go:395 Created Volume 9 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.163949 volume_growth.go:408 Registered Volume 9 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.164107 store.go:338 In dir /data (disk ID 0) adds volume:10 collection: replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:58.165280 store.go:343 add volume 10 on disk ID 0
+seaweedfs-1          | I1116 11:28:58.165318 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 10
+airflow-scheduler-1  | [2026-11-16T11:29:33.896+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_features has 0/16 running and queued tasks
+airflow-scheduler-1  | [2026-11-16T11:29:33.896+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+airflow-scheduler-1  | 	<TaskInstance: online_retail_features.load_features course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>
+airflow-scheduler-1  | [2026-11-16T11:29:33.897+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_features.load_features course_check_7b705111df374fad9e3cd32d3fa4432f [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | [2026-11-16T11:29:33.897+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_features', task_id='load_features', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1) to LocalExecutor with priority 1 and queue default
+airflow-scheduler-1  | [2026-11-16T11:29:33.898+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_features', 'load_features', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | [2026-11-16T11:29:33.899+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='features_engineering', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1)
+airflow-scheduler-1  | [2026-11-16T11:29:33.902+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=features_engineering, run_id=course_check_7b705111df374fad9e3cd32d3fa4432f, map_index=-1, run_start_date=2026-11-16 11:29:26.975294+00:00, run_end_date=2026-11-16 11:29:33.434634+00:00, run_duration=6.45934, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=10, pool=default_pool, queue=default, priority_weight=2, operator=SparkSubmitOperator, queued_dttm=2026-11-16 11:29:26.842736+00:00, queued_by_job_id=1, pid=547
+airflow-scheduler-1  | [2026-11-16T11:29:33.901+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_features', 'load_features', 'course_check_7b705111df374fad9e3cd32d3fa4432f', '--local', '--subdir', 'DAGS_FOLDER/online_retail_features.py']
+airflow-scheduler-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=75) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | [2026-11-16T11:29:33.924+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_features.py
+airflow-scheduler-1  | [2026-11-16T11:29:34.009+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_features.load_features course_check_7b705111df374fad9e3cd32d3fa4432f [queued]> on host 9e18be317ecd
+airflow-scheduler-1  | 127.0.0.1 - - [16/Nov/2026 11:29:34] "GET /health HTTP/1.1" 200 -
+seaweedfs-1          | I1116 11:28:58.165454 volume_growth.go:395 Created Volume 10 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.165485 volume_growth.go:408 Registered Volume 10 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.165678 store.go:338 In dir /data (disk ID 0) adds volume:11 collection: replicaPlacement:000 ttl:
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57147 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57187 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57237 SyntaxWarning: invalid escape sequence '\d'
+airflow-scheduler-1  | [2026-11-16T11:29:34.952+0000] {dagrun.py:854} INFO - Marking run <DagRun online_retail_features @ 2026-11-16 11:29:23.658412+00:00: course_check_7b705111df374fad9e3cd32d3fa4432f, state:running, queued_at: 2026-11-16 11:29:23.660382+00:00. externally triggered: True> successful
+airflow-scheduler-1  | [2026-11-16T11:29:34.952+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=online_retail_features, execution_date=2026-11-16 11:29:23.658412+00:00, run_id=course_check_7b705111df374fad9e3cd32d3fa4432f, run_start_date=2026-11-16 11:29:23.847320+00:00, run_end_date=2026-11-16 11:29:34.952407+00:00, run_duration=11.105087, state=success, external_trigger=True, run_type=manual, data_interval_start=2026-11-16 11:29:23.658412+00:00, data_interval_end=2026-11-16 11:29:23.658412+00:00, dag_hash=dbb4925b76bb9815262d7999b90f84ad
+airflow-scheduler-1  | [2026-11-16T11:29:34.959+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_features', task_id='load_features', run_id='course_check_7b705111df374fad9e3cd32d3fa4432f', try_number=1, map_index=-1)
+airflow-scheduler-1  | [2026-11-16T11:29:34.961+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_features, task_id=load_features, run_id=course_check_7b705111df374fad9e3cd32d3fa4432f, map_index=-1, run_start_date=2026-11-16 11:29:34.041889+00:00, run_end_date=2026-11-16 11:29:34.397635+00:00, run_duration=0.355746, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=11, pool=default_pool, queue=default, priority_weight=1, operator=PythonOperator, queued_dttm=2026-11-16 11:29:33.896758+00:00, queued_by_job_id=1, pid=793
+seaweedfs-1          | I1116 11:28:58.166873 store.go:343 add volume 11 on disk ID 0
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57560 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57620 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57660 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57710 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59106 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59162 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:58.166904 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 11
+seaweedfs-1          | I1116 11:28:58.166953 volume_growth.go:395 Created Volume 11 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.166967 volume_growth.go:408 Registered Volume 11 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.167162 store.go:338 In dir /data (disk ID 0) adds volume:12 collection: replicaPlacement:000 ttl:
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59316 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59396 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59452 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59535 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59594 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59677 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59733 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59818 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:60639 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:60722 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:60778 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:60863 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61167 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61250 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61306 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61387 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:58.168092 store.go:343 add volume 12 on disk ID 0
+seaweedfs-1          | I1116 11:28:58.168122 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 12
+seaweedfs-1          | I1116 11:28:58.168173 volume_growth.go:395 Created Volume 12 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.168194 volume_growth.go:408 Registered Volume 12 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.168314 store.go:338 In dir /data (disk ID 0) adds volume:13 collection: replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:58.169187 store.go:343 add volume 13 on disk ID 0
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61696 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61752 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61954 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61992 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:62660 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:62715 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:63882 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:63946 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:64582 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:64674 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:64940 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65014 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65117 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65199 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65385 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65441 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65874 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65950 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66003 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:28:58.169215 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 13
+seaweedfs-1          | I1116 11:28:58.169284 volume_growth.go:395 Created Volume 13 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.169294 volume_growth.go:408 Registered Volume 13 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.169421 store.go:338 In dir /data (disk ID 0) adds volume:14 collection: replicaPlacement:000 ttl:
+seaweedfs-1          | I1116 11:28:58.170173 store.go:343 add volume 14 on disk ID 0
+seaweedfs-1          | I1116 11:28:58.170204 volume_grpc_client_to_master.go:303 volume server 172.18.0.5:8080 adds volume 14
+seaweedfs-1          | I1116 11:28:58.170260 volume_growth.go:395 Created Volume 14 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:28:58.170271 volume_growth.go:408 Registered Volume 14 on topo:DefaultDataCenter:DefaultRack:172.18.0.5:8080
+seaweedfs-1          | I1116 11:29:00.164176 lock_ring_manager.go:159 LockRing: broadcasting ring update for group "" version 1794828540164158295: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:29:00.164395 masterclient.go:346 LockRing: s3@172.18.0.5:18333 received ring update v1794828540164158295: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:29:00.164395 masterclient.go:346 LockRing: filer@172.18.0.5:8888 received ring update v1794828540164158295: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:29:00.164417 filer.go:181 LockRing: applying master ring update v1794828540164158295: [172.18.0.5:8888]
+seaweedfs-1          | E1116 11:29:17.743819 s3api_object_handlers.go:1181 streamFromVolumeServers: streamFn failed after writing 139757 bytes: write tcp 172.18.0.5:8333->172.18.0.7:50740: write: connection reset by peer
+seaweedfs-1          | E1116 11:29:17.743859 s3api_object_handlers.go:887 GetObjectHandler: failed to stream hw2/input/sample.csv from volume servers: write tcp 172.18.0.5:8333->172.18.0.7:50740: write: connection reset by peer
+seaweedfs-1          | I1116 11:29:18.656535 s3api_object_handlers_put.go:193 PutObjectHandler: explicit directory marker hw2/features/_temporary/0/ (contentType="application/x-directory", len=0)
+seaweedfs-1          | I1116 11:29:19.269744 s3api_object_handlers_delete.go:209 DeleteObjectHandler hw2 features/_temporary/0/task_202611161129183605418083689603967_0006_m_000000/part-00000-b6a8e928-5f3e-4c79-beea-3fc2a7a2901e-c000.snappy.parquet
+seaweedfs-1          | I1116 11:29:30.163886 lock_ring_manager.go:159 LockRing: broadcasting ring update for group "" version 1794828570163685170: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:29:30.164614 masterclient.go:346 LockRing: s3@172.18.0.5:18333 received ring update v1794828570163685170: [172.18.0.5:8888.18888]
+seaweedfs-1          | I1116 11:29:30.164657 masterclient.go:346 LockRing: filer@172.18.0.5:8888 received ring update v1794828570163685170: [172.18.0.5:8888.18888]
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66087 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66686 SyntaxWarning: invalid escape sequence '\d'
+seaweedfs-1          | I1116 11:29:30.164687 filer.go:181 LockRing: applying master ring update v1794828570163685170: [172.18.0.5:8888]
+seaweedfs-1          | E1116 11:29:31.675252 s3api_object_handlers.go:1181 streamFromVolumeServers: streamFn failed after writing 136861 bytes: write tcp 172.18.0.5:8333->172.18.0.7:58260: write: connection reset by peer
+seaweedfs-1          | E1116 11:29:31.675285 s3api_object_handlers.go:887 GetObjectHandler: failed to stream hw2/input/sample.csv from volume servers: write tcp 172.18.0.5:8333->172.18.0.7:58260: write: connection reset by peer
+seaweedfs-1          | I1116 11:29:33.108670 s3api_object_handlers_delete.go:209 DeleteObjectHandler hw2 features/_temporary/0/task_20261116112932928207431424647716_0006_m_000000/part-00000-f558c41b-f4b4-4456-8d32-df95708eb020-c000.snappy.parquet
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66779 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66918 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66964 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:67735 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:67791 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:68043 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:68097 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:68532 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:68588 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | [2026-11-16 11:28:27 +0000] [15] [INFO] Listening at: http://0.0.0.0:8080 (15)
+airflow-webserver-1  | [2026-11-16 11:28:27 +0000] [15] [INFO] Using worker: sync
+airflow-webserver-1  | [2026-11-16 11:28:27 +0000] [43] [INFO] Booting worker with pid: 43
+airflow-webserver-1  | [2026-11-16 11:28:27 +0000] [44] [INFO] Booting worker with pid: 44
+airflow-webserver-1  | [2026-11-16 11:28:27 +0000] [45] [INFO] Booting worker with pid: 45
+airflow-webserver-1  | [2026-11-16 11:28:27 +0000] [46] [INFO] Booting worker with pid: 46
+airflow-webserver-1  | 127.0.0.1 - - [16/Nov/2026:11:28:34 +0000] "GET /health HTTP/1.1" 200 283 "-" "curl/7.88.1"
+airflow-webserver-1  | [2026-11-16T11:28:36.873+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:36 +0000] "GET /api/v1/dags/online_retail_features/tasks HTTP/1.1" 200 6033 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:37.017+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:37 +0000] "PATCH /api/v1/dags/online_retail_features HTTP/1.1" 200 987 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:37.090+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:37 +0000] "POST /api/v1/dags/online_retail_features/dagRuns HTTP/1.1" 200 517 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:37.169+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:37 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 517 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:39.261+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:39 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:41.330+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:41 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:43.420+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:43 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | 127.0.0.1 - - [16/Nov/2026:11:28:44 +0000] "GET /health HTTP/1.1" 200 283 "-" "curl/7.88.1"
+airflow-webserver-1  | [2026-11-16T11:28:45.509+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:45 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:47.595+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:47 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:49.681+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:49 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:51.789+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:51 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:53.885+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:53 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | 127.0.0.1 - - [16/Nov/2026:11:28:54 +0000] "GET /health HTTP/1.1" 200 283 "-" "curl/7.88.1"
+airflow-webserver-1  | [2026-11-16T11:28:55.987+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:55 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:28:58.085+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:28:58 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:00.172+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:00 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:02.263+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:02 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:04.353+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:04 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | 127.0.0.1 - - [16/Nov/2026:11:29:04 +0000] "GET /health HTTP/1.1" 200 283 "-" "curl/7.88.1"
+airflow-webserver-1  | [2026-11-16T11:29:06.439+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:06 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:08.530+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:08 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:10.613+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:10 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:12.691+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:12 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | 127.0.0.1 - - [16/Nov/2026:11:29:14 +0000] "GET /health HTTP/1.1" 200 283 "-" "curl/7.88.1"
+airflow-webserver-1  | [2026-11-16T11:29:14.829+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:14 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:16.908+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:16 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:18.980+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:18 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:21.050+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:21 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:23.143+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:23 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742 HTTP/1.1" 200 608 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:23.203+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:23 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_b12862ed46d846a592de87b38682d742/taskInstances HTTP/1.1" 200 5891 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:23.593+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:23 +0000] "PATCH /api/v1/dags/online_retail_features HTTP/1.1" 200 987 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:23.655+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:23 +0000] "POST /api/v1/dags/online_retail_features/dagRuns HTTP/1.1" 200 517 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:23.721+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:23 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_7b705111df374fad9e3cd32d3fa4432f HTTP/1.1" 200 517 "-" "Python-urllib/3.12"
+airflow-webserver-1  | 127.0.0.1 - - [16/Nov/2026:11:29:24 +0000] "GET /health HTTP/1.1" 200 283 "-" "curl/7.88.1"
+airflow-webserver-1  | [2026-11-16T11:29:25.810+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:25 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_7b705111df374fad9e3cd32d3fa4432f HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:27.875+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:27 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_7b705111df374fad9e3cd32d3fa4432f HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:30.146+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:30 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_7b705111df374fad9e3cd32d3fa4432f HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:32.227+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:32 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_7b705111df374fad9e3cd32d3fa4432f HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:34.292+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:34 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_7b705111df374fad9e3cd32d3fa4432f HTTP/1.1" 200 578 "-" "Python-urllib/3.12"
+airflow-webserver-1  | 127.0.0.1 - - [16/Nov/2026:11:29:34 +0000] "GET /health HTTP/1.1" 200 283 "-" "curl/7.88.1"
+airflow-webserver-1  | [2026-11-16T11:29:36.390+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:36 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_7b705111df374fad9e3cd32d3fa4432f HTTP/1.1" 200 608 "-" "Python-urllib/3.12"
+airflow-webserver-1  | [2026-11-16T11:29:36.451+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 172.18.0.9 - airflow [16/Nov/2026:11:29:36 +0000] "GET /api/v1/dags/online_retail_features/dagRuns/course_check_7b705111df374fad9e3cd32d3fa4432f/taskInstances HTTP/1.1" 200 5889 "-" "Python-urllib/3.12"

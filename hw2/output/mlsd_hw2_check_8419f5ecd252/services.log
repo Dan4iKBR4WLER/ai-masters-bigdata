@@ -1,0 +1,261 @@
+time="2026-11-16T14:23:56+03:00" level=warning msg="/Users/Daniil/Downloads/ai-masters-bigdata/hw2/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+spark-worker-1  | /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+spark-worker-1  | Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+spark-worker-1  | 26/11/16 11:23:49 INFO Worker: Started daemon with process name: 1@bfd51a5ca161
+spark-worker-1  | 26/11/16 11:23:49 INFO SignalUtils: Registering signal handler for TERM
+spark-worker-1  | 26/11/16 11:23:49 INFO SignalUtils: Registering signal handler for HUP
+spark-worker-1  | 26/11/16 11:23:49 INFO SignalUtils: Registering signal handler for INT
+spark-worker-1  | 26/11/16 11:23:49 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+spark-worker-1  | 26/11/16 11:23:49 INFO SecurityManager: Changing view acls to: root
+spark-worker-1  | 26/11/16 11:23:49 INFO SecurityManager: Changing modify acls to: root
+spark-worker-1  | 26/11/16 11:23:49 INFO SecurityManager: Changing view acls groups to: 
+spark-worker-1  | 26/11/16 11:23:49 INFO SecurityManager: Changing modify acls groups to: 
+spark-worker-1  | 26/11/16 11:23:49 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-worker-1  | 26/11/16 11:23:49 INFO Utils: Successfully started service 'sparkWorker' on port 46659.
+spark-worker-1  | 26/11/16 11:23:49 INFO Worker: Worker decommissioning not enabled.
+spark-worker-1  | 26/11/16 11:23:49 INFO Worker: Starting Spark worker 172.18.0.2:46659 with 14 cores, 6.7 GiB RAM
+spark-worker-1  | 26/11/16 11:23:49 INFO Worker: Running Spark version 3.5.4
+spark-worker-1  | 26/11/16 11:23:49 INFO Worker: Spark home: /usr/local/lib/python3.12/site-packages/pyspark
+spark-worker-1  | 26/11/16 11:23:49 INFO ResourceUtils: ==============================================================
+spark-worker-1  | 26/11/16 11:23:49 INFO ResourceUtils: No custom resources configured for spark.worker.
+spark-worker-1  | 26/11/16 11:23:49 INFO ResourceUtils: ==============================================================
+spark-worker-1  | 26/11/16 11:23:49 INFO JettyUtils: Start Jetty 0.0.0.0:8081 for WorkerUI
+spark-worker-1  | 26/11/16 11:23:49 INFO Utils: Successfully started service 'WorkerUI' on port 8081.
+spark-worker-1  | 26/11/16 11:23:49 INFO WorkerWebUI: Bound WorkerWebUI to 0.0.0.0, and started at http://bfd51a5ca161:8081
+spark-worker-1  | 26/11/16 11:23:49 INFO Worker: Connecting to master spark-master:7077...
+spark-worker-1  | 26/11/16 11:23:49 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.3:7077 after 11 ms (0 ms spent in bootstraps)
+spark-worker-1  | 26/11/16 11:23:49 INFO Worker: Successfully registered with master spark://spark-master:7077
+postgres-1      | The files belonging to this database system will be owned by user "postgres".
+postgres-1      | This user must also own the server process.
+airflow-init-1  | 
+airflow-init-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-init-1  | DB: postgresql+psycopg2://airflow:***@postgres:5432/airflow
+redis-1         | 1:C 16 Nov 2026 11:23:38.306 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+seaweedfs-1     | I1116 11:23:38.174370 master.go:400 current: 172.18.0.2:9333 peers:
+seaweedfs-1     | I1116 11:23:38.174771 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+airflow-init-1  | Performing upgrade to the metadata database postgresql+psycopg2://airflow:***@postgres:5432/airflow
+airflow-init-1  | [2026-11-16T11:23:53.011+0000] {migration.py:207} INFO - Context impl PostgresqlImpl.
+airflow-init-1  | [2026-11-16T11:23:53.012+0000] {migration.py:210} INFO - Will assume transactional DDL.
+seaweedfs-1     | I1116 11:23:38.174946 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+seaweedfs-1     | I1116 11:23:38.175348 master.go:400 current: 172.18.0.2:9333 peers:
+seaweedfs-1     | I1116 11:23:38.176858 master_server.go:161 Volume Size Limit is 1024 MB
+seaweedfs-1     | I1116 11:23:38.177111 collector.go:84 Reporting anonymous cluster statistics to https://telemetry.seaweedfs.com/api/collect every 24h0m0s once 10 GiB are stored, use -telemetry=false to opt out
+seaweedfs-1     | I1116 11:23:38.177409 master.go:209 Start Seaweed Master 30GB 4.48 530be3e37 at 172.18.0.2:9333
+spark-master-1  | /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+spark-master-1  | Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+postgres-1      | 
+postgres-1      | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1      | The default database encoding has accordingly been set to "UTF8".
+redis-1         | 1:C 16 Nov 2026 11:23:38.306 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1         | 1:C 16 Nov 2026 11:23:38.306 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis-1         | 1:M 16 Nov 2026 11:23:38.307 * monotonic clock: POSIX clock_gettime
+redis-1         | 1:M 16 Nov 2026 11:23:38.307 * Running mode=standalone, port=6379.
+redis-1         | 1:M 16 Nov 2026 11:23:38.308 * Server initialized
+redis-1         | 1:M 16 Nov 2026 11:23:38.308 * Ready to accept connections tcp
+seaweedfs-1     | I1116 11:23:38.178381 volume_grpc_client_to_master.go:98 checkWithMaster 172.18.0.2:9333: get master 172.18.0.2:9333 configuration: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-master-grpc-19333.sock: connect: no such file or directory"
+seaweedfs-1     | I1116 11:23:38.183128 raft_server.go:145 Starting RaftServer with 172.18.0.2:9333
+seaweedfs-1     | I1116 11:23:38.184832 raft_server.go:231 current cluster leader: 
+seaweedfs-1     | I1116 11:23:38.184846 master_server.go:291 [172.18.0.2:9333.19333]  - is the leader.
+seaweedfs-1     | I1116 11:23:38.185095 master.go:279 Start Seaweed Master 30GB 4.48 530be3e37 grpc server at 172.18.0.2:19333
+seaweedfs-1     | I1116 11:23:38.185351 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-master-grpc-19333.sock
+seaweedfs-1     | I1116 11:23:38.185415 master.go:300 bootstrap check in 1.837174223s (peer index 0 of 1)
+seaweedfs-1     | I1116 11:23:38.186141 masterclient.go:271 .master masterClient failed to receive from 172.18.0.2:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+airflow-init-1  | [2026-11-16T11:23:53.012+0000] {migration.py:207} INFO - Context impl PostgresqlImpl.
+airflow-init-1  | [2026-11-16T11:23:53.012+0000] {migration.py:210} INFO - Will assume transactional DDL.
+airflow-init-1  | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+airflow-init-1  | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+airflow-init-1  | INFO  [alembic.runtime.migration] Running stamp_revision  -> 5f2621c13b39
+airflow-init-1  | Database migrating done!
+airflow-init-1  | /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+postgres-1      | The default text search configuration will be set to "english".
+postgres-1      | 
+seaweedfs-1     | I1116 11:23:39.175608 filer.go:370 Initialized credential manager: filer_etc
+seaweedfs-1     | W1116 11:23:39.175679 filer.go:377 Failed to load S3 config file for static identities: read /tmp/s3.json: open /tmp/s3.json: no such file or directory
+seaweedfs-1     | W1116 11:23:39.175948 filer_server.go:227 skipping default store dir in /data/filerldb2
+postgres-1      | Data page checksums are disabled.
+postgres-1      | 
+postgres-1      | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1      | creating subdirectories ... ok
+postgres-1      | selecting dynamic shared memory implementation ... posix
+postgres-1      | selecting default max_connections ... 100
+postgres-1      | selecting default shared_buffers ... 128MB
+postgres-1      | selecting default time zone ... Etc/UTC
+postgres-1      | creating configuration files ... ok
+seaweedfs-1     | I1116 11:23:39.176094 filer_server.go:233 max_file_name_length 255
+seaweedfs-1     | I1116 11:23:39.181108 leveldb2_store.go:43 filer store leveldb2 dir: /data/filerldb2
+postgres-1      | running bootstrap script ... ok
+postgres-1      | performing post-bootstrap initialization ... ok
+postgres-1      | syncing data to disk ... ok
+postgres-1      | 
+postgres-1      | initdb: warning: enabling "trust" authentication for local connections
+spark-master-1  | 26/11/16 11:23:38 INFO Master: Started daemon with process name: 1@7ebfee8919ec
+spark-master-1  | 26/11/16 11:23:38 INFO SignalUtils: Registering signal handler for TERM
+spark-master-1  | 26/11/16 11:23:38 INFO SignalUtils: Registering signal handler for HUP
+postgres-1      | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1      | 
+postgres-1      | Success. You can now start the database server using:
+seaweedfs-1     | I1116 11:23:39.181127 file_util.go:29 Folder /data/filerldb2 Permission: -rwxr-xr-x
+seaweedfs-1     | I1116 11:23:39.181465 masterclient.go:271 .filer masterClient failed to receive from 172.18.0.2:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | I1116 11:23:39.186829 masterclient.go:617 .master masterClient reconnection attempt #1
+seaweedfs-1     | I1116 11:23:39.188424 masterclient.go:271 .master masterClient failed to receive from 172.18.0.2:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | I1116 11:23:39.200783 filer.go:224 create filer.store.id to -2013741062
+seaweedfs-1     | I1116 11:23:39.200803 configuration.go:29 configured filer store to leveldb2
+spark-master-1  | 26/11/16 11:23:38 INFO SignalUtils: Registering signal handler for INT
+spark-master-1  | 26/11/16 11:23:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+airflow-init-1  | /home/airflow/.local/lib/python3.12/site-packages/flask_limiter/extension.py:333 UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+airflow-init-1  | [2026-11-16T11:23:54.501+0000] {override.py:1508} INFO - Inserted Role: Admin
+airflow-init-1  | [2026-11-16T11:23:54.502+0000] {override.py:965} WARNING - No user yet created, use flask fab command to do it.
+airflow-init-1  | [2026-11-16T11:23:54.514+0000] {override.py:1912} INFO - Created Permission View: can edit on Passwords
+airflow-init-1  | [2026-11-16T11:23:54.516+0000] {override.py:1963} INFO - Added Permission can edit on Passwords to role Admin
+seaweedfs-1     | I1116 11:23:39.200885 filer_server_tus_session.go:637 TUS session cleanup started with interval 1h0m0s
+seaweedfs-1     | I1116 11:23:39.978619 volume_grpc_client_to_master.go:107 Volume server start with seed master nodes: [172.18.0.2:9333]
+seaweedfs-1     | I1116 11:23:39.978876 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-volume-grpc-18080.sock
+spark-master-1  | 26/11/16 11:23:38 INFO SecurityManager: Changing view acls to: root
+spark-master-1  | 26/11/16 11:23:38 INFO SecurityManager: Changing modify acls to: root
+spark-master-1  | 26/11/16 11:23:38 INFO SecurityManager: Changing view acls groups to: 
+spark-master-1  | 26/11/16 11:23:38 INFO SecurityManager: Changing modify acls groups to: 
+spark-master-1  | 26/11/16 11:23:38 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-master-1  | 26/11/16 11:23:38 INFO Utils: Successfully started service 'sparkMaster' on port 7077.
+airflow-init-1  | [2026-11-16T11:23:54.517+0000] {override.py:1912} INFO - Created Permission View: can read on Passwords
+airflow-init-1  | [2026-11-16T11:23:54.518+0000] {override.py:1963} INFO - Added Permission can read on Passwords to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.523+0000] {override.py:1912} INFO - Created Permission View: can edit on My Password
+airflow-init-1  | [2026-11-16T11:23:54.524+0000] {override.py:1963} INFO - Added Permission can edit on My Password to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.526+0000] {override.py:1912} INFO - Created Permission View: can read on My Password
+airflow-init-1  | [2026-11-16T11:23:54.527+0000] {override.py:1963} INFO - Added Permission can read on My Password to role Admin
+seaweedfs-1     | I1116 11:23:39.978901 volume.go:626 Start Seaweed volume server 30GB 4.48 530be3e37 at 172.18.0.2:8080
+seaweedfs-1     | I1116 11:23:39.979359 volume_grpc_client_to_master.go:181 Heartbeat to: 172.18.0.2:9333
+seaweedfs-1     | I1116 11:23:39.980828 volume_grpc_client_to_master.go:127 heartbeat to 172.18.0.2:9333 error: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | I1116 11:23:40.023875 masterclient.go:650 No existing leader found!
+seaweedfs-1     | I1116 11:23:40.023911 raft_server.go:311 Initializing new cluster
+seaweedfs-1     | I1116 11:23:40.024000 master_server.go:256 leader change event:  => 172.18.0.2:9333.19333
+seaweedfs-1     | I1116 11:23:40.024057 master_server.go:259 [172.18.0.2:9333.19333] 172.18.0.2:9333.19333 becomes leader.
+postgres-1      | 
+postgres-1      |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1      | 
+postgres-1      | waiting for server to start....2026-11-16 11:23:38.612 UTC [48] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+postgres-1      | 2026-11-16 11:23:38.613 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+spark-master-1  | 26/11/16 11:23:38 INFO Master: Starting Spark master at spark://spark-master:7077
+spark-master-1  | 26/11/16 11:23:38 INFO Master: Running Spark version 3.5.4
+airflow-init-1  | [2026-11-16T11:23:54.529+0000] {override.py:1912} INFO - Created Permission View: can edit on My Profile
+airflow-init-1  | [2026-11-16T11:23:54.530+0000] {override.py:1963} INFO - Added Permission can edit on My Profile to role Admin
+seaweedfs-1     | I1116 11:23:40.027172 cluster_commands.go:40 TopologyId generated and applied on leader: bdf8743a-1396-4698-b226-6e26a8046664
+seaweedfs-1     | I1116 11:23:40.027407 raft_common.go:60 TopologyId generated: bdf8743a-1396-4698-b226-6e26a8046664
+seaweedfs-1     | I1116 11:23:40.029500 master_server.go:359 snapshot taken to persist TopologyId bdf8743a-1396-4698-b226-6e26a8046664
+seaweedfs-1     | I1116 11:23:40.182301 masterclient.go:617 .filer masterClient reconnection attempt #1
+postgres-1      | 2026-11-16 11:23:38.616 UTC [51] LOG:  database system was shut down at 2026-11-16 11:23:38 UTC
+postgres-1      | 2026-11-16 11:23:38.618 UTC [48] LOG:  database system is ready to accept connections
+seaweedfs-1     | I1116 11:23:40.183372 master_grpc_server.go:598 + client .filer@172.18.0.2:8888.18888
+seaweedfs-1     | I1116 11:23:40.183797 masterclient.go:397 updateVidMap ignore short heartbeat: volume_location:{leader:"172.18.0.2:9333.19333"}
+seaweedfs-1     | I1116 11:23:40.188916 masterclient.go:617 .master masterClient reconnection attempt #2
+seaweedfs-1     | I1116 11:23:40.190056 master_grpc_server.go:598 + client .master@172.18.0.2:9333.19333
+seaweedfs-1     | I1116 11:23:40.190466 masterclient.go:397 updateVidMap ignore short heartbeat: volume_location:{leader:"172.18.0.2:9333.19333"}
+seaweedfs-1     | I1116 11:23:40.190581 masterclient.go:331 + master@172.18.0.2:9333 noticed .filer 172.18.0.2:8888.18888
+seaweedfs-1     | I1116 11:23:40.190611 masterclient.go:331 + master@172.18.0.2:9333 noticed .master 172.18.0.2:9333.19333
+seaweedfs-1     | I1116 11:23:40.277873 master_client.go:24 the cluster has 1 filer
+spark-master-1  | 26/11/16 11:23:38 INFO JettyUtils: Start Jetty 0.0.0.0:8080 for MasterUI
+seaweedfs-1     | I1116 11:23:40.277913 filer_server.go:304 172.18.0.2:8888 bootstrap from peers [node_type:"filer" address:"172.18.0.2:8888.18888" is_add:true created_at_ns:1794828220183393675]
+seaweedfs-1     | I1116 11:23:40.278012 filer.go:159 172.18.0.2:8888 aggregate from peers [172.18.0.2:8888]
+seaweedfs-1     | I1116 11:23:40.278662 meta_aggregator.go:335 loopSubscribeToOneFiler read 172.18.0.2:8888 start from 2026-11-16 11:22:40.277899133 +0000 UTC 1794828160277899133
+seaweedfs-1     | I1116 11:23:40.278674 filer.go:448 Start Seaweed Filer 30GB 4.48 530be3e37 at 172.18.0.2:8888
+seaweedfs-1     | I1116 11:23:40.279259 meta_aggregator.go:351 subscribing remote 172.18.0.2:8888 meta change: connecting to peer filer 172.18.0.2:8888: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-filer-grpc-18888.sock: connect: no such file or directory"
+seaweedfs-1     | I1116 11:23:40.279463 filer.go:477 Registered IAM gRPC service on filer (unauthenticated; set jwt.filer_signing.key in security.toml to require admin Bearer token)
+seaweedfs-1     | I1116 11:23:40.279646 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-filer-grpc-18888.sock
+seaweedfs-1     | I1116 11:23:41.181670 s3.go:312 S3 read filer buckets dir: /buckets
+seaweedfs-1     | I1116 11:23:41.181701 s3.go:313 S3 read filer maxMB: 4
+seaweedfs-1     | I1116 11:23:41.181711 s3.go:315 S3 read master addresses for discovery: [172.18.0.2:9333]
+spark-master-1  | 26/11/16 11:23:38 INFO Utils: Successfully started service 'MasterUI' on port 8080.
+spark-master-1  | 26/11/16 11:23:38 INFO MasterWebUI: Bound MasterWebUI to 0.0.0.0, and started at http://7ebfee8919ec:8080
+spark-master-1  | 26/11/16 11:23:39 INFO Master: I have been elected leader! New state: ALIVE
+spark-master-1  | 26/11/16 11:23:49 INFO Master: Registering worker 172.18.0.2:46659 with 14 cores, 6.7 GiB RAM
+postgres-1      |  done
+postgres-1      | server started
+postgres-1      | CREATE DATABASE
+postgres-1      | 
+postgres-1      | 
+postgres-1      | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1      | 
+postgres-1      | waiting for server to shut down....2026-11-16 11:23:38.756 UTC [48] LOG:  received fast shutdown request
+seaweedfs-1     | I1116 11:23:41.181724 s3.go:323 connected to filers [172.18.0.2:8888]
+seaweedfs-1     | I1116 11:23:41.181750 s3.go:344 Starting S3 API Server with standard IAM
+seaweedfs-1     | W1116 11:23:41.182476 auth_credentials.go:634 fail to read /tmp/s3.json : open /tmp/s3.json: no such file or directory
+seaweedfs-1     | F1116 11:23:41.182502 auth_credentials.go:376 fail to load config file /tmp/s3.json: fail to read /tmp/s3.json : open /tmp/s3.json: no such file or directory
+seaweedfs-1     | I1116 11:23:41.185382 lock_ring_manager.go:159 LockRing: broadcasting ring update for group "" version 1794828221185365175: [172.18.0.2:8888.18888]
+postgres-1      | 2026-11-16 11:23:38.756 UTC [48] LOG:  aborting any active transactions
+postgres-1      | 2026-11-16 11:23:38.757 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+postgres-1      | 2026-11-16 11:23:38.758 UTC [49] LOG:  shutting down
+postgres-1      | 2026-11-16 11:23:38.758 UTC [49] LOG:  checkpoint starting: shutdown immediate
+postgres-1      | 2026-11-16 11:23:38.781 UTC [49] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.014 s, total=0.024 s; sync files=301, longest=0.005 s, average=0.001 s; distance=4255 kB, estimate=4255 kB; lsn=0/1912070, redo lsn=0/1912070
+postgres-1      | 2026-11-16 11:23:38.785 UTC [48] LOG:  database system is shut down
+postgres-1      |  done
+postgres-1      | server stopped
+postgres-1      | 
+postgres-1      | PostgreSQL init process complete; ready for start up.
+postgres-1      | 
+postgres-1      | 2026-11-16 11:23:38.866 UTC [1] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+airflow-init-1  | [2026-11-16T11:23:54.532+0000] {override.py:1912} INFO - Created Permission View: can read on My Profile
+airflow-init-1  | [2026-11-16T11:23:54.533+0000] {override.py:1963} INFO - Added Permission can read on My Profile to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.542+0000] {override.py:1912} INFO - Created Permission View: can create on Users
+airflow-init-1  | [2026-11-16T11:23:54.544+0000] {override.py:1963} INFO - Added Permission can create on Users to role Admin
+postgres-1      | 2026-11-16 11:23:38.866 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1      | 2026-11-16 11:23:38.866 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+airflow-init-1  | [2026-11-16T11:23:54.545+0000] {override.py:1912} INFO - Created Permission View: can read on Users
+airflow-init-1  | [2026-11-16T11:23:54.546+0000] {override.py:1963} INFO - Added Permission can read on Users to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.547+0000] {override.py:1912} INFO - Created Permission View: can edit on Users
+airflow-init-1  | [2026-11-16T11:23:54.548+0000] {override.py:1963} INFO - Added Permission can edit on Users to role Admin
+postgres-1      | 2026-11-16 11:23:38.868 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1      | 2026-11-16 11:23:38.869 UTC [64] LOG:  database system was shut down at 2026-11-16 11:23:38 UTC
+postgres-1      | 2026-11-16 11:23:38.872 UTC [1] LOG:  database system is ready to accept connections
+postgres-1      | 2026-11-16 11:23:51.648 UTC [75] ERROR:  relation "log" does not exist at character 13
+airflow-init-1  | [2026-11-16T11:23:54.549+0000] {override.py:1912} INFO - Created Permission View: can delete on Users
+airflow-init-1  | [2026-11-16T11:23:54.550+0000] {override.py:1963} INFO - Added Permission can delete on Users to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.553+0000] {override.py:1912} INFO - Created Permission View: menu access on List Users
+airflow-init-1  | [2026-11-16T11:23:54.554+0000] {override.py:1963} INFO - Added Permission menu access on List Users to role Admin
+postgres-1      | 2026-11-16 11:23:51.648 UTC [75] STATEMENT:  INSERT INTO log (dttm, event, owner, extra) VALUES ('2026-11-16T11:23:51.642392+00:00'::timestamptz, 'cli_check', 'airflow', '{"host_name": "61bba2feac11", "full_command": "[''/home/airflow/.local/bin/airflow'', ''db'', ''check'']"}') RETURNING log.id
+postgres-1      | 2026-11-16 11:23:52.744 UTC [76] ERROR:  relation "log" does not exist at character 13
+airflow-init-1  | [2026-11-16T11:23:54.556+0000] {override.py:1912} INFO - Created Permission View: menu access on Security
+airflow-init-1  | [2026-11-16T11:23:54.557+0000] {override.py:1963} INFO - Added Permission menu access on Security to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.565+0000] {override.py:1912} INFO - Created Permission View: can create on Roles
+airflow-init-1  | [2026-11-16T11:23:54.566+0000] {override.py:1963} INFO - Added Permission can create on Roles to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.567+0000] {override.py:1912} INFO - Created Permission View: can read on Roles
+airflow-init-1  | [2026-11-16T11:23:54.568+0000] {override.py:1963} INFO - Added Permission can read on Roles to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.569+0000] {override.py:1912} INFO - Created Permission View: can edit on Roles
+airflow-init-1  | [2026-11-16T11:23:54.571+0000] {override.py:1963} INFO - Added Permission can edit on Roles to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.572+0000] {override.py:1912} INFO - Created Permission View: can delete on Roles
+airflow-init-1  | [2026-11-16T11:23:54.573+0000] {override.py:1963} INFO - Added Permission can delete on Roles to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.576+0000] {override.py:1912} INFO - Created Permission View: menu access on List Roles
+airflow-init-1  | [2026-11-16T11:23:54.577+0000] {override.py:1963} INFO - Added Permission menu access on List Roles to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.582+0000] {override.py:1912} INFO - Created Permission View: can read on User Stats Chart
+postgres-1      | 2026-11-16 11:23:52.744 UTC [76] STATEMENT:  INSERT INTO log (dttm, event, owner, extra) VALUES ('2026-11-16T11:23:52.739174+00:00'::timestamptz, 'cli_migratedb', 'airflow', '{"host_name": "61bba2feac11", "full_command": "[''/home/airflow/.local/bin/airflow'', ''db'', ''migrate'']"}') RETURNING log.id
+postgres-1      | 2026-11-16 11:23:53.000 UTC [76] ERROR:  relation "connection" does not exist at character 33
+postgres-1      | 2026-11-16 11:23:53.000 UTC [76] STATEMENT:  SELECT connection.conn_id 
+postgres-1      | 	FROM connection GROUP BY connection.conn_id 
+postgres-1      | 	HAVING count(*) > 1
+postgres-1      | 2026-11-16 11:23:53.000 UTC [76] ERROR:  relation "connection" does not exist at character 33
+airflow-init-1  | [2026-11-16T11:23:54.583+0000] {override.py:1963} INFO - Added Permission can read on User Stats Chart to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.585+0000] {override.py:1912} INFO - Created Permission View: menu access on User's Statistics
+postgres-1      | 2026-11-16 11:23:53.000 UTC [76] STATEMENT:  SELECT connection.conn_id 
+postgres-1      | 	FROM connection 
+postgres-1      | 	WHERE connection.conn_type IS NULL
+postgres-1      | 2026-11-16 11:23:53.010 UTC [76] ERROR:  relation "ab_user" does not exist at character 31
+postgres-1      | 2026-11-16 11:23:53.010 UTC [76] STATEMENT:  SELECT ab_user.username 
+postgres-1      | 	FROM ab_user GROUP BY ab_user.username 
+postgres-1      | 	HAVING count(*) > 1
+airflow-init-1  | [2026-11-16T11:23:54.587+0000] {override.py:1963} INFO - Added Permission menu access on User's Statistics to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.595+0000] {override.py:1912} INFO - Created Permission View: can read on Permissions
+airflow-init-1  | [2026-11-16T11:23:54.596+0000] {override.py:1963} INFO - Added Permission can read on Permissions to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.598+0000] {override.py:1912} INFO - Created Permission View: menu access on Actions
+airflow-init-1  | [2026-11-16T11:23:54.599+0000] {override.py:1963} INFO - Added Permission menu access on Actions to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.608+0000] {override.py:1912} INFO - Created Permission View: can read on View Menus
+postgres-1      | 2026-11-16 11:23:53.011 UTC [76] ERROR:  relation "ab_register_user" does not exist at character 40
+postgres-1      | 2026-11-16 11:23:53.011 UTC [76] STATEMENT:  SELECT ab_register_user.username 
+postgres-1      | 	FROM ab_register_user GROUP BY ab_register_user.username 
+postgres-1      | 	HAVING count(*) > 1
+airflow-init-1  | [2026-11-16T11:23:54.609+0000] {override.py:1963} INFO - Added Permission can read on View Menus to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.611+0000] {override.py:1912} INFO - Created Permission View: menu access on Resources
+airflow-init-1  | [2026-11-16T11:23:54.612+0000] {override.py:1963} INFO - Added Permission menu access on Resources to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.620+0000] {override.py:1912} INFO - Created Permission View: can read on Permission Views
+airflow-init-1  | [2026-11-16T11:23:54.622+0000] {override.py:1963} INFO - Added Permission can read on Permission Views to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.624+0000] {override.py:1912} INFO - Created Permission View: menu access on Permission Pairs
+airflow-init-1  | [2026-11-16T11:23:54.625+0000] {override.py:1963} INFO - Added Permission menu access on Permission Pairs to role Admin
+airflow-init-1  | [2026-11-16T11:23:54.978+0000] {override.py:1597} INFO - Added user airflow
+airflow-init-1  | User "airflow" created with role "Admin"

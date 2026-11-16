@@ -1,0 +1,39 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 380B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 69B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3 done
+#5 DONE 0.0s
+
+#6 [2/4] COPY requirements.txt /check/requirements.txt
+#6 CACHED
+
+#7 [3/4] RUN pip install --no-cache-dir -r /check/requirements.txt
+#7 CACHED
+
+#8 [4/4] COPY observe.py /check/observe.py
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:12c77f2ee4e36d3a9b4857f6f0109c109977f0f29958dd27746a8271d210ae8e done
+#9 exporting config sha256:42e40dc42cad53c75f344a2f29b04993372199e7b856d43d07f2d2c25fe53b05 done
+#9 exporting attestation manifest sha256:11726fad204da30d378e2d33b29d9cec792a9a538829b53151fd6a6c707cac00 done
+#9 exporting manifest list sha256:45219e6fa8a88869acc62a77852f9e11867e7c859e29cdde1f4e9b53e77b909d done
+#9 naming to moby-dangling@sha256:45219e6fa8a88869acc62a77852f9e11867e7c859e29cdde1f4e9b53e77b909d done
+#9 unpacking to moby-dangling@sha256:45219e6fa8a88869acc62a77852f9e11867e7c859e29cdde1f4e9b53e77b909d done
+#9 DONE 0.0s

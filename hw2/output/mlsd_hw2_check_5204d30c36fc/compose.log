@@ -1,0 +1,206 @@
+time="2026-11-16T14:08:04+03:00" level=warning msg="/Users/Daniil/Downloads/ai-masters-bigdata/hw2/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image mlsd_hw2_check_5204d30c36fc-airflow-scheduler Building 
+ Image mlsd_hw2_check_5204d30c36fc-spark-master Building 
+ Image mlsd_hw2_check_5204d30c36fc-airflow-init Building 
+ Image mlsd_hw2_check_5204d30c36fc-spark-worker Building 
+ Image mlsd_hw2_check_5204d30c36fc-airflow-webserver Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.80kB done
+#1 DONE 0.0s
+
+#2 [spark-master internal] load build definition from Dockerfile
+#2 transferring dockerfile: 497B done
+#2 DONE 0.0s
+
+#3 [airflow-scheduler internal] load build definition from Dockerfile
+#3 transferring dockerfile: 464B done
+#3 DONE 0.0s
+
+#4 [airflow-scheduler internal] load metadata for docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#4 DONE 0.0s
+
+#5 [spark-master internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#5 DONE 0.0s
+
+#6 [airflow-webserver internal] load metadata for docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#6 DONE 0.0s
+
+#7 [spark-master internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [airflow-init internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [spark-master stage-0 1/5] FROM docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#9 resolve docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3 done
+#9 DONE 0.0s
+
+#10 [airflow-scheduler stage-0 1/4] FROM docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#10 resolve docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79 done
+#10 DONE 0.0s
+
+#11 [spark-worker] FROM docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#11 resolve docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 done
+#11 DONE 0.0s
+
+#12 [spark-master internal] load build context
+#12 transferring context: 37B done
+#12 DONE 0.0s
+
+#13 [airflow-init internal] load build context
+#13 transferring context: 37B done
+#13 DONE 0.0s
+
+#14 [airflow-init stage-0 2/4] COPY --from=eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 /opt/java/openjdk /opt/java/openjdk
+#14 CACHED
+
+#15 [airflow-init stage-0 3/4] COPY requirements.txt .
+#15 CACHED
+
+#16 [airflow-init stage-0 4/4] RUN pip install --no-cache-dir -r requirements.txt
+#16 CACHED
+
+#17 [spark-master stage-0 4/5] COPY requirements.txt .
+#17 CACHED
+
+#18 [spark-master stage-0 3/5] RUN apt-get update && apt-get install -y curl && apt-get clean
+#18 CACHED
+
+#19 [spark-master stage-0 2/5] COPY --from=eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 /opt/java/openjdk /opt/java/openjdk
+#19 CACHED
+
+#20 [spark-worker stage-0 5/5] RUN pip install --no-cache-dir -r requirements.txt
+#20 CACHED
+
+#21 [airflow-webserver] exporting to image
+#21 exporting layers done
+#21 exporting manifest sha256:bf7f072cc4304bed1ccf1c0b344f6d92bfd54e372a4a6a595b5f83c7d38c5fdf done
+#21 exporting config sha256:16363293d67ddec2d0daf7a71b6d5a5bd78a5dddad19a19f6147a39eecefcf33 0.0s done
+#21 exporting attestation manifest sha256:a91c63ab6e122800ba4b26fb96f2db0d06b0d428c79ddb9edf203b064d1d4e68 0.0s done
+#21 exporting manifest list sha256:1db9cff7ed20d17b1a8ab6e8d27999256f79e8cd5db99ce8111f5a871f1ead80
+#21 exporting manifest list sha256:1db9cff7ed20d17b1a8ab6e8d27999256f79e8cd5db99ce8111f5a871f1ead80 0.0s done
+#21 naming to docker.io/library/mlsd_hw2_check_5204d30c36fc-airflow-webserver:latest done
+#21 unpacking to docker.io/library/mlsd_hw2_check_5204d30c36fc-airflow-webserver:latest done
+#21 DONE 0.1s
+
+#22 [spark-worker] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:1616c8d92ffdbc88a6abc8ab63baa59a007b48b828bd84fe3a0cb1f4b55a35c4 done
+#22 exporting config sha256:be2d4ce8c1367d2340dffb995456511dcfdbc8ee9b8160280df8a53f8431c5a2 0.0s done
+#22 exporting attestation manifest sha256:27d0aa54d3fd4d0aac1e1f5682f8da48319234164507af5a51abaf711a86ebf2 0.0s done
+#22 exporting manifest list sha256:a9b69b90ced440acb3e846976b44b38e0f03de7c99f99e1dece77111a86cb2ba 0.0s done
+#22 naming to docker.io/library/mlsd_hw2_check_5204d30c36fc-spark-worker:latest done
+#22 unpacking to docker.io/library/mlsd_hw2_check_5204d30c36fc-spark-worker:latest done
+#22 DONE 0.1s
+
+#23 [spark-master] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:1702c336d5ac6febf5c713c48f1abe4db084821209ef1472b24bb5f973302842 done
+#23 exporting config sha256:2c467bad189bc2fb749bc519e3ac91370652135a0e283ecfa94d4aa704828cbb 0.0s done
+#23 exporting attestation manifest sha256:7887be03b55017afb28c97cec47f1e3eba229c32480f44584c9e21992e036b75 0.0s done
+#23 exporting manifest list sha256:087585ec4a17869e66f8ab54a1d791e47c52574604656a0e963eba89dac6a31f 0.0s done
+#23 naming to docker.io/library/mlsd_hw2_check_5204d30c36fc-spark-master:latest done
+#23 unpacking to docker.io/library/mlsd_hw2_check_5204d30c36fc-spark-master:latest done
+#23 DONE 0.1s
+
+#24 [airflow-scheduler] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:c6328aa875feda16c0fe6dc0c6b6ef043a41d78ac9b3041e8fc8169c84f9c03b done
+#24 exporting config sha256:4561c95b876b37329a0223d621e2fe12fa1a130394cae206a490dadbc2faacdf 0.0s done
+#24 exporting attestation manifest sha256:bd3505a6be0b8dc6de73adfa9d543fc67cac607cbf2f7c43447f573de0baa207 0.0s done
+#24 exporting manifest list sha256:9dba63662987b012e19d064e60cd86d6a14165fcdde1b0d5fa0cb40ef384b10c 0.0s done
+#24 naming to docker.io/library/mlsd_hw2_check_5204d30c36fc-airflow-scheduler:latest done
+#24 unpacking to docker.io/library/mlsd_hw2_check_5204d30c36fc-airflow-scheduler:latest done
+#24 DONE 0.1s
+
+#25 [airflow-init] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:48049b1cbbe311555f6ac3eae8060565afa804df6b05e8e2b7b704f0ff3e05df done
+#25 exporting config sha256:54a6ac7911d2139e47a540ef620c57e468da04ca2cdbb77f3555ee2a0c30a276 0.0s done
+#25 exporting attestation manifest sha256:b9dfad36992a01bc3dd5a874f7c45e6362bd63eebbf3241e1fb4235263253450 0.0s done
+#25 exporting manifest list sha256:2a7179e4565d34e678169e0a3603d567d16b74367af1734f541b169a180f516c 0.0s done
+#25 naming to docker.io/library/mlsd_hw2_check_5204d30c36fc-airflow-init:latest done
+#25 unpacking to docker.io/library/mlsd_hw2_check_5204d30c36fc-airflow-init:latest done
+#25 DONE 0.1s
+
+#26 [spark-worker] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#27 [airflow-init] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [airflow-webserver] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#29 [spark-master] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#30 [airflow-scheduler] resolving provenance for metadata file
+#30 DONE 0.0s
+ Image mlsd_hw2_check_5204d30c36fc-airflow-init Built 
+ Image mlsd_hw2_check_5204d30c36fc-airflow-scheduler Built 
+ Image mlsd_hw2_check_5204d30c36fc-airflow-webserver Built 
+ Image mlsd_hw2_check_5204d30c36fc-spark-master Built 
+ Image mlsd_hw2_check_5204d30c36fc-spark-worker Built 
+ Network mlsd_hw2_check_5204d30c36fc_default Creating 
+ Network mlsd_hw2_check_5204d30c36fc_default Creating 
+ Network mlsd_hw2_check_5204d30c36fc_default Created 
+ Network mlsd_hw2_check_5204d30c36fc_default Created 
+ Container mlsd_hw2_check_5204d30c36fc-redis-1 Creating 
+ Container mlsd_hw2_check_5204d30c36fc-postgres-1 Creating 
+ Container mlsd_hw2_check_5204d30c36fc-seaweedfs-1 Creating 
+ Container mlsd_hw2_check_5204d30c36fc-spark-master-1 Creating 
+ Container mlsd_hw2_check_5204d30c36fc-spark-master-1 Created 
+ Container mlsd_hw2_check_5204d30c36fc-spark-worker-1 Creating 
+ Container mlsd_hw2_check_5204d30c36fc-redis-1 Created 
+ Container mlsd_hw2_check_5204d30c36fc-seaweedfs-1 Created 
+ Container mlsd_hw2_check_5204d30c36fc-postgres-1 Created 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Creating 
+ Container mlsd_hw2_check_5204d30c36fc-spark-worker-1 Created 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Created 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-webserver-1 Creating 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-scheduler-1 Creating 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-scheduler-1 Created 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-webserver-1 Created 
+ Container mlsd_hw2_check_5204d30c36fc-spark-master-1 Starting 
+ Container mlsd_hw2_check_5204d30c36fc-seaweedfs-1 Starting 
+ Container mlsd_hw2_check_5204d30c36fc-redis-1 Starting 
+ Container mlsd_hw2_check_5204d30c36fc-postgres-1 Starting 
+ Container mlsd_hw2_check_5204d30c36fc-spark-master-1 Started 
+ Container mlsd_hw2_check_5204d30c36fc-spark-master-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-seaweedfs-1 Started 
+ Container mlsd_hw2_check_5204d30c36fc-redis-1 Started 
+ Container mlsd_hw2_check_5204d30c36fc-postgres-1 Started 
+ Container mlsd_hw2_check_5204d30c36fc-postgres-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-spark-master-1 Healthy 
+ Container mlsd_hw2_check_5204d30c36fc-spark-worker-1 Starting 
+ Container mlsd_hw2_check_5204d30c36fc-spark-worker-1 Started 
+ Container mlsd_hw2_check_5204d30c36fc-postgres-1 Healthy 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Starting 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Started 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Exited 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Exited 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-scheduler-1 Starting 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-webserver-1 Starting 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-scheduler-1 Started 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-webserver-1 Started 
+ Container mlsd_hw2_check_5204d30c36fc-seaweedfs-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-redis-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-webserver-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-postgres-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-scheduler-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-spark-master-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-spark-worker-1 Waiting 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-init-1 Exited 
+ Container mlsd_hw2_check_5204d30c36fc-redis-1 Healthy 
+ Container mlsd_hw2_check_5204d30c36fc-postgres-1 Healthy 
+ Container mlsd_hw2_check_5204d30c36fc-spark-master-1 Healthy 
+ Container mlsd_hw2_check_5204d30c36fc-spark-worker-1 Healthy 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-scheduler-1 Healthy 
+ Container mlsd_hw2_check_5204d30c36fc-airflow-webserver-1 Healthy 
+container mlsd_hw2_check_5204d30c36fc-seaweedfs-1 is unhealthy
