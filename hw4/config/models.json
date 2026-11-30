@@ -1,0 +1,39 @@
+{
+  "schema_version": "hw4-models-v1",
+  "default_model": {
+    "model_name": "hw4-logistic",
+    "model_version": "1",
+    "activation_id": "init-default-hw4-logistic-v1"
+  },
+  "features": [
+    {"name": "order_count_90d", "type": "int"},
+    {"name": "total_amount_90d", "type": "decimal(20,6)"},
+    {"name": "average_order_amount_90d", "type": "decimal(20,2)"},
+    {"name": "days_since_last_order", "type": "int"},
+    {"name": "distinct_stock_codes_90d", "type": "int"},
+    {"name": "return_rate_90d", "type": "decimal(10,6)"},
+    {"name": "order_count_30d", "type": "int"},
+    {"name": "total_amount_30d", "type": "decimal(20,6)"}
+  ],
+  "models": [
+    {
+      "model_name": "hw4-logistic",
+      "family": "logistic",
+      "params": {
+        "C": 1.0,
+        "max_iter": 1000,
+        "random_state": 2026
+      }
+    },
+    {
+      "model_name": "hw4-boosting",
+      "family": "boosting",
+      "params": {
+        "max_iter": 50,
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "random_state": 2026
+      }
+    }
+  ]
+}
