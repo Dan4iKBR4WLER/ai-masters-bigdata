@@ -1,0 +1,504 @@
+ Image hw3_check_445ba0abf3b8483b_build_1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 590B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 315B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#5 resolve docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 39B done
+#6 DONE 0.0s
+
+#7 [2/5] RUN apt-get update && apt-get install -y curl gcc libpq-dev && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/5] COPY requirements.lock /requirements.lock
+#8 DONE 0.3s
+
+#9 [4/5] RUN pip install --no-cache-dir -r /requirements.lock
+#9 1.997 Collecting apache-airflow==2.10.5 (from -r /requirements.lock (line 1))
+#9 3.671   Downloading apache_airflow-2.10.5-py3-none-any.whl.metadata (45 kB)
+#9 4.487 Collecting apache-airflow-providers-apache-spark==4.11.3 (from -r /requirements.lock (line 2))
+#9 4.711   Downloading apache_airflow_providers_apache_spark-4.11.3-py3-none-any.whl.metadata (6.3 kB)
+#9 4.977 Collecting pyspark==3.5.4 (from -r /requirements.lock (line 3))
+#9 5.338   Downloading pyspark-3.5.4.tar.gz (317.3 MB)
+#9 295.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 317.3/317.3 MB 466.5 kB/s eta 0:00:00
+#9 297.4   Installing build dependencies: started
+#9 302.4   Installing build dependencies: finished with status 'done'
+#9 302.4   Getting requirements to build wheel: started
+#9 302.5   Getting requirements to build wheel: finished with status 'done'
+#9 302.5   Preparing metadata (pyproject.toml): started
+#9 302.6   Preparing metadata (pyproject.toml): finished with status 'done'
+#9 303.9 Collecting mlflow==2.22.0 (from -r /requirements.lock (line 4))
+#9 304.1   Downloading mlflow-2.22.0-py3-none-any.whl.metadata (30 kB)
+#9 304.7 Collecting scikit-learn==1.5.2 (from -r /requirements.lock (line 5))
+#9 304.9   Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (13 kB)
+#9 306.0 Collecting numpy==1.26.4 (from -r /requirements.lock (line 6))
+#9 306.3   Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (62 kB)
+#9 307.1 Collecting scipy==1.14.1 (from -r /requirements.lock (line 7))
+#9 307.4   Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (113 kB)
+#9 308.5 Collecting pandas==2.1.4 (from -r /requirements.lock (line 8))
+#9 308.7   Downloading pandas-2.1.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (18 kB)
+#9 309.5 Collecting pyarrow==19.0.0 (from -r /requirements.lock (line 9))
+#9 309.7   Downloading pyarrow-19.0.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (3.3 kB)
+#9 310.1 Collecting joblib==1.4.2 (from -r /requirements.lock (line 10))
+#9 310.4   Downloading joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+#9 311.5 Collecting boto3==1.36.3 (from -r /requirements.lock (line 11))
+#9 311.7   Downloading boto3-1.36.3-py3-none-any.whl.metadata (6.6 kB)
+#9 312.3 Collecting psycopg2-binary==2.9.10 (from -r /requirements.lock (line 12))
+#9 312.6   Downloading psycopg2_binary-2.9.10-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.9 kB)
+#9 313.1 Collecting requests==2.32.3 (from -r /requirements.lock (line 13))
+#9 313.5   Downloading requests-2.32.3-py3-none-any.whl.metadata (4.6 kB)
+#9 313.9 Collecting alembic<2.0,>=1.13.1 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 314.3   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#9 314.6 Collecting argcomplete>=1.10 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 315.0   Downloading argcomplete-3.8.0-py3-none-any.whl.metadata (16 kB)
+#9 315.3 Collecting asgiref>=2.3.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 315.5   Downloading asgiref-3.13.0-py3-none-any.whl.metadata (12 kB)
+#9 315.9 Collecting attrs>=22.1.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 316.2   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#9 316.5 Collecting blinker>=1.6.2 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 316.7   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 317.1 Collecting colorlog>=6.8.2 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 317.3   Downloading colorlog-6.12.0-py3-none-any.whl.metadata (11 kB)
+#9 317.6 Collecting configupdater>=3.1.1 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 317.9   Downloading configupdater-4.1.1-py3-none-any.whl.metadata (12 kB)
+#9 318.3 Collecting connexion<3.0,>=2.14.2 (from connexion[flask]<3.0,>=2.14.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 318.5   Downloading connexion-2.15.1-py3-none-any.whl.metadata (27 kB)
+#9 319.0 Collecting cron-descriptor>=1.2.24 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 319.2   Downloading cron_descriptor-2.3.7-py3-none-any.whl.metadata (10 kB)
+#9 319.5 Collecting croniter>=2.0.2 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 319.8   Downloading croniter-7.0.0-py3-none-any.whl.metadata (26 kB)
+#9 320.8 Collecting cryptography>=41.0.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 321.2   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_aarch64.whl.metadata (4.4 kB)
+#9 321.6 Collecting deprecated>=1.2.13 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 321.8   Downloading deprecated-3.0.1-py3-none-any.whl.metadata (6.5 kB)
+#9 322.1 Collecting dill>=0.2.2 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 322.4   Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+#9 322.7 Collecting flask-caching>=2.0.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 323.0   Downloading flask_caching-2.5.1-py3-none-any.whl.metadata (2.0 kB)
+#9 323.3 Collecting flask-session<0.6,>=0.4.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 323.6   Downloading flask_session-0.5.0-py3-none-any.whl.metadata (1.4 kB)
+#9 323.8 Collecting flask-wtf>=1.1.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 324.1   Downloading flask_wtf-1.3.0-py3-none-any.whl.metadata (3.4 kB)
+#9 324.4 Collecting flask<2.3,>=2.2.1 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 324.7   Downloading Flask-2.2.5-py3-none-any.whl.metadata (3.9 kB)
+#9 325.1 Collecting fsspec>=2023.10.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 325.4   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+#9 326.1 Collecting google-re2>=1.1 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 326.4   Downloading google_re2-1.1.20251105-1-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (2.4 kB)
+#9 326.8 Collecting gunicorn>=20.1.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 327.1   Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+#9 327.4 Collecting httpx>=0.25.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 327.8   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#9 328.2 Collecting itsdangerous>=2.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 328.4   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 328.8 Collecting jinja2>=3.0.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 329.0   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 329.3 Collecting jsonschema>=4.18.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 329.6   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#9 330.1 Collecting lazy-object-proxy>=1.2.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 330.3   Downloading lazy_object_proxy-1.13.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (5.1 kB)
+#9 330.6 Collecting linkify-it-py>=2.0.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 330.9   Downloading linkify_it_py-2.2.0-py3-none-any.whl.metadata (8.6 kB)
+#9 331.1 Collecting lockfile>=0.12.2 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 331.4   Downloading lockfile-0.12.2-py2.py3-none-any.whl.metadata (2.4 kB)
+#9 331.8 Collecting markdown-it-py>=2.1.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 332.1   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+#9 332.6 Collecting markupsafe>=1.1.1 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 333.0   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#9 333.3 Collecting marshmallow-oneofschema>=2.0.1 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 333.5   Downloading marshmallow_oneofschema-3.2.0-py3-none-any.whl.metadata (5.3 kB)
+#9 333.8 Collecting mdit-py-plugins>=0.3.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 334.1   Downloading mdit_py_plugins-0.7.0-py3-none-any.whl.metadata (2.9 kB)
+#9 334.3 Collecting methodtools>=0.4.7 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 334.6   Downloading methodtools-0.4.7-py2.py3-none-any.whl.metadata (3.0 kB)
+#9 334.9 Collecting opentelemetry-api>=1.24.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 335.1   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#9 335.4 Collecting opentelemetry-exporter-otlp>=1.24.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 335.6   Downloading opentelemetry_exporter_otlp-1.45.2-py3-none-any.whl.metadata (2.4 kB)
+#9 335.9 Collecting packaging>=23.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 336.1   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#9 336.6 Collecting pathspec>=0.9.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 336.8   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+#9 337.2 Collecting pendulum<4.0,>=3.0.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 337.5   Downloading pendulum-3.3.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.8 kB)
+#9 337.7 Collecting pluggy>=1.5.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 338.1   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#9 338.9 Collecting psutil>=5.8.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 339.1   Downloading psutil-7.2.2-cp36-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (22 kB)
+#9 339.5 Collecting pygments>=2.0.1 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 339.8   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#9 340.1 Collecting pyjwt>=2.0.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 340.3   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#9 340.5 Collecting python-daemon>=3.0.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 340.8   Downloading python_daemon-3.1.2-py3-none-any.whl.metadata (4.8 kB)
+#9 341.2 Collecting python-dateutil>=2.7.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 341.4   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#9 341.7 Collecting python-nvd3>=0.15.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 341.9   Downloading python-nvd3-0.16.0.tar.gz (34 kB)
+#9 342.0   Installing build dependencies: started
+#9 343.3   Installing build dependencies: finished with status 'done'
+#9 343.3   Getting requirements to build wheel: started
+#9 343.4   Getting requirements to build wheel: finished with status 'done'
+#9 343.4   Preparing metadata (pyproject.toml): started
+#9 343.5   Preparing metadata (pyproject.toml): finished with status 'done'
+#9 343.8 Collecting python-slugify>=5.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 344.0   Downloading python_slugify-9.2.0-py3-none-any.whl.metadata (13 kB)
+#9 344.3 Collecting requests-toolbelt>=0.4.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 344.5   Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+#9 344.9 Collecting rfc3339-validator>=0.1.4 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 345.1   Downloading rfc3339_validator-0.1.4-py2.py3-none-any.whl.metadata (1.5 kB)
+#9 345.5 Collecting rich-argparse>=1.0.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 345.7   Downloading rich_argparse-1.8.0-py3-none-any.whl.metadata (15 kB)
+#9 346.1 Collecting rich>=12.4.4 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 346.4   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+#9 347.0 Collecting setproctitle>=1.3.3 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 347.2   Downloading setproctitle-1.3.8-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (10 kB)
+#9 348.7 Collecting sqlalchemy<2.0,>=1.4.36 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 348.9   Downloading SQLAlchemy-1.4.54-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (10 kB)
+#9 349.2 Collecting sqlalchemy-jsonfield>=1.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 349.5   Downloading sqlalchemy_jsonfield-1.0.3-py3-none-any.whl.metadata (5.2 kB)
+#9 349.7 Collecting tabulate>=0.7.5 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 350.0   Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+#9 350.4 Collecting tenacity!=8.2.0,>=8.0.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 350.6   Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+#9 351.0 Collecting termcolor>=1.1.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 351.2   Downloading termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+#9 351.6 Collecting universal-pathlib!=0.2.4,>=0.2.2 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 351.9   Downloading universal_pathlib-0.3.11-py3-none-any.whl.metadata (42 kB)
+#9 352.3 Collecting werkzeug<3,>=2.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 352.6   Downloading werkzeug-2.3.8-py3-none-any.whl.metadata (4.1 kB)
+#9 352.9 Collecting apache-airflow-providers-common-compat (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 353.1   Downloading apache_airflow_providers_common_compat-1.23.1-py3-none-any.whl.metadata (6.0 kB)
+#9 353.5 Collecting apache-airflow-providers-common-io (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 353.8   Downloading apache_airflow_providers_common_io-1.11.1-py3-none-any.whl.metadata (5.7 kB)
+#9 354.2 Collecting apache-airflow-providers-common-sql (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 354.5   Downloading apache_airflow_providers_common_sql-3.1.0-py3-none-any.whl.metadata (8.0 kB)
+#9 354.9 Collecting apache-airflow-providers-fab>=1.0.2 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 355.1   Downloading apache_airflow_providers_fab-3.11.1-py3-none-any.whl.metadata (6.4 kB)
+#9 355.4 Collecting apache-airflow-providers-ftp (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 355.7   Downloading apache_airflow_providers_ftp-3.16.3-py3-none-any.whl.metadata (5.6 kB)
+#9 356.0 Collecting apache-airflow-providers-http (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 356.2   Downloading apache_airflow_providers_http-6.4.0-py3-none-any.whl.metadata (5.1 kB)
+#9 356.6 Collecting apache-airflow-providers-imap (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 356.8   Downloading apache_airflow_providers_imap-3.13.1-py3-none-any.whl.metadata (4.2 kB)
+#9 357.2 Collecting apache-airflow-providers-smtp (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 357.5   Downloading apache_airflow_providers_smtp-3.2.2-py3-none-any.whl.metadata (4.2 kB)
+#9 357.9 Collecting apache-airflow-providers-sqlite (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 358.1   Downloading apache_airflow_providers_sqlite-4.3.4-py3-none-any.whl.metadata (4.1 kB)
+#9 358.5 Collecting grpcio-status>=1.59.0 (from apache-airflow-providers-apache-spark==4.11.3->-r /requirements.lock (line 2))
+#9 358.8   Downloading grpcio_status-1.85.4-py3-none-any.whl.metadata (1.3 kB)
+#9 359.0 Collecting py4j==0.10.9.7 (from pyspark==3.5.4->-r /requirements.lock (line 3))
+#9 359.2   Downloading py4j-0.10.9.7-py2.py3-none-any.whl.metadata (1.5 kB)
+#9 359.7 Collecting mlflow-skinny==2.22.0 (from mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 359.9   Downloading mlflow_skinny-2.22.0-py3-none-any.whl.metadata (31 kB)
+#9 360.4 Collecting docker<8,>=4.0.0 (from mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 360.6   Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+#9 360.9 Collecting graphene<4 (from mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 361.1   Downloading graphene-3.4.3-py2.py3-none-any.whl.metadata (6.9 kB)
+#9 361.1 Collecting gunicorn>=20.1.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 361.3   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#9 361.6 Collecting markdown<4,>=3.3 (from mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 361.9   Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+#9 362.7 Collecting matplotlib<4 (from mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 363.0   Downloading matplotlib-3.11.2-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (80 kB)
+#9 363.4 Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2->-r /requirements.lock (line 5))
+#9 363.6   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#9 364.1 Collecting pytz>=2020.1 (from pandas==2.1.4->-r /requirements.lock (line 8))
+#9 364.3   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#9 364.6 Collecting tzdata>=2022.1 (from pandas==2.1.4->-r /requirements.lock (line 8))
+#9 364.9   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#9 366.1 Collecting botocore<1.37.0,>=1.36.3 (from boto3==1.36.3->-r /requirements.lock (line 11))
+#9 366.3   Downloading botocore-1.36.26-py3-none-any.whl.metadata (5.7 kB)
+#9 366.8 Collecting jmespath<2.0.0,>=0.7.1 (from boto3==1.36.3->-r /requirements.lock (line 11))
+#9 367.0   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+#9 367.4 Collecting s3transfer<0.12.0,>=0.11.0 (from boto3==1.36.3->-r /requirements.lock (line 11))
+#9 367.6   Downloading s3transfer-0.11.5-py3-none-any.whl.metadata (1.7 kB)
+#9 368.4 Collecting charset-normalizer<4,>=2 (from requests==2.32.3->-r /requirements.lock (line 13))
+#9 368.6   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+#9 369.2 Collecting idna<4,>=2.5 (from requests==2.32.3->-r /requirements.lock (line 13))
+#9 369.5   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#9 369.8 Collecting urllib3<3,>=1.21.1 (from requests==2.32.3->-r /requirements.lock (line 13))
+#9 370.1   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#9 370.4 Collecting certifi>=2017.4.17 (from requests==2.32.3->-r /requirements.lock (line 13))
+#9 370.6   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#9 370.9 Collecting cachetools<6,>=5.0.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 371.1   Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+#9 371.4 Collecting click<9,>=7.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 371.6   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 371.9 Collecting cloudpickle<4 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 372.1   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#9 372.5 Collecting databricks-sdk<1,>=0.20.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 372.7   Downloading databricks_sdk-0.171.0-py3-none-any.whl.metadata (44 kB)
+#9 373.1 Collecting fastapi<1 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 373.4   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+#9 373.8 Collecting gitpython<4,>=3.1.9 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 374.0   Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+#9 374.6 Collecting importlib_metadata!=4.7.0,<9,>=3.7.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 374.9   Downloading importlib_metadata-8.9.0-py3-none-any.whl.metadata (4.5 kB)
+#9 375.2 Collecting opentelemetry-sdk<3,>=1.9.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 375.4   Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl.metadata (1.6 kB)
+#9 375.4 Collecting packaging>=23.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 375.7   Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+#9 376.5 Collecting protobuf<7,>=3.12.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 376.7   Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_aarch64.whl.metadata (593 bytes)
+#9 377.4 Collecting pydantic<3,>=1.10.8 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 377.7   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#9 378.3 Collecting pyyaml<7,>=5.1 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 378.6   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.3 kB)
+#9 379.0 Collecting sqlparse<1,>=0.4.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 379.2   Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)
+#9 379.5 Collecting typing-extensions<5,>=4.0.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 379.8   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 380.3 Collecting uvicorn<1 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#9 380.6   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#9 380.7 INFO: pip is looking at multiple versions of alembic to determine which version is compatible with other requirements. This could take a while.
+#9 380.7 Collecting alembic<2.0,>=1.13.1 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 381.1   Downloading alembic-1.20.0-py3-none-any.whl.metadata (7.3 kB)
+#9 381.4   Downloading alembic-1.19.2-py3-none-any.whl.metadata (7.3 kB)
+#9 381.8 Collecting Mako (from alembic<2.0,>=1.13.1->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 382.1   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#9 382.1 INFO: pip is looking at multiple versions of apache-airflow-providers-fab to determine which version is compatible with other requirements. This could take a while.
+#9 382.1 Collecting apache-airflow-providers-fab>=1.0.2 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 382.3   Downloading apache_airflow_providers_fab-3.11.0-py3-none-any.whl.metadata (6.4 kB)
+#9 382.6   Downloading apache_airflow_providers_fab-3.10.2-py3-none-any.whl.metadata (6.4 kB)
+#9 383.0   Downloading apache_airflow_providers_fab-3.10.1-py3-none-any.whl.metadata (6.4 kB)
+#9 383.6   Downloading apache_airflow_providers_fab-3.10.0-py3-none-any.whl.metadata (6.5 kB)
+#9 383.9   Downloading apache_airflow_providers_fab-3.9.0-py3-none-any.whl.metadata (6.4 kB)
+#9 384.4   Downloading apache_airflow_providers_fab-3.8.1-py3-none-any.whl.metadata (6.4 kB)
+#9 384.7   Downloading apache_airflow_providers_fab-3.8.0-py3-none-any.whl.metadata (6.4 kB)
+#9 384.7 INFO: pip is still looking at multiple versions of apache-airflow-providers-fab to determine which version is compatible with other requirements. This could take a while.
+#9 384.9   Downloading apache_airflow_providers_fab-3.7.3-py3-none-any.whl.metadata (6.4 kB)
+#9 385.1   Downloading apache_airflow_providers_fab-3.7.2-py3-none-any.whl.metadata (6.4 kB)
+#9 385.6   Downloading apache_airflow_providers_fab-3.7.1-py3-none-any.whl.metadata (7.5 kB)
+#9 385.8   Downloading apache_airflow_providers_fab-3.7.0-py3-none-any.whl.metadata (7.5 kB)
+#9 386.1   Downloading apache_airflow_providers_fab-3.6.5-py3-none-any.whl.metadata (7.5 kB)
+#9 386.3 INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+#9 386.6   Downloading apache_airflow_providers_fab-3.6.4-py3-none-any.whl.metadata (7.5 kB)
+#9 386.9   Downloading apache_airflow_providers_fab-3.6.3-py3-none-any.whl.metadata (7.4 kB)
+#9 387.2   Downloading apache_airflow_providers_fab-3.6.2-py3-none-any.whl.metadata (7.4 kB)
+#9 387.5   Downloading apache_airflow_providers_fab-3.6.1-py3-none-any.whl.metadata (7.4 kB)
+#9 387.8   Downloading apache_airflow_providers_fab-3.6.0-py3-none-any.whl.metadata (7.3 kB)
+#9 388.1   Downloading apache_airflow_providers_fab-3.5.0-py3-none-any.whl.metadata (6.6 kB)
+#9 388.5   Downloading apache_airflow_providers_fab-3.4.0-py3-none-any.whl.metadata (7.5 kB)
+#9 388.8   Downloading apache_airflow_providers_fab-3.3.0-py3-none-any.whl.metadata (7.5 kB)
+#9 389.1   Downloading apache_airflow_providers_fab-3.2.0-py3-none-any.whl.metadata (7.5 kB)
+#9 389.4   Downloading apache_airflow_providers_fab-3.1.2-py3-none-any.whl.metadata (7.4 kB)
+#9 389.7   Downloading apache_airflow_providers_fab-3.1.1-py3-none-any.whl.metadata (7.5 kB)
+#9 390.0   Downloading apache_airflow_providers_fab-3.1.0-py3-none-any.whl.metadata (7.5 kB)
+#9 390.2   Downloading apache_airflow_providers_fab-3.0.3-py3-none-any.whl.metadata (7.5 kB)
+#9 390.5   Downloading apache_airflow_providers_fab-3.0.2-py3-none-any.whl.metadata (7.5 kB)
+#9 390.8   Downloading apache_airflow_providers_fab-3.0.1-py3-none-any.whl.metadata (7.5 kB)
+#9 391.1   Downloading apache_airflow_providers_fab-3.0.0-py3-none-any.whl.metadata (7.5 kB)
+#9 391.4   Downloading apache_airflow_providers_fab-2.4.4-py3-none-any.whl.metadata (7.1 kB)
+#9 391.6   Downloading apache_airflow_providers_fab-2.4.3-py3-none-any.whl.metadata (7.1 kB)
+#9 391.9   Downloading apache_airflow_providers_fab-2.4.2-py3-none-any.whl.metadata (6.7 kB)
+#9 392.2   Downloading apache_airflow_providers_fab-2.4.1-py3-none-any.whl.metadata (6.7 kB)
+#9 392.4   Downloading apache_airflow_providers_fab-2.4.0-py3-none-any.whl.metadata (6.7 kB)
+#9 392.7   Downloading apache_airflow_providers_fab-2.3.1-py3-none-any.whl.metadata (6.7 kB)
+#9 393.0   Downloading apache_airflow_providers_fab-2.3.0-py3-none-any.whl.metadata (6.1 kB)
+#9 393.2   Downloading apache_airflow_providers_fab-2.2.1-py3-none-any.whl.metadata (6.1 kB)
+#9 393.5   Downloading apache_airflow_providers_fab-2.2.0-py3-none-any.whl.metadata (6.1 kB)
+#9 393.8   Downloading apache_airflow_providers_fab-2.1.0-py3-none-any.whl.metadata (6.1 kB)
+#9 394.0   Downloading apache_airflow_providers_fab-2.0.2-py3-none-any.whl.metadata (6.1 kB)
+#9 394.2   Downloading apache_airflow_providers_fab-2.0.1-py3-none-any.whl.metadata (6.1 kB)
+#9 394.6   Downloading apache_airflow_providers_fab-2.0.0-py3-none-any.whl.metadata (6.1 kB)
+#9 394.8   Downloading apache_airflow_providers_fab-1.5.4-py3-none-any.whl.metadata (6.5 kB)
+#9 395.1   Downloading apache_airflow_providers_fab-1.5.3-py3-none-any.whl.metadata (6.4 kB)
+#9 395.7 Collecting flask-appbuilder==4.5.3 (from apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 396.1   Downloading Flask_AppBuilder-4.5.3-py3-none-any.whl.metadata (8.9 kB)
+#9 396.3 Collecting flask-login>=0.6.2 (from apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 396.5   Downloading Flask_Login-0.6.3-py3-none-any.whl.metadata (5.8 kB)
+#9 396.9 Collecting apispec<7,>=6.0.0 (from apispec[yaml]<7,>=6.0.0->flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 397.1   Downloading apispec-6.10.1-py3-none-any.whl.metadata (9.7 kB)
+#9 397.4 Collecting colorama<1,>=0.3.9 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 397.7   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+#9 398.1 Collecting email-validator>=1.0.5 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 398.3   Downloading email_validator-2.4.0-py3-none-any.whl.metadata (26 kB)
+#9 398.7 Collecting Flask-Babel<3,>=1 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 399.0   Downloading Flask_Babel-2.0.0-py3-none-any.whl.metadata (2.1 kB)
+#9 399.4 Collecting Flask-Limiter<4,>3 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 399.6   Downloading flask_limiter-3.12-py3-none-any.whl.metadata (6.3 kB)
+#9 400.0 Collecting Flask-SQLAlchemy<3,>=2.4 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 400.2   Downloading Flask_SQLAlchemy-2.5.1-py2.py3-none-any.whl.metadata (3.1 kB)
+#9 400.5 Collecting Flask-JWT-Extended<5.0.0,>=4.0.0 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 400.8   Downloading flask_jwt_extended-4.7.4-py2.py3-none-any.whl.metadata (4.1 kB)
+#9 401.4 Collecting marshmallow<4,>=3.18.0 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 401.6   Downloading marshmallow-3.26.2-py3-none-any.whl.metadata (7.3 kB)
+#9 401.9 Collecting marshmallow-sqlalchemy<0.29.0,>=0.22.0 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 402.1   Downloading marshmallow_sqlalchemy-0.28.2-py2.py3-none-any.whl.metadata (6.8 kB)
+#9 402.1 Collecting python-dateutil>=2.7.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 402.4   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#9 402.6 Collecting prison<1.0.0,>=0.2.1 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 402.8   Downloading prison-0.2.1-py2.py3-none-any.whl.metadata (973 bytes)
+#9 403.2 Collecting sqlalchemy-utils<1,>=0.32.21 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 403.5   Downloading sqlalchemy_utils-0.43.0-py3-none-any.whl.metadata (3.9 kB)
+#9 403.8 Collecting WTForms<4 (from flask-appbuilder==4.5.3->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 404.1   Downloading wtforms-3.3.2-py3-none-any.whl.metadata (5.1 kB)
+#9 404.1 INFO: pip is looking at multiple versions of apache-airflow-providers-common-compat to determine which version is compatible with other requirements. This could take a while.
+#9 404.1 Collecting apache-airflow-providers-common-compat (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 404.3   Downloading apache_airflow_providers_common_compat-1.23.0-py3-none-any.whl.metadata (6.0 kB)
+#9 404.6   Downloading apache_airflow_providers_common_compat-1.22.0-py3-none-any.whl.metadata (6.0 kB)
+#9 404.9   Downloading apache_airflow_providers_common_compat-1.21.0-py3-none-any.whl.metadata (6.0 kB)
+#9 405.2   Downloading apache_airflow_providers_common_compat-1.20.0-py3-none-any.whl.metadata (6.0 kB)
+#9 405.4   Downloading apache_airflow_providers_common_compat-1.19.0-py3-none-any.whl.metadata (6.0 kB)
+#9 405.7   Downloading apache_airflow_providers_common_compat-1.18.0-py3-none-any.whl.metadata (5.9 kB)
+#9 405.9   Downloading apache_airflow_providers_common_compat-1.17.0-py3-none-any.whl.metadata (5.9 kB)
+#9 406.1 INFO: pip is still looking at multiple versions of apache-airflow-providers-common-compat to determine which version is compatible with other requirements. This could take a while.
+#9 406.3   Downloading apache_airflow_providers_common_compat-1.16.0-py3-none-any.whl.metadata (5.9 kB)
+#9 406.5   Downloading apache_airflow_providers_common_compat-1.15.0-py3-none-any.whl.metadata (5.9 kB)
+#9 406.8   Downloading apache_airflow_providers_common_compat-1.14.3-py3-none-any.whl.metadata (5.9 kB)
+#9 407.0   Downloading apache_airflow_providers_common_compat-1.14.2-py3-none-any.whl.metadata (5.9 kB)
+#9 407.5   Downloading apache_airflow_providers_common_compat-1.14.1-py3-none-any.whl.metadata (5.6 kB)
+#9 407.5 INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+#9 407.8   Downloading apache_airflow_providers_common_compat-1.14.0-py3-none-any.whl.metadata (5.6 kB)
+#9 408.1   Downloading apache_airflow_providers_common_compat-1.13.1-py3-none-any.whl.metadata (5.6 kB)
+#9 408.5   Downloading apache_airflow_providers_common_compat-1.13.0-py3-none-any.whl.metadata (5.6 kB)
+#9 408.8   Downloading apache_airflow_providers_common_compat-1.12.0-py3-none-any.whl.metadata (5.6 kB)
+#9 409.0   Downloading apache_airflow_providers_common_compat-1.11.0-py3-none-any.whl.metadata (5.6 kB)
+#9 409.3   Downloading apache_airflow_providers_common_compat-1.10.1-py3-none-any.whl.metadata (5.6 kB)
+#9 409.6   Downloading apache_airflow_providers_common_compat-1.10.0-py3-none-any.whl.metadata (5.6 kB)
+#9 409.8   Downloading apache_airflow_providers_common_compat-1.9.0-py3-none-any.whl.metadata (5.6 kB)
+#9 412.0 Collecting aiohttp>=3.10.10 (from connexion<3.0,>=2.14.2->connexion[flask]<3.0,>=2.14.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 412.2   Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (8.3 kB)
+#9 412.5 Collecting aiohttp-jinja2>=1.6 (from connexion<3.0,>=2.14.2->connexion[flask]<3.0,>=2.14.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 412.7   Downloading aiohttp_jinja2-1.6-py3-none-any.whl.metadata (8.2 kB)
+#9 412.9 Collecting clickclick>=20.10.2 (from connexion<3.0,>=2.14.2->connexion[flask]<3.0,>=2.14.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 413.2   Downloading clickclick-20.10.2-py2.py3-none-any.whl.metadata (7.6 kB)
+#9 413.2 INFO: pip is looking at multiple versions of connexion to determine which version is compatible with other requirements. This could take a while.
+#9 413.2 Collecting connexion<3.0,>=2.14.2 (from connexion[flask]<3.0,>=2.14.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 413.4   Downloading connexion-2.15.0-py3-none-any.whl.metadata (27 kB)
+#9 414.0   Downloading connexion-2.14.2-py2.py3-none-any.whl.metadata (28 kB)
+#9 414.5 Collecting inflection<0.6,>=0.3.1 (from connexion<3.0,>=2.14.2->connexion[flask]<3.0,>=2.14.2->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 414.7   Downloading inflection-0.5.1-py2.py3-none-any.whl.metadata (1.7 kB)
+#9 414.7 Collecting werkzeug<3,>=2.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 414.9   Downloading Werkzeug-2.2.3-py3-none-any.whl.metadata (4.4 kB)
+#9 415.0 WARNING: connexion 2.15.1 does not provide the extra 'flask'
+#9 415.0 INFO: pip is looking at multiple versions of connexion[flask] to determine which version is compatible with other requirements. This could take a while.
+#9 415.0 WARNING: connexion 2.15.0 does not provide the extra 'flask'
+#9 415.3 Collecting babel (from cron-descriptor>=1.2.24->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 415.5   Downloading babel-2.19.0-py3-none-any.whl.metadata (2.6 kB)
+#9 416.1 Collecting cffi>=2.0.0 (from cryptography>=41.0.0->apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#9 416.4   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.5 kB)
+#9 419.9 
+#9 419.9 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#9 419.9 [notice] To update, run: pip install --upgrade pip
+#9 419.9 ERROR: Exception:
+#9 419.9 Traceback (most recent call last):
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 106, in _run_wrapper
+#9 419.9     status = _inner_run()
+#9 419.9              ^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 97, in _inner_run
+#9 419.9     return self.run(options, args)
+#9 419.9            ^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/cli/req_command.py", line 67, in wrapper
+#9 419.9     return func(self, options, args)
+#9 419.9            ^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/commands/install.py", line 386, in run
+#9 419.9     requirement_set = resolver.resolve(
+#9 419.9                       ^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/resolver.py", line 95, in resolve
+#9 419.9     result = self._result = resolver.resolve(
+#9 419.9                             ^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/resolvelib/resolvers.py", line 546, in resolve
+#9 419.9     state = resolution.resolve(requirements, max_rounds=max_rounds)
+#9 419.9             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/resolvelib/resolvers.py", line 427, in resolve
+#9 419.9     failure_causes = self._attempt_to_pin_criterion(name)
+#9 419.9                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/resolvelib/resolvers.py", line 239, in _attempt_to_pin_criterion
+#9 419.9     criteria = self._get_updated_criteria(candidate)
+#9 419.9                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/resolvelib/resolvers.py", line 230, in _get_updated_criteria
+#9 419.9     self._add_to_criteria(criteria, requirement, parent=candidate)
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/resolvelib/resolvers.py", line 173, in _add_to_criteria
+#9 419.9     if not criterion.candidates:
+#9 419.9            ^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/resolvelib/structs.py", line 156, in __bool__
+#9 419.9     return bool(self._sequence)
+#9 419.9            ^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/found_candidates.py", line 174, in __bool__
+#9 419.9     return any(self)
+#9 419.9            ^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/found_candidates.py", line 162, in <genexpr>
+#9 419.9     return (c for c in iterator if id(c) not in self._incompatible_ids)
+#9 419.9                        ^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/found_candidates.py", line 49, in _iter_built
+#9 419.9     for version, func in infos:
+#9 419.9                          ^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/factory.py", line 307, in iter_index_candidate_infos
+#9 419.9     result = self._finder.find_best_candidate(
+#9 419.9              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/index/package_finder.py", line 892, in find_best_candidate
+#9 419.9     candidates = self.find_all_candidates(project_name)
+#9 419.9                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/index/package_finder.py", line 833, in find_all_candidates
+#9 419.9     page_candidates = list(page_candidates_it)
+#9 419.9                       ^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/index/sources.py", line 193, in page_candidates
+#9 419.9     yield from self._candidates_from_page(self._link)
+#9 419.9                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/index/package_finder.py", line 797, in process_project_url
+#9 419.9     page_links = list(parse_links(index_response))
+#9 419.9                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/index/collector.py", line 218, in wrapper_wrapper
+#9 419.9     return list(fn(page))
+#9 419.9            ^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/site-packages/pip/_internal/index/collector.py", line 231, in parse_links
+#9 419.9     data = json.loads(page.content)
+#9 419.9            ^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/json/__init__.py", line 346, in loads
+#9 419.9     return _default_decoder.decode(s)
+#9 419.9            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/json/decoder.py", line 338, in decode
+#9 419.9     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+#9 419.9                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#9 419.9   File "/usr/local/lib/python3.12/json/decoder.py", line 356, in raw_decode
+#9 419.9     raise JSONDecodeError("Expecting value", s, err.value) from None
+#9 419.9 json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+#9 ERROR: process "/bin/sh -c pip install --no-cache-dir -r /requirements.lock" did not complete successfully: exit code: 2
+------
+ > [4/5] RUN pip install --no-cache-dir -r /requirements.lock:
+419.9            ^^^^^^^^^^^^^^^^^^^^^^^^
+419.9   File "/usr/local/lib/python3.12/json/__init__.py", line 346, in loads
+419.9     return _default_decoder.decode(s)
+419.9            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+419.9   File "/usr/local/lib/python3.12/json/decoder.py", line 338, in decode
+419.9     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+419.9                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+419.9   File "/usr/local/lib/python3.12/json/decoder.py", line 356, in raw_decode
+419.9     raise JSONDecodeError("Expecting value", s, err.value) from None
+419.9 json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+------
+Dockerfile:4
+
+--------------------
+
+   2 |     RUN apt-get update && apt-get install -y curl gcc libpq-dev && rm -rf /var/lib/apt/lists/*
+
+   3 |     COPY requirements.lock /requirements.lock
+
+   4 | >>> RUN pip install --no-cache-dir -r /requirements.lock
+
+   5 |     RUN pip install --no-cache-dir mlflow==2.22.0 psycopg2-binary boto3
+
+   6 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c pip install --no-cache-dir -r /requirements.lock" did not complete successfully: exit code: 2
+

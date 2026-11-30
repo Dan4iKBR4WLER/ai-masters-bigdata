@@ -1,0 +1,43 @@
+{
+  "checks": {},
+  "diagnostic": "dag_failed",
+  "status": "FAILED",
+  "task_attempt_provenance": [
+    {
+      "event": "dag_run_failed",
+      "execution_id": "hw3_check_600ae37142164917_a",
+      "tasks": [
+        {
+          "state": "upstream_failed",
+          "task_id": "build_examples",
+          "try_number": 0
+        },
+        {
+          "state": "upstream_failed",
+          "task_id": "evaluate",
+          "try_number": 0
+        },
+        {
+          "state": "upstream_failed",
+          "task_id": "publish",
+          "try_number": 0
+        },
+        {
+          "state": "success",
+          "task_id": "setup_conn",
+          "try_number": 1
+        },
+        {
+          "state": "failed",
+          "task_id": "stage_input",
+          "try_number": 1
+        },
+        {
+          "state": "upstream_failed",
+          "task_id": "train_select",
+          "try_number": 0
+        }
+      ]
+    }
+  ]
+}

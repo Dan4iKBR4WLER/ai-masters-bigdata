@@ -1,0 +1,19 @@
+{
+  "contract_version": "hw3-temporal-v1",
+  "family": "constant",
+  "files": [
+    {
+      "path": "pipeline.joblib",
+      "sha256": "418e10be8b56d8f5dbe1b086614d308735546298fbbee2ec3a1355855d38a464"
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "faf84edc5a0cb6e7c36d2cab7d8f75890e1fff849af3db93a7a98cde66682db3"
+    },
+    {
+      "path": "schema.json",
+      "sha256": "ed03c070d16c727f2fbcbe5d3d67e4714da1d4dbbc66c8629b7cd3ce9bd968be"
+    }
+  ],
+  "model_id": "a59e2c5f92c77ad9c75707e648816719b0f6aca3c4b3ef38a40dd1c6ed693657"
+}

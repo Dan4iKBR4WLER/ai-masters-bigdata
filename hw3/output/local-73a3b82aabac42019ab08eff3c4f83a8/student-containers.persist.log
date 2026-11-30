@@ -1,0 +1,170 @@
+spark-worker-1  | 2026-11-16T12:59:47.264506382Z /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+airflow-init-1  | 2026-11-16T12:59:40.482626587Z 
+airflow-init-1  | 2026-11-16T12:59:40.498173087Z   File "<string>", line 1
+airflow-init-1  | 2026-11-16T12:59:40.498193545Z     import psycopg2; conn = psycopg2.connect('postgresql://airflow:airflow@postgres:5432/airflow'); conn.autocommit = True; try: conn.cursor().execute('CREATE DATABASE mlflow') except Exception as e: print(e)
+airflow-init-1  | 2026-11-16T12:59:40.498196170Z                                                                                                                             ^^^
+airflow-init-1  | 2026-11-16T12:59:40.498202129Z SyntaxError: invalid syntax
+seaweedfs-1     | 2026-11-16T12:59:26.825527886Z I1116 12:59:26.825349 master.go:400 current: 172.18.0.3:9333 peers:
+seaweedfs-1     | 2026-11-16T12:59:26.825547761Z I1116 12:59:26.825452 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+seaweedfs-1     | 2026-11-16T12:59:26.825611220Z I1116 12:59:26.825565 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+seaweedfs-1     | 2026-11-16T12:59:26.825874220Z I1116 12:59:26.825807 master.go:400 current: 172.18.0.3:9333 peers:
+seaweedfs-1     | 2026-11-16T12:59:26.827337928Z I1116 12:59:26.827248 master_server.go:161 Volume Size Limit is 1024 MB
+seaweedfs-1     | 2026-11-16T12:59:26.827374761Z I1116 12:59:26.827321 collector.go:84 Reporting anonymous cluster statistics to https://telemetry.seaweedfs.com/api/collect every 24h0m0s once 10 GiB are stored, use -telemetry=false to opt out
+seaweedfs-1     | 2026-11-16T12:59:26.827699345Z I1116 12:59:26.827613 volume_grpc_client_to_master.go:98 checkWithMaster 172.18.0.3:9333: get master 172.18.0.3:9333 configuration: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-master-grpc-19333.sock: connect: no such file or directory"
+seaweedfs-1     | 2026-11-16T12:59:26.827776970Z I1116 12:59:26.827726 master.go:209 Start Seaweed Master 30GB 4.48 530be3e37 at 172.18.0.3:9333
+seaweedfs-1     | 2026-11-16T12:59:26.835953345Z I1116 12:59:26.835855 raft_server.go:145 Starting RaftServer with 172.18.0.3:9333
+seaweedfs-1     | 2026-11-16T12:59:26.837350678Z I1116 12:59:26.837276 raft_server.go:231 current cluster leader: 
+seaweedfs-1     | 2026-11-16T12:59:26.837357886Z I1116 12:59:26.837289 master_server.go:291 [172.18.0.3:9333.19333]  - is the leader.
+seaweedfs-1     | 2026-11-16T12:59:26.838072553Z I1116 12:59:26.838008 master.go:279 Start Seaweed Master 30GB 4.48 530be3e37 grpc server at 172.18.0.3:19333
+seaweedfs-1     | 2026-11-16T12:59:26.838148803Z I1116 12:59:26.838097 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-master-grpc-19333.sock
+seaweedfs-1     | 2026-11-16T12:59:26.838238678Z I1116 12:59:26.838185 master.go:300 bootstrap check in 1.555650887s (peer index 0 of 1)
+seaweedfs-1     | 2026-11-16T12:59:26.840325345Z I1116 12:59:26.840248 masterclient.go:271 .master masterClient failed to receive from 172.18.0.3:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | 2026-11-16T12:59:27.828315637Z I1116 12:59:27.828076 filer.go:370 Initialized credential manager: filer_etc
+seaweedfs-1     | 2026-11-16T12:59:27.830532012Z W1116 12:59:27.830403 filer_server.go:227 skipping default store dir in /data/filerldb2
+seaweedfs-1     | 2026-11-16T12:59:27.831569970Z I1116 12:59:27.831486 filer_server.go:233 max_file_name_length 255
+seaweedfs-1     | 2026-11-16T12:59:27.836548137Z I1116 12:59:27.836469 leveldb2_store.go:43 filer store leveldb2 dir: /data/filerldb2
+seaweedfs-1     | 2026-11-16T12:59:27.836554929Z I1116 12:59:27.836486 file_util.go:29 Folder /data/filerldb2 Permission: -rwxr-xr-x
+seaweedfs-1     | 2026-11-16T12:59:27.836832970Z I1116 12:59:27.836785 masterclient.go:271 .filer masterClient failed to receive from 172.18.0.3:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | 2026-11-16T12:59:27.840599220Z I1116 12:59:27.840521 masterclient.go:617 .master masterClient reconnection attempt #1
+seaweedfs-1     | 2026-11-16T12:59:27.840980970Z I1116 12:59:27.840926 masterclient.go:271 .master masterClient failed to receive from 172.18.0.3:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | 2026-11-16T12:59:27.852983845Z I1116 12:59:27.852869 filer.go:224 create filer.store.id to -1093749545
+seaweedfs-1     | 2026-11-16T12:59:27.852991429Z I1116 12:59:27.852885 configuration.go:29 configured filer store to leveldb2
+seaweedfs-1     | 2026-11-16T12:59:27.853003887Z I1116 12:59:27.852968 filer_server_tus_session.go:637 TUS session cleanup started with interval 1h0m0s
+seaweedfs-1     | 2026-11-16T12:59:28.395397554Z I1116 12:59:28.395187 masterclient.go:650 No existing leader found!
+seaweedfs-1     | 2026-11-16T12:59:28.395427512Z I1116 12:59:28.395226 raft_server.go:311 Initializing new cluster
+seaweedfs-1     | 2026-11-16T12:59:28.395618137Z I1116 12:59:28.395518 master_server.go:256 leader change event:  => 172.18.0.3:9333.19333
+seaweedfs-1     | 2026-11-16T12:59:28.395624096Z I1116 12:59:28.395556 master_server.go:259 [172.18.0.3:9333.19333] 172.18.0.3:9333.19333 becomes leader.
+seaweedfs-1     | 2026-11-16T12:59:28.397385762Z I1116 12:59:28.397253 cluster_commands.go:40 TopologyId generated and applied on leader: b359502b-0a34-4f51-914e-4a976ee44fd4
+seaweedfs-1     | 2026-11-16T12:59:28.397399346Z I1116 12:59:28.397285 raft_common.go:60 TopologyId generated: b359502b-0a34-4f51-914e-4a976ee44fd4
+seaweedfs-1     | 2026-11-16T12:59:28.401641846Z I1116 12:59:28.401485 master_server.go:359 snapshot taken to persist TopologyId b359502b-0a34-4f51-914e-4a976ee44fd4
+seaweedfs-1     | 2026-11-16T12:59:28.622464304Z I1116 12:59:28.622270 volume_grpc_client_to_master.go:107 Volume server start with seed master nodes: [172.18.0.3:9333]
+seaweedfs-1     | 2026-11-16T12:59:28.623199929Z I1116 12:59:28.622812 volume_grpc_client_to_master.go:181 Heartbeat to: 172.18.0.3:9333
+seaweedfs-1     | 2026-11-16T12:59:28.623214929Z I1116 12:59:28.622996 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-volume-grpc-18080.sock
+seaweedfs-1     | 2026-11-16T12:59:28.623217012Z I1116 12:59:28.623082 volume.go:626 Start Seaweed volume server 30GB 4.48 530be3e37 at 172.18.0.3:8080
+seaweedfs-1     | 2026-11-16T12:59:28.624671221Z I1116 12:59:28.624507 node.go:523 topo adds child DefaultDataCenter
+seaweedfs-1     | 2026-11-16T12:59:28.624683762Z I1116 12:59:28.624616 node.go:523 topo:DefaultDataCenter adds child DefaultRack
+seaweedfs-1     | 2026-11-16T12:59:28.624685137Z I1116 12:59:28.624633 node.go:523 topo:DefaultDataCenter:DefaultRack adds child 172.18.0.3:8080
+seaweedfs-1     | 2026-11-16T12:59:28.624686971Z I1116 12:59:28.624646 node.go:523 topo:DefaultDataCenter:DefaultRack:172.18.0.3:8080 adds child 
+seaweedfs-1     | 2026-11-16T12:59:28.624735887Z I1116 12:59:28.624652 master_grpc_server.go:191 added volume server 0: 172.18.0.3:8080 (id=172.18.0.3:8080, ip=172.18.0.3:8080) [b6f08e76-cef4-49ab-98a6-6c4702dbca3e]
+seaweedfs-1     | 2026-11-16T12:59:28.624740221Z I1116 12:59:28.624669 master_grpc_server.go:75 found new uuid:172.18.0.3:8080 [b6f08e76-cef4-49ab-98a6-6c4702dbca3e] , map[172.18.0.3:8080:[b6f08e76-cef4-49ab-98a6-6c4702dbca3e]]
+seaweedfs-1     | 2026-11-16T12:59:28.837144971Z I1116 12:59:28.837035 masterclient.go:617 .filer masterClient reconnection attempt #1
+seaweedfs-1     | 2026-11-16T12:59:28.837535429Z I1116 12:59:28.837474 master_grpc_server.go:598 + client .filer@172.18.0.3:8888.18888
+seaweedfs-1     | 2026-11-16T12:59:28.842160637Z I1116 12:59:28.842098 masterclient.go:617 .master masterClient reconnection attempt #2
+seaweedfs-1     | 2026-11-16T12:59:28.842407096Z I1116 12:59:28.842360 master_grpc_server.go:598 + client .master@172.18.0.3:9333.19333
+seaweedfs-1     | 2026-11-16T12:59:28.842489096Z I1116 12:59:28.842452 masterclient.go:331 + master@172.18.0.3:9333 noticed .filer 172.18.0.3:8888.18888
+seaweedfs-1     | 2026-11-16T12:59:28.842491012Z I1116 12:59:28.842464 masterclient.go:331 + master@172.18.0.3:9333 noticed .master 172.18.0.3:9333.19333
+seaweedfs-1     | 2026-11-16T12:59:28.888267346Z I1116 12:59:28.888130 master_client.go:24 the cluster has 1 filer
+seaweedfs-1     | 2026-11-16T12:59:28.888286262Z I1116 12:59:28.888157 filer_server.go:304 172.18.0.3:8888 bootstrap from peers [node_type:"filer" address:"172.18.0.3:8888.18888" is_add:true created_at_ns:1794833968837486262]
+seaweedfs-1     | 2026-11-16T12:59:28.888287637Z I1116 12:59:28.888216 filer.go:159 172.18.0.3:8888 aggregate from peers [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:59:28.889058429Z I1116 12:59:28.888770 meta_aggregator.go:335 loopSubscribeToOneFiler read 172.18.0.3:8888 start from 2026-11-16 12:58:28.888148637 +0000 UTC 1794833908888148637
+seaweedfs-1     | 2026-11-16T12:59:28.889352429Z I1116 12:59:28.889274 meta_aggregator.go:351 subscribing remote 172.18.0.3:8888 meta change: connecting to peer filer 172.18.0.3:8888: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-filer-grpc-18888.sock: connect: no such file or directory"
+seaweedfs-1     | 2026-11-16T12:59:28.889796221Z I1116 12:59:28.889732 filer.go:448 Start Seaweed Filer 30GB 4.48 530be3e37 at 172.18.0.3:8888
+seaweedfs-1     | 2026-11-16T12:59:28.892976554Z I1116 12:59:28.892796 filer.go:477 Registered IAM gRPC service on filer (unauthenticated; set jwt.filer_signing.key in security.toml to require admin Bearer token)
+seaweedfs-1     | 2026-11-16T12:59:28.892991054Z I1116 12:59:28.892918 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-filer-grpc-18888.sock
+seaweedfs-1     | 2026-11-16T12:59:29.830741180Z I1116 12:59:29.830394 s3.go:312 S3 read filer buckets dir: /buckets
+seaweedfs-1     | 2026-11-16T12:59:29.830768096Z I1116 12:59:29.830423 s3.go:313 S3 read filer maxMB: 4
+seaweedfs-1     | 2026-11-16T12:59:29.830771513Z I1116 12:59:29.830428 s3.go:315 S3 read master addresses for discovery: [172.18.0.3:9333]
+seaweedfs-1     | 2026-11-16T12:59:29.830773763Z I1116 12:59:29.830437 s3.go:323 connected to filers [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:59:29.830786971Z I1116 12:59:29.830460 s3.go:344 Starting S3 API Server with standard IAM
+seaweedfs-1     | 2026-11-16T12:59:29.837813596Z I1116 12:59:29.837541 lock_ring_manager.go:159 LockRing: broadcasting ring update for group "" version 1794833969837520263: [172.18.0.3:8888.18888]
+seaweedfs-1     | 2026-11-16T12:59:29.837838680Z I1116 12:59:29.837648 filer_client.go:177 FilerClient: started filer discovery for group '' (refresh interval: 5m0s)
+seaweedfs-1     | 2026-11-16T12:59:29.838178471Z I1116 12:59:29.837862 masterclient.go:346 LockRing: filer@172.18.0.3:8888 received ring update v1794833969837520263: [172.18.0.3:8888.18888]
+seaweedfs-1     | 2026-11-16T12:59:29.838191305Z I1116 12:59:29.837881 filer.go:181 LockRing: applying master ring update v1794833969837520263: [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:59:29.838429471Z W1116 12:59:29.838224 s3_sse_s3.go:861 SSE-S3 KeyManager: neither s3.sse.kek.passphrase nor WEED_S3_SSE_KEK_PASSPHRASE is set; the KEK will be stored on the filer in plaintext. Set one to enable encrypted-at-rest KEK storage.
+seaweedfs-1     | 2026-11-16T12:59:29.839166638Z I1116 12:59:29.838923 s3_sse_s3.go:566 SSE-S3 KeyManager: No KEK configured. SSE-S3 encryption is disabled. Set s3.sse.kek or s3.sse.key in security.toml to enable it.
+seaweedfs-1     | 2026-11-16T12:59:29.839670680Z E1116 12:59:29.839586 s3api_server.go:403 Failed to load IAM configuration: no signing key found for STS service; please provide 'signingKey' in IAM config, configure 'jwt.filer_signing.key' in security.toml, or ensure SSE-S3 is initialized
+seaweedfs-1     | 2026-11-16T12:59:29.842539638Z I1116 12:59:29.842449 master_grpc_server.go:598 + client .s3@172.18.0.3:18333
+seaweedfs-1     | 2026-11-16T12:59:29.842818471Z I1116 12:59:29.842634 masterclient.go:331 + filer@172.18.0.3:8888 noticed .s3 172.18.0.3:18333
+seaweedfs-1     | 2026-11-16T12:59:29.842974763Z I1116 12:59:29.842737 masterclient.go:331 + master@172.18.0.3:9333 noticed .s3 172.18.0.3:18333
+seaweedfs-1     | 2026-11-16T12:59:29.842989013Z I1116 12:59:29.842821 masterclient.go:346 LockRing: s3@172.18.0.3:18333 received ring update v1794833969837520263: [172.18.0.3:8888.18888]
+seaweedfs-1     | 2026-11-16T12:59:29.843408096Z I1116 12:59:29.843138 s3.go:636 Start Lance Namespace Server at http://172.18.0.3:9101
+seaweedfs-1     | 2026-11-16T12:59:29.843414805Z I1116 12:59:29.843313 s3.go:591 Start Iceberg REST Catalog Server at http://172.18.0.3:8181
+seaweedfs-1     | 2026-11-16T12:59:29.843416680Z I1116 12:59:29.843353 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-s3-grpc-18333.sock
+seaweedfs-1     | 2026-11-16T12:59:29.843418346Z I1116 12:59:29.843368 s3.go:538 Start Seaweed S3 API Server 30GB 4.48 530be3e37 at http port 8333
+seaweedfs-1     | 2026-11-16T12:59:29.843550846Z I1116 12:59:29.843467 filer_grpc_server_sub_meta.go:1534 + local listener s3@@ clientId -1861168568 clientEpoch 2
+seaweedfs-1     | 2026-11-16T12:59:29.843670430Z I1116 12:59:29.843606 filer_grpc_server_sub_meta.go:973  + s3@@ local subscribe /etc/ from {Time:2026-11-16 12:59:29.83051993 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:-1861168568
+seaweedfs-1     | 2026-11-16T12:59:29.845033930Z I1116 12:59:29.844949 s3api_bucket_owner_index.go:277 bucket owner index ready
+seaweedfs-1     | 2026-11-16T12:59:30.009985096Z I1116 12:59:30.009720 master_client.go:24 the cluster has 1 filer
+seaweedfs-1     | 2026-11-16T12:59:30.010008763Z I1116 12:59:30.009770 filer_client.go:430 FilerClient: removed 1 filer(s) no longer in group '': [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:59:30.010011346Z I1116 12:59:30.009779 filer_client.go:433 FilerClient: discovered 1 new filer(s) in group '': [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:59:30.623355055Z I1116 12:59:30.622938 meta_aggregator.go:335 loopSubscribeToOneFiler read 172.18.0.3:8888 start from 2026-11-16 12:58:28.888148637 +0000 UTC 1794833908888148637
+seaweedfs-1     | 2026-11-16T12:59:30.623523388Z I1116 12:59:30.623424 meta_aggregator.go:462 subscribing remote 172.18.0.3:8888 meta change: 2026-11-16 12:58:28.888148637 +0000 UTC, clientId:939791507
+seaweedfs-1     | 2026-11-16T12:59:30.624942180Z I1116 12:59:30.624512 filer_grpc_server_sub_meta.go:1534 + local listener filer:172.18.0.3:8888.18888@@ clientId -939791507 clientEpoch 1
+seaweedfs-1     | 2026-11-16T12:59:30.624957430Z I1116 12:59:30.624566 filer_grpc_server_sub_meta.go:973  + filer:172.18.0.3:8888.18888@@ local subscribe / from {Time:2026-11-16 12:58:28.888148637 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:-939791507
+spark-master-1  | 2026-11-16T12:59:36.675292877Z /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+spark-master-1  | 2026-11-16T12:59:37.507129627Z Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+spark-master-1  | 2026-11-16T12:59:37.510209336Z 26/11/16 12:59:37 INFO Master: Started daemon with process name: 1@5b6314445230
+spark-master-1  | 2026-11-16T12:59:37.512937419Z 26/11/16 12:59:37 INFO SignalUtils: Registering signal handler for TERM
+spark-master-1  | 2026-11-16T12:59:37.513387752Z 26/11/16 12:59:37 INFO SignalUtils: Registering signal handler for HUP
+spark-master-1  | 2026-11-16T12:59:37.513441169Z 26/11/16 12:59:37 INFO SignalUtils: Registering signal handler for INT
+spark-master-1  | 2026-11-16T12:59:37.669008919Z 26/11/16 12:59:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+spark-master-1  | 2026-11-16T12:59:37.705018169Z 26/11/16 12:59:37 INFO SecurityManager: Changing view acls to: root
+spark-master-1  | 2026-11-16T12:59:37.705161044Z 26/11/16 12:59:37 INFO SecurityManager: Changing modify acls to: root
+spark-master-1  | 2026-11-16T12:59:37.705330002Z 26/11/16 12:59:37 INFO SecurityManager: Changing view acls groups to: 
+spark-master-1  | 2026-11-16T12:59:37.705517669Z 26/11/16 12:59:37 INFO SecurityManager: Changing modify acls groups to: 
+spark-master-1  | 2026-11-16T12:59:37.705678211Z 26/11/16 12:59:37 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-master-1  | 2026-11-16T12:59:37.830908252Z 26/11/16 12:59:37 INFO Utils: Successfully started service 'sparkMaster' on port 7077.
+spark-master-1  | 2026-11-16T12:59:37.836854211Z 26/11/16 12:59:37 INFO Master: Starting Spark master at spark://spark-master:7077
+spark-master-1  | 2026-11-16T12:59:37.838920752Z 26/11/16 12:59:37 INFO Master: Running Spark version 3.5.4
+spark-master-1  | 2026-11-16T12:59:37.870586377Z 26/11/16 12:59:37 INFO JettyUtils: Start Jetty 0.0.0.0:8080 for MasterUI
+spark-master-1  | 2026-11-16T12:59:37.895910961Z 26/11/16 12:59:37 INFO Utils: Successfully started service 'MasterUI' on port 8080.
+spark-master-1  | 2026-11-16T12:59:37.913987294Z 26/11/16 12:59:37 INFO MasterWebUI: Bound MasterWebUI to 0.0.0.0, and started at http://5b6314445230:8080
+spark-master-1  | 2026-11-16T12:59:38.009111752Z 26/11/16 12:59:38 INFO Master: I have been elected leader! New state: ALIVE
+postgres-1      | 2026-11-16T12:59:26.508545553Z The files belonging to this database system will be owned by user "postgres".
+postgres-1      | 2026-11-16T12:59:26.508566303Z This user must also own the server process.
+postgres-1      | 2026-11-16T12:59:26.508567178Z 
+postgres-1      | 2026-11-16T12:59:26.508581053Z The database cluster will be initialized with locale "en_US.utf8".
+postgres-1      | 2026-11-16T12:59:26.508585345Z The default database encoding has accordingly been set to "UTF8".
+postgres-1      | 2026-11-16T12:59:26.508585970Z The default text search configuration will be set to "english".
+postgres-1      | 2026-11-16T12:59:26.508586553Z 
+postgres-1      | 2026-11-16T12:59:26.508587095Z Data page checksums are disabled.
+postgres-1      | 2026-11-16T12:59:26.508587761Z 
+postgres-1      | 2026-11-16T12:59:26.508656803Z fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1      | 2026-11-16T12:59:26.512459178Z creating subdirectories ... ok
+postgres-1      | 2026-11-16T12:59:26.512510845Z selecting dynamic shared memory implementation ... posix
+postgres-1      | 2026-11-16T12:59:26.529355761Z selecting default max_connections ... 100
+postgres-1      | 2026-11-16T12:59:26.551434886Z selecting default shared_buffers ... 128MB
+postgres-1      | 2026-11-16T12:59:26.557002011Z selecting default time zone ... Etc/UTC
+postgres-1      | 2026-11-16T12:59:26.562300345Z creating configuration files ... ok
+postgres-1      | 2026-11-16T12:59:26.690188011Z running bootstrap script ... ok
+postgres-1      | 2026-11-16T12:59:27.038816012Z performing post-bootstrap initialization ... ok
+postgres-1      | 2026-11-16T12:59:27.105970220Z syncing data to disk ... ok
+postgres-1      | 2026-11-16T12:59:27.105996345Z 
+postgres-1      | 2026-11-16T12:59:27.105998720Z 
+postgres-1      | 2026-11-16T12:59:27.105999387Z Success. You can now start the database server using:
+postgres-1      | 2026-11-16T12:59:27.106005553Z 
+postgres-1      | 2026-11-16T12:59:27.106006387Z     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1      | 2026-11-16T12:59:27.106007053Z 
+postgres-1      | 2026-11-16T12:59:27.105988137Z initdb: warning: enabling "trust" authentication for local connections
+postgres-1      | 2026-11-16T12:59:27.106029637Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1      | 2026-11-16T12:59:27.138793720Z waiting for server to start....2026-11-16 12:59:27.138 UTC [48] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+postgres-1      | 2026-11-16T12:59:27.139317428Z 2026-11-16 12:59:27.139 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1      | 2026-11-16T12:59:27.141379595Z 2026-11-16 12:59:27.141 UTC [51] LOG:  database system was shut down at 2026-11-16 12:59:27 UTC
+postgres-1      | 2026-11-16T12:59:27.144568970Z 2026-11-16 12:59:27.144 UTC [48] LOG:  database system is ready to accept connections
+postgres-1      | 2026-11-16T12:59:27.228170137Z  done
+postgres-1      | 2026-11-16T12:59:27.228181262Z server started
+postgres-1      | 2026-11-16T12:59:27.331826762Z CREATE DATABASE
+postgres-1      | 2026-11-16T12:59:27.332238470Z 
+postgres-1      | 2026-11-16T12:59:27.332265428Z 
+postgres-1      | 2026-11-16T12:59:27.332282012Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1      | 2026-11-16T12:59:27.332283178Z 
+postgres-1      | 2026-11-16T12:59:27.332793053Z waiting for server to shut down....2026-11-16 12:59:27.332 UTC [48] LOG:  received fast shutdown request
+postgres-1      | 2026-11-16T12:59:27.333901387Z 2026-11-16 12:59:27.333 UTC [48] LOG:  aborting any active transactions
+postgres-1      | 2026-11-16T12:59:27.334739762Z 2026-11-16 12:59:27.334 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+postgres-1      | 2026-11-16T12:59:27.335794137Z 2026-11-16 12:59:27.335 UTC [49] LOG:  shutting down
+postgres-1      | 2026-11-16T12:59:27.336389803Z 2026-11-16 12:59:27.336 UTC [49] LOG:  checkpoint starting: shutdown immediate
+postgres-1      | 2026-11-16T12:59:27.361996178Z 2026-11-16 12:59:27.361 UTC [49] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.013 s, sync=0.012 s, total=0.027 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4255 kB, estimate=4255 kB; lsn=0/1912070, redo lsn=0/1912070
+postgres-1      | 2026-11-16T12:59:27.366374262Z 2026-11-16 12:59:27.366 UTC [48] LOG:  database system is shut down
+postgres-1      | 2026-11-16T12:59:27.438017887Z  done
+postgres-1      | 2026-11-16T12:59:27.438029887Z server stopped
+postgres-1      | 2026-11-16T12:59:27.439334095Z 
+postgres-1      | 2026-11-16T12:59:27.439341303Z PostgreSQL init process complete; ready for start up.
+postgres-1      | 2026-11-16T12:59:27.439342762Z 
+postgres-1      | 2026-11-16T12:59:27.451066053Z 2026-11-16 12:59:27.450 UTC [1] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+postgres-1      | 2026-11-16T12:59:27.451370178Z 2026-11-16 12:59:27.451 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1      | 2026-11-16T12:59:27.451373303Z 2026-11-16 12:59:27.451 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1      | 2026-11-16T12:59:27.452392887Z 2026-11-16 12:59:27.452 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1      | 2026-11-16T12:59:27.454417928Z 2026-11-16 12:59:27.454 UTC [64] LOG:  database system was shut down at 2026-11-16 12:59:27 UTC
+postgres-1      | 2026-11-16T12:59:27.457217553Z 2026-11-16 12:59:27.457 UTC [1] LOG:  database system is ready to accept connections
+postgres-1      | 2026-11-16T12:59:40.267121420Z 2026-11-16 12:59:40.266 UTC [75] ERROR:  relation "log" does not exist at character 13
+postgres-1      | 2026-11-16T12:59:40.267136295Z 2026-11-16 12:59:40.266 UTC [75] STATEMENT:  INSERT INTO log (dttm, event, owner, extra) VALUES ('2026-11-16T12:59:40.259306+00:00'::timestamptz, 'cli_check', 'airflow', '{"host_name": "08420ee80541", "full_command": "[''/home/airflow/.local/bin/airflow'', ''db'', ''check'']"}') RETURNING log.id

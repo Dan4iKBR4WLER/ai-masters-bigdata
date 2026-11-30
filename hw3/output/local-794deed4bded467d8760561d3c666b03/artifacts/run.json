@@ -1,0 +1,5 @@
+{
+  "checks": {},
+  "diagnostic": "service_readiness:ConnectionError",
+  "status": "FAILED"
+}

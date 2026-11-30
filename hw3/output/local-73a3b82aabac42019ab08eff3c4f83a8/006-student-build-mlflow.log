@@ -1,0 +1,49 @@
+ Image hw3_check_5cb3842b4d724f0f_build_1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.09kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 315B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#5 resolve docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 39B done
+#6 DONE 0.0s
+
+#7 [2/5] RUN apt-get update && apt-get install -y curl gcc libpq-dev && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/5] COPY requirements.lock /requirements.lock
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r /requirements.lock
+#9 CACHED
+
+#10 [5/5] RUN pip install --no-cache-dir mlflow==2.22.0 psycopg2-binary boto3
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:3f071546330abfd1e33772f65e970b006c0d44cb84133911613cf8f7c3c3e4bb done
+#11 exporting config sha256:560bb138f77051856c501b0cc88bed9feeae852513f65222509634d3a1e49275 done
+#11 exporting attestation manifest sha256:4df9dc5ab2fd5df231ce6df18864a0155e66fde9bb053ff9c81e81b84d7fb499 done
+#11 exporting manifest list sha256:c812c84d896c7f73d336e7d1f20b1844dc298af7af9d67b1916946d1963ffddd done
+#11 naming to docker.io/library/hw3_check_5cb3842b4d724f0f_build_1:latest done
+#11 unpacking to docker.io/library/hw3_check_5cb3842b4d724f0f_build_1:latest done
+#11 DONE 0.0s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image hw3_check_5cb3842b4d724f0f_build_1 Built 

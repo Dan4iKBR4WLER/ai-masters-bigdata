@@ -1,0 +1,429 @@
+ Image hw3_check_0c284fcca1c042dc_build_0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 609B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.13kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#3 ...
+
+#4 [internal] load metadata for docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#4 ...
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#3 DONE 17.7s
+
+#4 [internal] load metadata for docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#4 DONE 18.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 3.50kB done
+#6 DONE 0.0s
+
+#7 FROM docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#7 resolve docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 done
+#7 DONE 0.0s
+
+#8 [stage-0 1/9] FROM docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#8 resolve docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79 done
+#8 DONE 0.0s
+
+#9 [stage-0 2/9] COPY --from=eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 /opt/java/openjdk /opt/java/openjdk
+#9 CACHED
+
+#10 [stage-0 3/9] RUN mkdir -p /opt/spark-jars &&     curl -fsSL https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar -o /opt/spark-jars/hadoop-aws-3.3.4.jar &&     curl -fsSL https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar -o /opt/spark-jars/aws-java-sdk-bundle-1.12.262.jar &&     test -s /opt/spark-jars/hadoop-aws-3.3.4.jar &&     test -s /opt/spark-jars/aws-java-sdk-bundle-1.12.262.jar
+#10 DONE 277.6s
+
+#11 [stage-0 4/9] COPY requirements.lock /requirements.lock
+#11 DONE 0.0s
+
+#12 [stage-0 5/9] RUN pip install --no-cache-dir --retries 10 --timeout 60 -r /requirements.lock
+#12 0.945 Requirement already satisfied: apache-airflow==2.10.5 in /home/airflow/.local/lib/python3.12/site-packages (from -r /requirements.lock (line 1)) (2.10.5)
+#12 2.208 Collecting apache-airflow-providers-apache-spark==4.11.3 (from -r /requirements.lock (line 2))
+#12 3.880   Downloading apache_airflow_providers_apache_spark-4.11.3-py3-none-any.whl.metadata (6.3 kB)
+#12 4.245 Collecting pyspark==3.5.4 (from -r /requirements.lock (line 3))
+#12 4.490   Downloading pyspark-3.5.4.tar.gz (317.3 MB)
+#12 277.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 317.3/317.3 MB 869.2 kB/s eta 0:00:00
+#12 279.1   Installing build dependencies: started
+#12 284.1   Installing build dependencies: finished with status 'done'
+#12 284.1   Getting requirements to build wheel: started
+#12 284.4   Getting requirements to build wheel: finished with status 'done'
+#12 284.4   Preparing metadata (pyproject.toml): started
+#12 284.6   Preparing metadata (pyproject.toml): finished with status 'done'
+#12 286.0 Collecting mlflow==2.22.0 (from -r /requirements.lock (line 4))
+#12 286.3   Downloading mlflow-2.22.0-py3-none-any.whl.metadata (30 kB)
+#12 287.0 Collecting scikit-learn==1.5.2 (from -r /requirements.lock (line 5))
+#12 287.3   Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (13 kB)
+#12 287.3 Requirement already satisfied: numpy==1.26.4 in /home/airflow/.local/lib/python3.12/site-packages (from -r /requirements.lock (line 6)) (1.26.4)
+#12 287.8 Collecting scipy==1.14.1 (from -r /requirements.lock (line 7))
+#12 288.1   Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (113 kB)
+#12 288.2 Requirement already satisfied: pandas==2.1.4 in /home/airflow/.local/lib/python3.12/site-packages (from -r /requirements.lock (line 8)) (2.1.4)
+#12 288.2 Requirement already satisfied: pyarrow==19.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from -r /requirements.lock (line 9)) (19.0.0)
+#12 288.6 Collecting joblib==1.4.2 (from -r /requirements.lock (line 10))
+#12 288.8   Downloading joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+#12 288.8 Requirement already satisfied: boto3==1.36.3 in /home/airflow/.local/lib/python3.12/site-packages (from -r /requirements.lock (line 11)) (1.36.3)
+#12 288.8 Requirement already satisfied: psycopg2-binary==2.9.10 in /home/airflow/.local/lib/python3.12/site-packages (from -r /requirements.lock (line 12)) (2.9.10)
+#12 288.8 Requirement already satisfied: requests==2.32.3 in /home/airflow/.local/lib/python3.12/site-packages (from -r /requirements.lock (line 13)) (2.32.3)
+#12 288.9 Requirement already satisfied: alembic<2.0,>=1.13.1 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.14.1)
+#12 288.9 Requirement already satisfied: argcomplete>=1.10 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.5.3)
+#12 288.9 Requirement already satisfied: asgiref>=2.3.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.8.1)
+#12 288.9 Requirement already satisfied: attrs>=22.1.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (25.1.0)
+#12 288.9 Requirement already satisfied: blinker>=1.6.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.9.0)
+#12 288.9 Requirement already satisfied: colorlog>=6.8.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (6.9.0)
+#12 288.9 Requirement already satisfied: configupdater>=3.1.1 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.2)
+#12 288.9 Requirement already satisfied: connexion<3.0,>=2.14.2 in /home/airflow/.local/lib/python3.12/site-packages (from connexion[flask]<3.0,>=2.14.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.14.2)
+#12 288.9 Requirement already satisfied: cron-descriptor>=1.2.24 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.4.5)
+#12 288.9 Requirement already satisfied: croniter>=2.0.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (6.0.0)
+#12 288.9 Requirement already satisfied: cryptography>=41.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (42.0.8)
+#12 288.9 Requirement already satisfied: deprecated>=1.2.13 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.2.18)
+#12 288.9 Requirement already satisfied: dill>=0.2.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.3.9)
+#12 288.9 Requirement already satisfied: flask-caching>=2.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.3.0)
+#12 288.9 Requirement already satisfied: flask-session<0.6,>=0.4.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.5.0)
+#12 288.9 Requirement already satisfied: flask-wtf>=1.1.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.2.2)
+#12 288.9 Requirement already satisfied: flask<2.3,>=2.2.1 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.2.5)
+#12 288.9 Requirement already satisfied: fsspec>=2023.10.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2025.2.0)
+#12 288.9 Requirement already satisfied: google-re2>=1.1 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.1.20240702)
+#12 288.9 Requirement already satisfied: gunicorn>=20.1.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (23.0.0)
+#12 288.9 Requirement already satisfied: httpx>=0.25.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.27.0)
+#12 288.9 Requirement already satisfied: itsdangerous>=2.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.2.0)
+#12 288.9 Requirement already satisfied: jinja2>=3.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.1.5)
+#12 288.9 Requirement already satisfied: jsonschema>=4.18.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (4.23.0)
+#12 288.9 Requirement already satisfied: lazy-object-proxy>=1.2.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.10.0)
+#12 288.9 Requirement already satisfied: linkify-it-py>=2.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.0.3)
+#12 288.9 Requirement already satisfied: lockfile>=0.12.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.12.2)
+#12 288.9 Requirement already satisfied: markdown-it-py>=2.1.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.0.0)
+#12 288.9 Requirement already satisfied: markupsafe>=1.1.1 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.0.2)
+#12 288.9 Requirement already satisfied: marshmallow-oneofschema>=2.0.1 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.1.1)
+#12 288.9 Requirement already satisfied: mdit-py-plugins>=0.3.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.4.2)
+#12 288.9 Requirement already satisfied: methodtools>=0.4.7 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.4.7)
+#12 288.9 Requirement already satisfied: opentelemetry-api>=1.24.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.27.0)
+#12 288.9 Requirement already satisfied: opentelemetry-exporter-otlp>=1.24.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.27.0)
+#12 288.9 Requirement already satisfied: packaging>=23.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (24.2)
+#12 288.9 Requirement already satisfied: pathspec>=0.9.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.12.1)
+#12 288.9 Requirement already satisfied: pendulum<4.0,>=3.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.0.0)
+#12 288.9 Requirement already satisfied: pluggy>=1.5.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.5.0)
+#12 288.9 Requirement already satisfied: psutil>=5.8.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (6.1.1)
+#12 288.9 Requirement already satisfied: pygments>=2.0.1 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.19.1)
+#12 288.9 Requirement already satisfied: pyjwt>=2.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.10.1)
+#12 288.9 Requirement already satisfied: python-daemon>=3.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.1.2)
+#12 288.9 Requirement already satisfied: python-dateutil>=2.7.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.9.0.post0)
+#12 288.9 Requirement already satisfied: python-nvd3>=0.15.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.16.0)
+#12 288.9 Requirement already satisfied: python-slugify>=5.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (8.0.4)
+#12 288.9 Requirement already satisfied: requests-toolbelt>=0.4.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.0.0)
+#12 288.9 Requirement already satisfied: rfc3339-validator>=0.1.4 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.1.4)
+#12 288.9 Requirement already satisfied: rich-argparse>=1.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.6.0)
+#12 288.9 Requirement already satisfied: rich>=12.4.4 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (13.9.4)
+#12 288.9 Requirement already satisfied: setproctitle>=1.3.3 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.3.4)
+#12 288.9 Requirement already satisfied: sqlalchemy<2.0,>=1.4.36 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.4.54)
+#12 288.9 Requirement already satisfied: sqlalchemy-jsonfield>=1.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.0.2)
+#12 288.9 Requirement already satisfied: tabulate>=0.7.5 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.9.0)
+#12 288.9 Requirement already satisfied: tenacity!=8.2.0,>=8.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (9.0.0)
+#12 288.9 Requirement already satisfied: termcolor>=1.1.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.5.0)
+#12 288.9 Requirement already satisfied: universal-pathlib!=0.2.4,>=0.2.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.2.6)
+#12 288.9 Requirement already satisfied: werkzeug<3,>=2.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.2.3)
+#12 288.9 Requirement already satisfied: apache-airflow-providers-common-compat in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.3.0)
+#12 288.9 Requirement already satisfied: apache-airflow-providers-common-io in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.5.0)
+#12 288.9 Requirement already satisfied: apache-airflow-providers-common-sql in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.21.0)
+#12 288.9 Requirement already satisfied: apache-airflow-providers-fab>=1.0.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.5.2)
+#12 288.9 Requirement already satisfied: apache-airflow-providers-ftp in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.12.0)
+#12 288.9 Requirement already satisfied: apache-airflow-providers-http in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (5.0.0)
+#12 288.9 Requirement already satisfied: apache-airflow-providers-imap in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.8.0)
+#12 288.9 Requirement already satisfied: apache-airflow-providers-smtp in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.9.0)
+#12 288.9 Requirement already satisfied: apache-airflow-providers-sqlite in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow==2.10.5->-r /requirements.lock (line 1)) (4.0.0)
+#12 288.9 Requirement already satisfied: grpcio-status>=1.59.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow-providers-apache-spark==4.11.3->-r /requirements.lock (line 2)) (1.62.3)
+#12 289.4 Collecting py4j==0.10.9.7 (from pyspark==3.5.4->-r /requirements.lock (line 3))
+#12 289.7   Downloading py4j-0.10.9.7-py2.py3-none-any.whl.metadata (1.5 kB)
+#12 290.0 Collecting mlflow-skinny==2.22.0 (from mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 290.3   Downloading mlflow_skinny-2.22.0-py3-none-any.whl.metadata (31 kB)
+#12 290.4 Requirement already satisfied: docker<8,>=4.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow==2.22.0->-r /requirements.lock (line 4)) (7.1.0)
+#12 290.8 Collecting graphene<4 (from mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 291.2   Downloading graphene-3.4.3-py2.py3-none-any.whl.metadata (6.9 kB)
+#12 291.5 Collecting markdown<4,>=3.3 (from mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 291.7   Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+#12 292.4 Collecting matplotlib<4 (from mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 292.7   Downloading matplotlib-3.11.2-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (80 kB)
+#12 293.2 Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2->-r /requirements.lock (line 5))
+#12 293.4   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#12 293.4 Requirement already satisfied: pytz>=2020.1 in /home/airflow/.local/lib/python3.12/site-packages (from pandas==2.1.4->-r /requirements.lock (line 8)) (2025.1)
+#12 293.4 Requirement already satisfied: tzdata>=2022.1 in /home/airflow/.local/lib/python3.12/site-packages (from pandas==2.1.4->-r /requirements.lock (line 8)) (2025.1)
+#12 293.4 Requirement already satisfied: botocore<1.37.0,>=1.36.3 in /home/airflow/.local/lib/python3.12/site-packages (from boto3==1.36.3->-r /requirements.lock (line 11)) (1.36.3)
+#12 293.4 Requirement already satisfied: jmespath<2.0.0,>=0.7.1 in /home/airflow/.local/lib/python3.12/site-packages (from boto3==1.36.3->-r /requirements.lock (line 11)) (0.10.0)
+#12 293.4 Requirement already satisfied: s3transfer<0.12.0,>=0.11.0 in /home/airflow/.local/lib/python3.12/site-packages (from boto3==1.36.3->-r /requirements.lock (line 11)) (0.11.2)
+#12 293.4 Requirement already satisfied: charset-normalizer<4,>=2 in /home/airflow/.local/lib/python3.12/site-packages (from requests==2.32.3->-r /requirements.lock (line 13)) (3.4.1)
+#12 293.4 Requirement already satisfied: idna<4,>=2.5 in /home/airflow/.local/lib/python3.12/site-packages (from requests==2.32.3->-r /requirements.lock (line 13)) (3.10)
+#12 293.4 Requirement already satisfied: urllib3<3,>=1.21.1 in /home/airflow/.local/lib/python3.12/site-packages (from requests==2.32.3->-r /requirements.lock (line 13)) (2.3.0)
+#12 293.4 Requirement already satisfied: certifi>=2017.4.17 in /home/airflow/.local/lib/python3.12/site-packages (from requests==2.32.3->-r /requirements.lock (line 13)) (2025.1.31)
+#12 293.5 Requirement already satisfied: cachetools<6,>=5.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (5.5.1)
+#12 293.5 Requirement already satisfied: click<9,>=7.0 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (8.1.8)
+#12 293.8 Collecting cloudpickle<4 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 294.1   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#12 294.5 Collecting databricks-sdk<1,>=0.20.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 294.7   Downloading databricks_sdk-0.171.0-py3-none-any.whl.metadata (44 kB)
+#12 295.4 Collecting fastapi<1 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 295.6   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+#12 296.2 Collecting gitpython<4,>=3.1.9 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 296.4   Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+#12 296.4 Requirement already satisfied: importlib_metadata!=4.7.0,<9,>=3.7.0 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (6.11.0)
+#12 296.4 Requirement already satisfied: opentelemetry-sdk<3,>=1.9.0 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (1.27.0)
+#12 296.4 Requirement already satisfied: protobuf<7,>=3.12.0 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (4.25.6)
+#12 296.4 Requirement already satisfied: pydantic<3,>=1.10.8 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (2.10.6)
+#12 296.4 Requirement already satisfied: pyyaml<7,>=5.1 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (6.0.2)
+#12 296.4 Requirement already satisfied: sqlparse<1,>=0.4.0 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (0.5.3)
+#12 296.4 Requirement already satisfied: typing-extensions<5,>=4.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (4.12.2)
+#12 296.9 Collecting uvicorn<1 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 297.1   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#12 297.1 Requirement already satisfied: Mako in /home/airflow/.local/lib/python3.12/site-packages (from alembic<2.0,>=1.13.1->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.3.8)
+#12 297.1 Requirement already satisfied: flask-appbuilder==4.5.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (4.5.2)
+#12 297.1 Requirement already satisfied: flask-login>=0.6.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.6.3)
+#12 297.1 Requirement already satisfied: apispec<7,>=6.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apispec[yaml]<7,>=6.0.0->flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (6.8.1)
+#12 297.1 Requirement already satisfied: colorama<1,>=0.3.9 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.4.6)
+#12 297.1 Requirement already satisfied: email-validator>=1.0.5 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.2.0)
+#12 297.1 Requirement already satisfied: Flask-Babel<3,>=1 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.0.0)
+#12 297.1 Requirement already satisfied: Flask-Limiter<4,>3 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.10.1)
+#12 297.1 Requirement already satisfied: Flask-SQLAlchemy<3,>=2.4 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.5.1)
+#12 297.1 Requirement already satisfied: Flask-JWT-Extended<5.0.0,>=4.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (4.7.1)
+#12 297.1 Requirement already satisfied: marshmallow<4,>=3.18.0 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.26.0)
+#12 297.1 Requirement already satisfied: marshmallow-sqlalchemy<0.29.0,>=0.22.0 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.28.2)
+#12 297.1 Requirement already satisfied: prison<1.0.0,>=0.2.1 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.2.1)
+#12 297.1 Requirement already satisfied: sqlalchemy-utils<1,>=0.32.21 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.41.2)
+#12 297.1 Requirement already satisfied: WTForms<4 in /home/airflow/.local/lib/python3.12/site-packages (from flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.2.1)
+#12 297.2 Requirement already satisfied: clickclick<21,>=1.2 in /home/airflow/.local/lib/python3.12/site-packages (from connexion<3.0,>=2.14.2->connexion[flask]<3.0,>=2.14.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (20.10.2)
+#12 297.2 Requirement already satisfied: inflection<0.6,>=0.3.1 in /home/airflow/.local/lib/python3.12/site-packages (from connexion<3.0,>=2.14.2->connexion[flask]<3.0,>=2.14.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.5.1)
+#12 297.2 Requirement already satisfied: cffi>=1.12 in /home/airflow/.local/lib/python3.12/site-packages (from cryptography>=41.0.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.17.1)
+#12 297.2 Requirement already satisfied: wrapt<2,>=1.10 in /home/airflow/.local/lib/python3.12/site-packages (from deprecated>=1.2.13->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.17.2)
+#12 297.2 Requirement already satisfied: cachelib<0.10.0,>=0.9.0 in /home/airflow/.local/lib/python3.12/site-packages (from flask-caching>=2.0.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.9.0)
+#12 297.5 Collecting graphql-core<3.3,>=3.1 (from graphene<4->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 297.7   Downloading graphql_core-3.2.14-py3-none-any.whl.metadata (11 kB)
+#12 298.0 Collecting graphql-relay<3.3,>=3.1 (from graphene<4->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 298.3   Downloading graphql_relay-3.2.0-py3-none-any.whl.metadata (12 kB)
+#12 298.3 Requirement already satisfied: grpcio>=1.62.3 in /home/airflow/.local/lib/python3.12/site-packages (from grpcio-status>=1.59.0->apache-airflow-providers-apache-spark==4.11.3->-r /requirements.lock (line 2)) (1.70.0)
+#12 298.3 Requirement already satisfied: googleapis-common-protos>=1.5.5 in /home/airflow/.local/lib/python3.12/site-packages (from grpcio-status>=1.59.0->apache-airflow-providers-apache-spark==4.11.3->-r /requirements.lock (line 2)) (1.66.0)
+#12 298.3 Requirement already satisfied: anyio in /home/airflow/.local/lib/python3.12/site-packages (from httpx>=0.25.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (4.8.0)
+#12 298.3 Requirement already satisfied: httpcore==1.* in /home/airflow/.local/lib/python3.12/site-packages (from httpx>=0.25.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.0.7)
+#12 298.3 Requirement already satisfied: sniffio in /home/airflow/.local/lib/python3.12/site-packages (from httpx>=0.25.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.3.1)
+#12 298.3 Requirement already satisfied: h11<0.15,>=0.13 in /home/airflow/.local/lib/python3.12/site-packages (from httpcore==1.*->httpx>=0.25.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.14.0)
+#12 298.3 Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /home/airflow/.local/lib/python3.12/site-packages (from jsonschema>=4.18.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2024.10.1)
+#12 298.3 Requirement already satisfied: referencing>=0.28.4 in /home/airflow/.local/lib/python3.12/site-packages (from jsonschema>=4.18.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.36.2)
+#12 298.3 Requirement already satisfied: rpds-py>=0.7.1 in /home/airflow/.local/lib/python3.12/site-packages (from jsonschema>=4.18.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.22.3)
+#12 298.3 Requirement already satisfied: uc-micro-py in /home/airflow/.local/lib/python3.12/site-packages (from linkify-it-py>=2.0.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.0.3)
+#12 298.3 Requirement already satisfied: mdurl~=0.1 in /home/airflow/.local/lib/python3.12/site-packages (from markdown-it-py>=2.1.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.1.2)
+#12 298.9 Collecting contourpy>=1.0.1 (from matplotlib<4->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 299.1   Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (3.8 kB)
+#12 299.3 Collecting cycler>=0.10 (from matplotlib<4->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 299.5   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+#12 300.7 Collecting fonttools>=4.28.2 (from matplotlib<4->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 300.9   Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (147 kB)
+#12 301.8 Collecting kiwisolver>=1.3.1 (from matplotlib<4->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 302.1   Downloading kiwisolver-1.5.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (5.2 kB)
+#12 303.3 Collecting pillow>=9 (from matplotlib<4->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 303.6   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.1 kB)
+#12 303.6 Requirement already satisfied: pyparsing>=3 in /home/airflow/.local/lib/python3.12/site-packages (from matplotlib<4->mlflow==2.22.0->-r /requirements.lock (line 4)) (3.2.1)
+#12 303.6 Requirement already satisfied: wirerope>=0.4.7 in /home/airflow/.local/lib/python3.12/site-packages (from methodtools>=0.4.7->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.0.0)
+#12 303.6 Requirement already satisfied: opentelemetry-exporter-otlp-proto-grpc==1.27.0 in /home/airflow/.local/lib/python3.12/site-packages (from opentelemetry-exporter-otlp>=1.24.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.27.0)
+#12 303.6 Requirement already satisfied: opentelemetry-exporter-otlp-proto-http==1.27.0 in /home/airflow/.local/lib/python3.12/site-packages (from opentelemetry-exporter-otlp>=1.24.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.27.0)
+#12 303.6 Requirement already satisfied: opentelemetry-exporter-otlp-proto-common==1.27.0 in /home/airflow/.local/lib/python3.12/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.27.0->opentelemetry-exporter-otlp>=1.24.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.27.0)
+#12 303.6 Requirement already satisfied: opentelemetry-proto==1.27.0 in /home/airflow/.local/lib/python3.12/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.27.0->opentelemetry-exporter-otlp>=1.24.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.27.0)
+#12 303.6 Requirement already satisfied: time-machine>=2.6.0 in /home/airflow/.local/lib/python3.12/site-packages (from pendulum<4.0,>=3.0.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.16.0)
+#12 303.6 Requirement already satisfied: six>=1.5 in /home/airflow/.local/lib/python3.12/site-packages (from python-dateutil>=2.7.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.17.0)
+#12 303.6 Requirement already satisfied: text-unidecode>=1.3 in /home/airflow/.local/lib/python3.12/site-packages (from python-slugify>=5.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.3)
+#12 303.6 Requirement already satisfied: greenlet!=0.4.17 in /home/airflow/.local/lib/python3.12/site-packages (from sqlalchemy<2.0,>=1.4.36->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.1.1)
+#12 303.6 Requirement already satisfied: more-itertools>=9.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow-providers-common-sql->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (10.6.0)
+#12 303.7 Requirement already satisfied: aiohttp!=3.11.0,>=3.9.2 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow-providers-http->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (3.11.11)
+#12 303.7 Requirement already satisfied: aiosqlite>=0.20.0 in /home/airflow/.local/lib/python3.12/site-packages (from apache-airflow-providers-sqlite->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.20.0)
+#12 303.7 Requirement already satisfied: aiohappyeyeballs>=2.3.0 in /home/airflow/.local/lib/python3.12/site-packages (from aiohttp!=3.11.0,>=3.9.2->apache-airflow-providers-http->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.4.4)
+#12 303.7 Requirement already satisfied: aiosignal>=1.1.2 in /home/airflow/.local/lib/python3.12/site-packages (from aiohttp!=3.11.0,>=3.9.2->apache-airflow-providers-http->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.3.2)
+#12 303.7 Requirement already satisfied: frozenlist>=1.1.1 in /home/airflow/.local/lib/python3.12/site-packages (from aiohttp!=3.11.0,>=3.9.2->apache-airflow-providers-http->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.5.0)
+#12 303.7 Requirement already satisfied: multidict<7.0,>=4.5 in /home/airflow/.local/lib/python3.12/site-packages (from aiohttp!=3.11.0,>=3.9.2->apache-airflow-providers-http->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (6.1.0)
+#12 303.7 Requirement already satisfied: propcache>=0.2.0 in /home/airflow/.local/lib/python3.12/site-packages (from aiohttp!=3.11.0,>=3.9.2->apache-airflow-providers-http->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (0.2.1)
+#12 303.7 Requirement already satisfied: yarl<2.0,>=1.17.0 in /home/airflow/.local/lib/python3.12/site-packages (from aiohttp!=3.11.0,>=3.9.2->apache-airflow-providers-http->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (1.18.3)
+#12 303.7 Requirement already satisfied: pycparser in /home/airflow/.local/lib/python3.12/site-packages (from cffi>=1.12->cryptography>=41.0.0->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.22)
+#12 304.9 INFO: pip is looking at multiple versions of contourpy to determine which version is compatible with other requirements. This could take a while.
+#12 304.9 Collecting contourpy>=1.0.1 (from matplotlib<4->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 305.1   Downloading contourpy-1.3.3-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (5.5 kB)
+#12 305.4 Collecting certifi>=2017.4.17 (from requests==2.32.3->-r /requirements.lock (line 13))
+#12 305.7   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#12 305.7 Requirement already satisfied: google-auth~=2.0 in /home/airflow/.local/lib/python3.12/site-packages (from databricks-sdk<1,>=0.20.0->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (2.38.0)
+#12 306.6 Collecting protobuf<7,>=3.12.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 306.8   Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_aarch64.whl.metadata (541 bytes)
+#12 307.1 Collecting starlette>=1.6.0 (from fastapi<1->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 307.4   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#12 307.7 Collecting typing-inspection>=0.4.2 (from fastapi<1->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 307.9   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#12 308.2 Collecting annotated-doc>=0.0.2 (from fastapi<1->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 308.5   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#12 308.9 Collecting opentelemetry-api>=1.24.0 (from apache-airflow==2.10.5->-r /requirements.lock (line 1))
+#12 309.1   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#12 309.4 Collecting gitdb<5,>=4.0.1 (from gitpython<4,>=3.1.9->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 309.6   Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+#12 309.7 Requirement already satisfied: zipp>=0.5 in /home/airflow/.local/lib/python3.12/site-packages (from importlib_metadata!=4.7.0,<9,>=3.7.0->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (3.21.0)
+#12 309.7 INFO: pip is looking at multiple versions of opentelemetry-sdk to determine which version is compatible with other requirements. This could take a while.
+#12 310.0 Collecting fastapi<1 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 310.2   Downloading fastapi-0.164.0-py3-none-any.whl.metadata (27 kB)
+#12 310.6   Downloading fastapi-0.163.2-py3-none-any.whl.metadata (27 kB)
+#12 310.8   Downloading fastapi-0.163.1-py3-none-any.whl.metadata (27 kB)
+#12 311.1   Downloading fastapi-0.163.0-py3-none-any.whl.metadata (27 kB)
+#12 311.4   Downloading fastapi-0.162.7-py3-none-any.whl.metadata (27 kB)
+#12 311.7   Downloading fastapi-0.162.6-py3-none-any.whl.metadata (27 kB)
+#12 312.1   Downloading fastapi-0.162.5-py3-none-any.whl.metadata (27 kB)
+#12 312.2 INFO: pip is still looking at multiple versions of opentelemetry-sdk to determine which version is compatible with other requirements. This could take a while.
+#12 312.4   Downloading fastapi-0.162.4-py3-none-any.whl.metadata (27 kB)
+#12 312.6   Downloading fastapi-0.162.3-py3-none-any.whl.metadata (27 kB)
+#12 312.8   Downloading fastapi-0.162.2-py3-none-any.whl.metadata (27 kB)
+#12 313.2   Downloading fastapi-0.162.1-py3-none-any.whl.metadata (27 kB)
+#12 313.6   Downloading fastapi-0.162.0-py3-none-any.whl.metadata (26 kB)
+#12 313.7 INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+#12 313.9   Downloading fastapi-0.161.1-py3-none-any.whl.metadata (26 kB)
+#12 314.2   Downloading fastapi-0.161.0-py3-none-any.whl.metadata (26 kB)
+#12 314.4   Downloading fastapi-0.160.0-py3-none-any.whl.metadata (26 kB)
+#12 314.7   Downloading fastapi-0.159.1-py3-none-any.whl.metadata (26 kB)
+#12 315.1   Downloading fastapi-0.159.0-py3-none-any.whl.metadata (26 kB)
+#12 315.5   Downloading fastapi-0.158.2-py3-none-any.whl.metadata (26 kB)
+#12 315.8   Downloading fastapi-0.158.1-py3-none-any.whl.metadata (26 kB)
+#12 316.0   Downloading fastapi-0.158.0-py3-none-any.whl.metadata (26 kB)
+#12 316.4   Downloading fastapi-0.157.0-py3-none-any.whl.metadata (26 kB)
+#12 316.7   Downloading fastapi-0.156.8-py3-none-any.whl.metadata (26 kB)
+#12 317.0   Downloading fastapi-0.156.7-py3-none-any.whl.metadata (26 kB)
+#12 317.5   Downloading fastapi-0.156.6-py3-none-any.whl.metadata (26 kB)
+#12 317.7   Downloading fastapi-0.156.5-py3-none-any.whl.metadata (26 kB)
+#12 317.9   Downloading fastapi-0.156.4-py3-none-any.whl.metadata (26 kB)
+#12 318.2   Downloading fastapi-0.156.3-py3-none-any.whl.metadata (26 kB)
+#12 318.6   Downloading fastapi-0.156.2-py3-none-any.whl.metadata (26 kB)
+#12 318.9   Downloading fastapi-0.156.1-py3-none-any.whl.metadata (26 kB)
+#12 319.6   Downloading fastapi-0.156.0-py3-none-any.whl.metadata (26 kB)
+#12 319.9   Downloading fastapi-0.155.0-py3-none-any.whl.metadata (26 kB)
+#12 320.3   Downloading fastapi-0.154.0-py3-none-any.whl.metadata (26 kB)
+#12 320.5   Downloading fastapi-0.153.0-py3-none-any.whl.metadata (26 kB)
+#12 321.0   Downloading fastapi-0.152.0-py3-none-any.whl.metadata (26 kB)
+#12 321.4   Downloading fastapi-0.151.0-py3-none-any.whl.metadata (26 kB)
+#12 321.8   Downloading fastapi-0.150.0-py3-none-any.whl.metadata (26 kB)
+#12 322.1   Downloading fastapi-0.149.0-py3-none-any.whl.metadata (26 kB)
+#12 322.4   Downloading fastapi-0.148.0-py3-none-any.whl.metadata (26 kB)
+#12 322.7   Downloading fastapi-0.147.0-py3-none-any.whl.metadata (26 kB)
+#12 323.0   Downloading fastapi-0.146.0-py3-none-any.whl.metadata (26 kB)
+#12 323.3   Downloading fastapi-0.145.0-py3-none-any.whl.metadata (26 kB)
+#12 323.8   Downloading fastapi-0.144.0-py3-none-any.whl.metadata (26 kB)
+#12 324.2   Downloading fastapi-0.143.5-py3-none-any.whl.metadata (26 kB)
+#12 324.5   Downloading fastapi-0.143.4-py3-none-any.whl.metadata (26 kB)
+#12 324.7   Downloading fastapi-0.143.3-py3-none-any.whl.metadata (26 kB)
+#12 325.1   Downloading fastapi-0.143.2-py3-none-any.whl.metadata (26 kB)
+#12 325.5   Downloading fastapi-0.143.1-py3-none-any.whl.metadata (26 kB)
+#12 325.9   Downloading fastapi-0.143.0-py3-none-any.whl.metadata (26 kB)
+#12 326.1   Downloading fastapi-0.142.4-py3-none-any.whl.metadata (26 kB)
+#12 326.4   Downloading fastapi-0.142.3-py3-none-any.whl.metadata (26 kB)
+#12 326.7   Downloading fastapi-0.142.2-py3-none-any.whl.metadata (27 kB)
+#12 327.1   Downloading fastapi-0.142.1-py3-none-any.whl.metadata (27 kB)
+#12 327.5   Downloading fastapi-0.142.0-py3-none-any.whl.metadata (27 kB)
+#12 327.8   Downloading fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+#12 327.9 Requirement already satisfied: opentelemetry-semantic-conventions==0.48b0 in /home/airflow/.local/lib/python3.12/site-packages (from opentelemetry-sdk<3,>=1.9.0->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (0.48b0)
+#12 327.9 Requirement already satisfied: annotated-types>=0.6.0 in /home/airflow/.local/lib/python3.12/site-packages (from pydantic<3,>=1.10.8->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (0.7.0)
+#12 327.9 Requirement already satisfied: pydantic-core==2.27.2 in /home/airflow/.local/lib/python3.12/site-packages (from pydantic<3,>=1.10.8->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (2.27.2)
+#12 328.0 Requirement already satisfied: dnspython>=2.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from email-validator>=1.0.5->flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.7.0)
+#12 328.0 Requirement already satisfied: Babel>=2.3 in /home/airflow/.local/lib/python3.12/site-packages (from Flask-Babel<3,>=1->flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (2.17.0)
+#12 328.0 Requirement already satisfied: limits>=3.13 in /home/airflow/.local/lib/python3.12/site-packages (from Flask-Limiter<4,>3->flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (4.0.1)
+#12 328.0 Requirement already satisfied: ordered-set<5,>4 in /home/airflow/.local/lib/python3.12/site-packages (from Flask-Limiter<4,>3->flask-appbuilder==4.5.2->apache-airflow-providers-fab>=1.0.2->apache-airflow==2.10.5->-r /requirements.lock (line 1)) (4.1.0)
+#12 328.2 Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython<4,>=3.1.9->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 328.4   Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+#12 328.4 Requirement already satisfied: pyasn1-modules>=0.2.1 in /home/airflow/.local/lib/python3.12/site-packages (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (0.4.0)
+#12 328.4 Requirement already satisfied: rsa<5,>=3.1.4 in /home/airflow/.local/lib/python3.12/site-packages (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (4.9)
+#12 328.9 Collecting typing-extensions<5,>=4.0.0 (from mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4))
+#12 329.2   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#12 329.2 Requirement already satisfied: pyasn1<0.7.0,>=0.4.6 in /home/airflow/.local/lib/python3.12/site-packages (from pyasn1-modules>=0.2.1->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.22.0->mlflow==2.22.0->-r /requirements.lock (line 4)) (0.6.1)
+#12 329.5 Downloading apache_airflow_providers_apache_spark-4.11.3-py3-none-any.whl (41 kB)
+#12 329.8 Downloading mlflow-2.22.0-py3-none-any.whl (29.0 MB)
+#12 350.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.0/29.0 MB 1.4 MB/s eta 0:00:00
+#12 350.3 Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (12.1 MB)
+#12 358.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 1.5 MB/s eta 0:00:00
+#12 358.6 Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (35.3 MB)
+#12 396.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 903.9 kB/s eta 0:00:00
+#12 396.7 Downloading joblib-1.4.2-py3-none-any.whl (301 kB)
+#12 397.2 Downloading mlflow_skinny-2.22.0-py3-none-any.whl (6.3 MB)
+#12 401.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 1.5 MB/s eta 0:00:00
+#12 401.9 Downloading py4j-0.10.9.7-py2.py3-none-any.whl (200 kB)
+#12 402.5 Downloading graphene-3.4.3-py2.py3-none-any.whl (114 kB)
+#12 402.9 Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+#12 403.4 Downloading matplotlib-3.11.2-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (10.7 MB)
+#12 414.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 1.0 MB/s eta 0:00:00
+#12 414.4 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#12 414.7 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#12 415.1 Downloading contourpy-1.3.3-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (332 kB)
+#12 415.8 Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#12 416.0 Downloading databricks_sdk-0.171.0-py3-none-any.whl (1.3 MB)
+#12 417.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.6 MB/s eta 0:00:00
+#12 417.5 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#12 417.7 Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+#12 418.2 Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (6.8 MB)
+#12 425.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 963.3 kB/s eta 0:00:00
+#12 425.7 Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+#12 426.2 Downloading graphql_core-3.2.14-py3-none-any.whl (279 kB)
+#12 426.6 Downloading graphql_relay-3.2.0-py3-none-any.whl (16 kB)
+#12 426.8 Downloading kiwisolver-1.5.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (1.3 MB)
+#12 427.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.3 MB/s eta 0:00:00
+#12 428.0 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (6.5 MB)
+#12 432.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.5/6.5 MB 1.6 MB/s eta 0:00:00
+#12 432.8 Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_aarch64.whl (294 kB)
+#12 433.3 Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#12 433.7 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#12 433.9 Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+#12 434.2 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#12 434.4 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#12 434.6 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#12 434.9 Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+#12 435.0 Building wheels for collected packages: pyspark
+#12 435.1   Building wheel for pyspark (pyproject.toml): started
+#12 442.3   Building wheel for pyspark (pyproject.toml): finished with status 'done'
+#12 442.5   Created wheel for pyspark: filename=pyspark-3.5.4-py2.py3-none-any.whl size=317849830 sha256=ff9a7da42d354d77f6fbf5ee688cbdcf26cd071de27233f12bd0b9ba998be4d7
+#12 442.5   Stored in directory: /tmp/pip-ephem-wheel-cache-8988tdgy/wheels/13/92/64/da92a3521323cc629fdf25dd56eb26938e08014c1b57ad3759
+#12 442.5 Successfully built pyspark
+#12 442.7 Installing collected packages: py4j, uvicorn, typing-extensions, threadpoolctl, smmap, scipy, pyspark, protobuf, pillow, markdown, kiwisolver, joblib, graphql-core, fonttools, cycler, contourpy, cloudpickle, certifi, annotated-doc, typing-inspection, scikit-learn, matplotlib, graphql-relay, gitdb, starlette, graphene, gitpython, databricks-sdk, fastapi, mlflow-skinny, mlflow, apache-airflow-providers-apache-spark
+#12 442.8   Attempting uninstall: typing-extensions
+#12 442.8     Found existing installation: typing_extensions 4.12.2
+#12 442.8     Uninstalling typing_extensions-4.12.2:
+#12 443.6       Successfully uninstalled typing_extensions-4.12.2
+#12 446.8   Attempting uninstall: protobuf
+#12 446.8     Found existing installation: protobuf 4.25.6
+#12 446.8     Uninstalling protobuf-4.25.6:
+#12 446.9       Successfully uninstalled protobuf-4.25.6
+#12 447.8   Attempting uninstall: certifi
+#12 447.8     Found existing installation: certifi 2025.1.31
+#12 447.8     Uninstalling certifi-2025.1.31:
+#12 447.8       Successfully uninstalled certifi-2025.1.31
+#12 451.4 Successfully installed annotated-doc-0.0.7 apache-airflow-providers-apache-spark-4.11.3 certifi-2026.11.20 cloudpickle-3.1.3 contourpy-1.3.3 cycler-0.12.1 databricks-sdk-0.171.0 fastapi-0.141.1 fonttools-4.69.1 gitdb-4.0.12 gitpython-3.2.1 graphene-3.4.3 graphql-core-3.2.14 graphql-relay-3.2.0 joblib-1.4.2 kiwisolver-1.5.1 markdown-3.11.4 matplotlib-3.11.2 mlflow-2.22.0 mlflow-skinny-2.22.0 pillow-13.0.0 protobuf-4.25.9 py4j-0.10.9.7 pyspark-3.5.4 scikit-learn-1.5.2 scipy-1.14.1 smmap-5.0.3 starlette-1.10.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+#12 452.5 
+#12 452.5 [notice] A new release of pip is available: 25.0 -> 26.3
+#12 452.5 [notice] To update, run: pip install --upgrade pip
+#12 DONE 453.1s
+
+#13 [stage-0 6/9] COPY airflow/dags /opt/airflow/dags
+#13 DONE 0.1s
+
+#14 [stage-0 7/9] COPY src /opt/airflow/src
+#14 DONE 0.0s
+
+#15 [stage-0 8/9] COPY config /opt/airflow/config
+#15 DONE 0.1s
+
+#16 [stage-0 9/9] COPY requirements.lock /opt/airflow/requirements.lock
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 12.9s done
+#17 exporting manifest sha256:a8ca537b4c4f6e682e1fc7703cb05b8fa512e86924bbda3a1d6572ac830e6ab2 done
+#17 exporting config sha256:d839bdc92adf2e84e5120e97fb148696ce0ce47558e7f4ba92054b10f5d9b43d done
+#17 exporting attestation manifest sha256:6cbf9b862f047a2289d6a1d34c7bfc6e197be5402edcbe972979034486af73a0 done
+#17 exporting manifest list sha256:1025f95a84ae4195aa23db14b7a85f0ba9c44e6d73cff125faf374e4b3618c2a done
+#17 naming to docker.io/library/hw3_check_0c284fcca1c042dc_build_0:latest done
+#17 unpacking to docker.io/library/hw3_check_0c284fcca1c042dc_build_0:latest
+#17 unpacking to docker.io/library/hw3_check_0c284fcca1c042dc_build_0:latest 3.8s done
+#17 DONE 16.7s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image hw3_check_0c284fcca1c042dc_build_0 Built 

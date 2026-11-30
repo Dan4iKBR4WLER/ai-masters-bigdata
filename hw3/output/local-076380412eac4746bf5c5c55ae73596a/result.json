@@ -1,0 +1,470 @@
+{
+  "checker_sha256": "c8776579435baf2aa37d4c6703deff59765e1ad6fb29a16ec5aa5aae66ac12bb",
+  "checks": {
+    "candidates": true,
+    "cleanup": true,
+    "compose_policy": true,
+    "persist": {
+      "checks": {
+        "artifact": {
+          "checks": {
+            "bundle_manifest": true,
+            "candidates": true,
+            "constant_config": true,
+            "constant_probability": true,
+            "mlflow": true,
+            "run_identity": true,
+            "s3": true,
+            "selected_identity": true,
+            "selection": true,
+            "temporal_examples": true,
+            "test_metrics": true,
+            "validation_metrics": true
+          },
+          "diagnostic": null,
+          "population": {
+            "test": {
+              "n": 1,
+              "n_positive": 1
+            },
+            "train": {
+              "n": 8,
+              "n_positive": 2
+            },
+            "validation": {
+              "n": 5,
+              "n_positive": 1
+            }
+          },
+          "schema_version": "hw3-check-observation-v1",
+          "status": "PASSED"
+        },
+        "persistence": {
+          "checks": {
+            "artifact_hashes": true,
+            "public_examples": true
+          },
+          "status": "PASSED"
+        }
+      },
+      "status": "PASSED"
+    },
+    "run": {
+      "checks": {
+        "artifact": {
+          "checks": {
+            "bundle_manifest": true,
+            "candidates": true,
+            "constant_config": true,
+            "constant_probability": true,
+            "mlflow": true,
+            "run_identity": true,
+            "s3": true,
+            "selected_identity": true,
+            "selection": true,
+            "temporal_examples": true,
+            "test_metrics": true,
+            "validation_metrics": true
+          },
+          "diagnostic": null,
+          "population": {
+            "test": {
+              "n": 1,
+              "n_positive": 1
+            },
+            "train": {
+              "n": 8,
+              "n_positive": 2
+            },
+            "validation": {
+              "n": 5,
+              "n_positive": 1
+            }
+          },
+          "schema_version": "hw3-check-observation-v1",
+          "status": "PASSED"
+        },
+        "failure_before_publish": true,
+        "first": {
+          "checks": {
+            "artifact_hashes": true,
+            "public_examples": true
+          },
+          "status": "PASSED"
+        },
+        "new_execution": {
+          "checks": {
+            "artifact_hashes": true,
+            "public_examples": true
+          },
+          "status": "PASSED"
+        },
+        "retry": {
+          "checks": {
+            "artifact_hashes": true,
+            "public_examples": true
+          },
+          "status": "PASSED"
+        }
+      },
+      "identities": {
+        "children": {
+          "constant": "fb4641b1e6ab4a3592efd3c5ae9e2831",
+          "logreg_scaled": "e13856382131495593342ff160b37293",
+          "tree_d4_l50": "760d69306e58449eb0ddce2fc2b75b86"
+        },
+        "parent": "9c01efbb3bbc45388830dde5e57e9fbc"
+      },
+      "log_capture": {
+        "airflow_preclear": {
+          "bytes": 31280,
+          "complete": true,
+          "file": "airflow-preclear.run.log",
+          "stop_reason": null
+        }
+      },
+      "runs": [
+        {
+          "execution_id": "hw3_check_0c284fcca1c042dc_a",
+          "spark_application_ids": [
+            "app-20261130134042-0000"
+          ]
+        },
+        {
+          "execution_id": "hw3_check_0c284fcca1c042dc_a",
+          "spark_application_ids": [
+            "app-20261130134110-0001"
+          ]
+        },
+        {
+          "execution_id": "hw3_check_0c284fcca1c042dc_b",
+          "spark_application_ids": [
+            "app-20261130134139-0002"
+          ]
+        }
+      ],
+      "status": "PASSED",
+      "task_attempt_provenance": [
+        {
+          "event": "before_clear_retry",
+          "execution_id": "hw3_check_0c284fcca1c042dc_a",
+          "tasks": [
+            {
+              "state": "success",
+              "task_id": "build_examples",
+              "try_number": 1
+            },
+            {
+              "state": "success",
+              "task_id": "evaluate",
+              "try_number": 1
+            },
+            {
+              "state": "success",
+              "task_id": "publish",
+              "try_number": 1
+            },
+            {
+              "state": "success",
+              "task_id": "setup_conn",
+              "try_number": 1
+            },
+            {
+              "state": "success",
+              "task_id": "stage_input",
+              "try_number": 1
+            },
+            {
+              "state": "success",
+              "task_id": "train_select",
+              "try_number": 1
+            }
+          ]
+        },
+        {
+          "event": "rejected_run_failed",
+          "execution_id": "hw3_check_0c284fcca1c042dc_rejected",
+          "tasks": [
+            {
+              "state": "success",
+              "task_id": "setup_conn",
+              "try_number": 1
+            },
+            {
+              "state": "success",
+              "task_id": "stage_input",
+              "try_number": 1
+            },
+            {
+              "state": "failed",
+              "task_id": "build_examples",
+              "try_number": 1
+            },
+            {
+              "state": "upstream_failed",
+              "task_id": "train_select",
+              "try_number": 0
+            },
+            {
+              "state": "upstream_failed",
+              "task_id": "evaluate",
+              "try_number": 0
+            },
+            {
+              "state": "upstream_failed",
+              "task_id": "publish",
+              "try_number": 0
+            }
+          ]
+        }
+      ]
+    },
+    "versions": {
+      "packages": {
+        "apache-airflow": "2.10.5",
+        "boto3": "1.36.3",
+        "joblib": "1.4.2",
+        "mlflow": "2.22.0",
+        "numpy": "1.26.4",
+        "pandas": "2.1.4",
+        "pyarrow": "19.0.0",
+        "pyspark": "3.5.4",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.14.1"
+      },
+      "python": [
+        3,
+        12
+      ]
+    }
+  },
+  "contract_version": "hw3-temporal-v1",
+  "elapsed_seconds": 1351.477,
+  "execution_ids": [
+    "hw3_check_0c284fcca1c042dc_a",
+    "hw3_check_0c284fcca1c042dc_b"
+  ],
+  "guest": {
+    "cpus": 14,
+    "mem_total_bytes": 16384000000,
+    "minimum_mem_available_bytes": 8192000000,
+    "oom_kill_delta": 0,
+    "swap_total_bytes": 0
+  },
+  "input_sha256": "c42d180316603f43199f16340c02f23830b31c0c8874fa2f279fd3df2efaa278",
+  "log_capture": {
+    "persist": {
+      "airflow_tasks": {
+        "bytes": 114407,
+        "complete": true,
+        "file": "airflow-tasks.persist.log",
+        "provenance": {
+          "aggregate_limit_bytes": 16777216,
+          "compose_project": "hw3_check_0c284fcca1c042dc",
+          "execution_ids": [
+            "hw3_check_0c284fcca1c042dc_a",
+            "hw3_check_0c284fcca1c042dc_b"
+          ],
+          "phase": "persist",
+          "scheduler_container_id": "9355a69860b4f603e229d619ba8cd6c58a5b2d67728f59cbf01560fdcdf5d2e4"
+        },
+        "stop_reason": null
+      },
+      "student_containers": {
+        "bytes": 278730,
+        "complete": true,
+        "file": "student-containers.persist.log",
+        "provenance": {
+          "aggregate_limit_bytes": 16777216,
+          "compose_project": "hw3_check_0c284fcca1c042dc",
+          "execution_ids": [
+            "hw3_check_0c284fcca1c042dc_a",
+            "hw3_check_0c284fcca1c042dc_b"
+          ],
+          "phase": "persist",
+          "scheduler_container_id": "9355a69860b4f603e229d619ba8cd6c58a5b2d67728f59cbf01560fdcdf5d2e4"
+        },
+        "stop_reason": null
+      }
+    },
+    "run": {
+      "airflow_preclear": {
+        "bytes": 31280,
+        "complete": true,
+        "file": "airflow-preclear.run.log",
+        "provenance": {
+          "compose_project": "hw3_check_0c284fcca1c042dc",
+          "execution_ids": [
+            "hw3_check_0c284fcca1c042dc_a",
+            "hw3_check_0c284fcca1c042dc_b"
+          ],
+          "phase": "run",
+          "scheduler_container_id": "9355a69860b4f603e229d619ba8cd6c58a5b2d67728f59cbf01560fdcdf5d2e4",
+          "source": "observer_preclear"
+        },
+        "stop_reason": null
+      },
+      "airflow_tasks": {
+        "bytes": 113727,
+        "complete": true,
+        "file": "airflow-tasks.run.log",
+        "provenance": {
+          "aggregate_limit_bytes": 16777216,
+          "compose_project": "hw3_check_0c284fcca1c042dc",
+          "execution_ids": [
+            "hw3_check_0c284fcca1c042dc_a",
+            "hw3_check_0c284fcca1c042dc_b"
+          ],
+          "phase": "run",
+          "scheduler_container_id": "9355a69860b4f603e229d619ba8cd6c58a5b2d67728f59cbf01560fdcdf5d2e4"
+        },
+        "stop_reason": null
+      },
+      "student_containers": {
+        "bytes": 296798,
+        "complete": true,
+        "file": "student-containers.run.log",
+        "provenance": {
+          "aggregate_limit_bytes": 16777216,
+          "compose_project": "hw3_check_0c284fcca1c042dc",
+          "execution_ids": [
+            "hw3_check_0c284fcca1c042dc_a",
+            "hw3_check_0c284fcca1c042dc_b"
+          ],
+          "phase": "run",
+          "scheduler_container_id": "9355a69860b4f603e229d619ba8cd6c58a5b2d67728f59cbf01560fdcdf5d2e4"
+        },
+        "stop_reason": null
+      }
+    }
+  },
+  "observer_image_id": "sha256:00ef3cfcf638500788fb1afcbf45b94aac8ca91b7a1afe13644eb8bb1edf9f2d",
+  "project_sha256": "10cef89d465d6f942b463d2bee790f1a1885b6ecbf78ac38d8c5e8e381637e1e",
+  "schema_version": "hw3-project-v1",
+  "source_mode": "local_working_tree",
+  "stages": [
+    {
+      "bytes": 11722,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.052,
+      "stage": "compose-config",
+      "stop_reason": null
+    },
+    {
+      "bytes": 7,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.442,
+      "stage": "docker-ready",
+      "stop_reason": null
+    },
+    {
+      "bytes": 1576,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 19.515,
+      "stage": "observer-build",
+      "stop_reason": null
+    },
+    {
+      "bytes": 72,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.054,
+      "stage": "observer-image",
+      "stop_reason": null
+    },
+    {
+      "bytes": 53642,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 766.172,
+      "stage": "student-build-airflow-init",
+      "stop_reason": null
+    },
+    {
+      "bytes": 1799,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 19.817,
+      "stage": "student-build-mlflow",
+      "stop_reason": null
+    },
+    {
+      "bytes": 100147,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 379.133,
+      "stage": "student-build-spark-master",
+      "stop_reason": null
+    },
+    {
+      "bytes": 3620,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 22.226,
+      "stage": "compose-up",
+      "stop_reason": null
+    },
+    {
+      "bytes": 65,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.182,
+      "stage": "scheduler-id",
+      "stop_reason": null
+    },
+    {
+      "bytes": 594,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.019,
+      "stage": "scheduler-inspect",
+      "stop_reason": null
+    },
+    {
+      "bytes": 72,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.019,
+      "stage": "student-image",
+      "stop_reason": null
+    },
+    {
+      "bytes": 243,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.25,
+      "stage": "runtime-versions",
+      "stop_reason": null
+    },
+    {
+      "bytes": 41,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 106.778,
+      "stage": "observer-run",
+      "stop_reason": null
+    },
+    {
+      "bytes": 586,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 17.148,
+      "stage": "recreate-stores",
+      "stop_reason": null
+    },
+    {
+      "bytes": 41,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 5.937,
+      "stage": "observer-persist",
+      "stop_reason": null
+    }
+  ],
+  "status": "PASSED",
+  "student_image_id": "sha256:1025f95a84ae4195aa23db14b7a85f0ba9c44e6d73cff125faf374e4b3618c2a",
+  "submission_sha": "de4ea08b8ab116fce953955b62477f1e65efbe57"
+}

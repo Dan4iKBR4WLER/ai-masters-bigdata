@@ -1,0 +1,44 @@
+[
+  {
+    "experiment_id": "constant",
+    "family": "constant",
+    "preprocessing": [],
+    "estimator_params": {}
+  },
+  {
+    "experiment_id": "logreg_scaled",
+    "family": "logistic",
+    "preprocessing": [
+      {
+        "name": "log1p",
+        "class": "sklearn.preprocessing.FunctionTransformer",
+        "params": {
+          "func": "numpy.log1p"
+        }
+      },
+      {
+        "name": "scaler",
+        "class": "sklearn.preprocessing.StandardScaler",
+        "params": {}
+      }
+    ],
+    "estimator_params": {
+      "C": 1.0,
+      "max_iter": 1000,
+      "random_state": 2026
+    }
+  },
+  {
+    "experiment_id": "tree_d4_l50",
+    "family": "tree",
+    "preprocessing": [],
+    "estimator_params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "criterion": "gini",
+      "splitter": "best",
+      "class_weight": null,
+      "random_state": 2026
+    }
+  }
+]

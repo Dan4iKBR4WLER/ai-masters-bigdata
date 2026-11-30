@@ -1,0 +1,194 @@
+{
+  "checker_sha256": "c8776579435baf2aa37d4c6703deff59765e1ad6fb29a16ec5aa5aae66ac12bb",
+  "checks": {
+    "cleanup": true,
+    "compose_policy": true,
+    "run": {
+      "checks": {},
+      "diagnostic": "service_readiness:HTTPError",
+      "status": "FAILED"
+    },
+    "versions": {
+      "packages": {
+        "apache-airflow": "2.10.5",
+        "boto3": "1.36.3",
+        "joblib": "1.4.2",
+        "mlflow": "2.22.0",
+        "numpy": "1.26.4",
+        "pandas": "2.1.4",
+        "pyarrow": "19.0.0",
+        "pyspark": "3.5.4",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.14.1"
+      },
+      "python": [
+        3,
+        12
+      ]
+    }
+  },
+  "contract_version": "hw3-temporal-v1",
+  "diagnostic": "service_readiness:HTTPError",
+  "elapsed_seconds": 343.539,
+  "execution_ids": [
+    "hw3_check_dfad03ad5cf04da2_a",
+    "hw3_check_dfad03ad5cf04da2_b"
+  ],
+  "guest": {
+    "cpus": 14,
+    "mem_total_bytes": 16384000000,
+    "minimum_mem_available_bytes": 8192000000,
+    "oom_kill_delta": 0,
+    "swap_total_bytes": 0
+  },
+  "input_sha256": "c42d180316603f43199f16340c02f23830b31c0c8874fa2f279fd3df2efaa278",
+  "log_capture": {
+    "persist": {
+      "airflow_tasks": {
+        "bytes": 582,
+        "complete": true,
+        "file": "airflow-tasks.persist.log",
+        "provenance": {
+          "aggregate_limit_bytes": 16777216,
+          "compose_project": "hw3_check_dfad03ad5cf04da2",
+          "execution_ids": [
+            "hw3_check_dfad03ad5cf04da2_a",
+            "hw3_check_dfad03ad5cf04da2_b"
+          ],
+          "phase": "persist",
+          "scheduler_container_id": "7e177d7ed20abf2a996888703fca1f06c7b12487512dbfc969a6da1fed81052a"
+        },
+        "stop_reason": null
+      },
+      "student_containers": {
+        "bytes": 213565,
+        "complete": true,
+        "file": "student-containers.persist.log",
+        "provenance": {
+          "aggregate_limit_bytes": 16777216,
+          "compose_project": "hw3_check_dfad03ad5cf04da2",
+          "execution_ids": [
+            "hw3_check_dfad03ad5cf04da2_a",
+            "hw3_check_dfad03ad5cf04da2_b"
+          ],
+          "phase": "persist",
+          "scheduler_container_id": "7e177d7ed20abf2a996888703fca1f06c7b12487512dbfc969a6da1fed81052a"
+        },
+        "stop_reason": null
+      }
+    }
+  },
+  "observer_image_id": "sha256:6abd48b63e5b16ff24dac55e902f8664db2aafa0cb1c544e666c043157574d07",
+  "project_sha256": "dd1ca6531a2d880830be16addc387e127d444c31f508fd80fb229d6bf18af221",
+  "schema_version": "hw3-project-v1",
+  "source_mode": "local_working_tree",
+  "stages": [
+    {
+      "bytes": 9502,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.051,
+      "stage": "compose-config",
+      "stop_reason": null
+    },
+    {
+      "bytes": 7,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.429,
+      "stage": "docker-ready",
+      "stop_reason": null
+    },
+    {
+      "bytes": 1576,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 18.63,
+      "stage": "observer-build",
+      "stop_reason": null
+    },
+    {
+      "bytes": 72,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.049,
+      "stage": "observer-image",
+      "stop_reason": null
+    },
+    {
+      "bytes": 3118,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 19.993,
+      "stage": "student-build-airflow-init",
+      "stop_reason": null
+    },
+    {
+      "bytes": 1808,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 18.911,
+      "stage": "student-build-mlflow",
+      "stop_reason": null
+    },
+    {
+      "bytes": 2584,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.335,
+      "stage": "student-build-spark-master",
+      "stop_reason": null
+    },
+    {
+      "bytes": 2804,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 20.606,
+      "stage": "compose-up",
+      "stop_reason": null
+    },
+    {
+      "bytes": 65,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.062,
+      "stage": "scheduler-id",
+      "stop_reason": null
+    },
+    {
+      "bytes": 594,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.017,
+      "stage": "scheduler-inspect",
+      "stop_reason": null
+    },
+    {
+      "bytes": 72,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.016,
+      "stage": "student-image",
+      "stop_reason": null
+    },
+    {
+      "bytes": 243,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.252,
+      "stage": "runtime-versions",
+      "stop_reason": null
+    },
+    {
+      "bytes": 66,
+      "complete": true,
+      "exit_code": 1,
+      "seconds": 251.111,
+      "stage": "observer-run",
+      "stop_reason": null
+    }
+  ],
+  "status": "FAILED",
+  "student_image_id": "sha256:b446a9bae27b19cc1677b79bb1ca89b0206dea4428ce431a4e76b5f7199e4b1a",
+  "submission_sha": "de4ea08b8ab116fce953955b62477f1e65efbe57"
+}

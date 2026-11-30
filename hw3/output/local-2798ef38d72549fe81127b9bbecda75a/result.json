@@ -1,0 +1,232 @@
+{
+  "checker_sha256": "c8776579435baf2aa37d4c6703deff59765e1ad6fb29a16ec5aa5aae66ac12bb",
+  "checks": {
+    "cleanup": true,
+    "compose_policy": true,
+    "run": {
+      "checks": {},
+      "diagnostic": "dag_failed",
+      "status": "FAILED",
+      "task_attempt_provenance": [
+        {
+          "event": "dag_run_failed",
+          "execution_id": "hw3_check_661b34501ba840db_a",
+          "tasks": [
+            {
+              "state": "failed",
+              "task_id": "build_examples",
+              "try_number": 1
+            },
+            {
+              "state": "upstream_failed",
+              "task_id": "evaluate",
+              "try_number": 0
+            },
+            {
+              "state": "upstream_failed",
+              "task_id": "publish",
+              "try_number": 0
+            },
+            {
+              "state": "success",
+              "task_id": "setup_conn",
+              "try_number": 1
+            },
+            {
+              "state": "success",
+              "task_id": "stage_input",
+              "try_number": 1
+            },
+            {
+              "state": "upstream_failed",
+              "task_id": "train_select",
+              "try_number": 0
+            }
+          ]
+        }
+      ]
+    },
+    "versions": {
+      "packages": {
+        "apache-airflow": "2.10.5",
+        "boto3": "1.36.3",
+        "joblib": "1.4.2",
+        "mlflow": "2.22.0",
+        "numpy": "1.26.4",
+        "pandas": "2.1.4",
+        "pyarrow": "19.0.0",
+        "pyspark": "3.5.4",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.14.1"
+      },
+      "python": [
+        3,
+        12
+      ]
+    }
+  },
+  "contract_version": "hw3-temporal-v1",
+  "diagnostic": "dag_failed",
+  "elapsed_seconds": 90.261,
+  "execution_ids": [
+    "hw3_check_661b34501ba840db_a",
+    "hw3_check_661b34501ba840db_b"
+  ],
+  "guest": {
+    "cpus": 14,
+    "mem_total_bytes": 16384000000,
+    "minimum_mem_available_bytes": 8192000000,
+    "oom_kill_delta": 0,
+    "swap_total_bytes": 0
+  },
+  "input_sha256": "c42d180316603f43199f16340c02f23830b31c0c8874fa2f279fd3df2efaa278",
+  "log_capture": {
+    "persist": {
+      "airflow_tasks": {
+        "bytes": 33544,
+        "complete": true,
+        "file": "airflow-tasks.persist.log",
+        "provenance": {
+          "aggregate_limit_bytes": 16777216,
+          "compose_project": "hw3_check_661b34501ba840db",
+          "execution_ids": [
+            "hw3_check_661b34501ba840db_a",
+            "hw3_check_661b34501ba840db_b"
+          ],
+          "phase": "persist",
+          "scheduler_container_id": "607cef8673b78354c98659a739972398c78cf3a5c1137ea7504de3350b7d8794"
+        },
+        "stop_reason": null
+      },
+      "student_containers": {
+        "bytes": 177358,
+        "complete": true,
+        "file": "student-containers.persist.log",
+        "provenance": {
+          "aggregate_limit_bytes": 16777216,
+          "compose_project": "hw3_check_661b34501ba840db",
+          "execution_ids": [
+            "hw3_check_661b34501ba840db_a",
+            "hw3_check_661b34501ba840db_b"
+          ],
+          "phase": "persist",
+          "scheduler_container_id": "607cef8673b78354c98659a739972398c78cf3a5c1137ea7504de3350b7d8794"
+        },
+        "stop_reason": null
+      }
+    }
+  },
+  "observer_image_id": "sha256:cd1020624194cfa68f9c9c11594c0d55e33106e0d6d640c1cab2c0b4e0fc4744",
+  "project_sha256": "52fe3b2e97ee9664bbc0b0f4287eb4d7d38d752548f2fb9e3cee14ab8c3f838a",
+  "schema_version": "hw3-project-v1",
+  "source_mode": "local_working_tree",
+  "stages": [
+    {
+      "bytes": 9502,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.057,
+      "stage": "compose-config",
+      "stop_reason": null
+    },
+    {
+      "bytes": 7,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.508,
+      "stage": "docker-ready",
+      "stop_reason": null
+    },
+    {
+      "bytes": 1576,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 17.292,
+      "stage": "observer-build",
+      "stop_reason": null
+    },
+    {
+      "bytes": 72,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.056,
+      "stage": "observer-image",
+      "stop_reason": null
+    },
+    {
+      "bytes": 2721,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 17.097,
+      "stage": "student-build-airflow-init",
+      "stop_reason": null
+    },
+    {
+      "bytes": 1934,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.456,
+      "stage": "student-build-mlflow",
+      "stop_reason": null
+    },
+    {
+      "bytes": 2584,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.385,
+      "stage": "student-build-spark-master",
+      "stop_reason": null
+    },
+    {
+      "bytes": 2804,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 19.627,
+      "stage": "compose-up",
+      "stop_reason": null
+    },
+    {
+      "bytes": 65,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.072,
+      "stage": "scheduler-id",
+      "stop_reason": null
+    },
+    {
+      "bytes": 594,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.017,
+      "stage": "scheduler-inspect",
+      "stop_reason": null
+    },
+    {
+      "bytes": 72,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.026,
+      "stage": "student-image",
+      "stop_reason": null
+    },
+    {
+      "bytes": 243,
+      "complete": true,
+      "exit_code": 0,
+      "seconds": 0.252,
+      "stage": "runtime-versions",
+      "stop_reason": null
+    },
+    {
+      "bytes": 49,
+      "complete": true,
+      "exit_code": 1,
+      "seconds": 21.563,
+      "stage": "observer-run",
+      "stop_reason": null
+    }
+  ],
+  "status": "FAILED",
+  "student_image_id": "sha256:e9c1fd5177ca112aaf11c401ba7c2d88ab9e6d83c496a2bbdc8826a73601dfc4",
+  "submission_sha": "de4ea08b8ab116fce953955b62477f1e65efbe57"
+}
