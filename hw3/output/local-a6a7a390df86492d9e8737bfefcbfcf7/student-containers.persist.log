@@ -1,0 +1,350 @@
+spark-worker-1  | 2026-11-16T12:07:50.397373800Z /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+spark-worker-1  | 2026-11-16T12:07:50.861922967Z Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+spark-worker-1  | 2026-11-16T12:07:50.864978717Z 26/11/16 12:07:50 INFO Worker: Started daemon with process name: 1@3996dc508f87
+spark-worker-1  | 2026-11-16T12:07:50.867331092Z 26/11/16 12:07:50 INFO SignalUtils: Registering signal handler for TERM
+spark-worker-1  | 2026-11-16T12:07:50.867684259Z 26/11/16 12:07:50 INFO SignalUtils: Registering signal handler for HUP
+spark-worker-1  | 2026-11-16T12:07:50.867743259Z 26/11/16 12:07:50 INFO SignalUtils: Registering signal handler for INT
+spark-worker-1  | 2026-11-16T12:07:51.016784217Z 26/11/16 12:07:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+spark-worker-1  | 2026-11-16T12:07:51.062698259Z 26/11/16 12:07:51 INFO SecurityManager: Changing view acls to: root
+spark-worker-1  | 2026-11-16T12:07:51.062714801Z 26/11/16 12:07:51 INFO SecurityManager: Changing modify acls to: root
+spark-worker-1  | 2026-11-16T12:07:51.062715634Z 26/11/16 12:07:51 INFO SecurityManager: Changing view acls groups to: 
+spark-worker-1  | 2026-11-16T12:07:51.062716134Z 26/11/16 12:07:51 INFO SecurityManager: Changing modify acls groups to: 
+spark-worker-1  | 2026-11-16T12:07:51.064662759Z 26/11/16 12:07:51 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-worker-1  | 2026-11-16T12:07:51.167366509Z 26/11/16 12:07:51 INFO Utils: Successfully started service 'sparkWorker' on port 32837.
+spark-worker-1  | 2026-11-16T12:07:51.167995217Z 26/11/16 12:07:51 INFO Worker: Worker decommissioning not enabled.
+spark-worker-1  | 2026-11-16T12:07:51.250338343Z 26/11/16 12:07:51 INFO Worker: Starting Spark worker 172.18.0.7:32837 with 14 cores, 6.7 GiB RAM
+spark-worker-1  | 2026-11-16T12:07:51.252666759Z 26/11/16 12:07:51 INFO Worker: Running Spark version 3.5.4
+spark-worker-1  | 2026-11-16T12:07:51.252884801Z 26/11/16 12:07:51 INFO Worker: Spark home: /usr/local/lib/python3.12/site-packages/pyspark
+spark-worker-1  | 2026-11-16T12:07:51.261937634Z 26/11/16 12:07:51 INFO ResourceUtils: ==============================================================
+spark-worker-1  | 2026-11-16T12:07:51.262240593Z 26/11/16 12:07:51 INFO ResourceUtils: No custom resources configured for spark.worker.
+spark-worker-1  | 2026-11-16T12:07:51.262711468Z 26/11/16 12:07:51 INFO ResourceUtils: ==============================================================
+spark-worker-1  | 2026-11-16T12:07:51.291690968Z 26/11/16 12:07:51 INFO JettyUtils: Start Jetty 0.0.0.0:8081 for WorkerUI
+spark-worker-1  | 2026-11-16T12:07:51.316532051Z 26/11/16 12:07:51 INFO Utils: Successfully started service 'WorkerUI' on port 8081.
+spark-worker-1  | 2026-11-16T12:07:51.332571176Z 26/11/16 12:07:51 INFO WorkerWebUI: Bound WorkerWebUI to 0.0.0.0, and started at http://3996dc508f87:8081
+spark-worker-1  | 2026-11-16T12:07:51.333666926Z 26/11/16 12:07:51 INFO Worker: Connecting to master spark-master:7077...
+spark-worker-1  | 2026-11-16T12:07:51.364806301Z 26/11/16 12:07:51 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 20 ms (0 ms spent in bootstraps)
+spark-worker-1  | 2026-11-16T12:07:51.419417884Z 26/11/16 12:07:51 INFO Worker: Successfully registered with master spark://spark-master:7077
+airflow-init-1  | 2026-11-16T12:07:53.808496219Z 
+airflow-init-1  | 2026-11-16T12:07:54.351513719Z /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-init-1  | 2026-11-16T12:07:54.989182011Z DB: postgresql+psycopg2://airflow:***@postgres:5432/airflow
+airflow-init-1  | 2026-11-16T12:07:54.989195094Z Performing upgrade to the metadata database postgresql+psycopg2://airflow:***@postgres:5432/airflow
+airflow-init-1  | 2026-11-16T12:07:54.989196136Z [2026-11-16T12:07:54.988+0000] {migration.py:207} INFO - Context impl PostgresqlImpl.
+airflow-init-1  | 2026-11-16T12:07:54.989298886Z [2026-11-16T12:07:54.989+0000] {migration.py:210} INFO - Will assume transactional DDL.
+airflow-init-1  | 2026-11-16T12:07:54.993204594Z [2026-11-16T12:07:54.993+0000] {migration.py:207} INFO - Context impl PostgresqlImpl.
+airflow-init-1  | 2026-11-16T12:07:54.993278844Z [2026-11-16T12:07:54.993+0000] {migration.py:210} INFO - Will assume transactional DDL.
+airflow-init-1  | 2026-11-16T12:07:54.993807469Z [2026-11-16T12:07:54.993+0000] {db.py:1675} INFO - Creating tables
+airflow-init-1  | 2026-11-16T12:07:54.999595053Z INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+airflow-init-1  | 2026-11-16T12:07:54.999598594Z INFO  [alembic.runtime.migration] Will assume transactional DDL.
+airflow-init-1  | 2026-11-16T12:07:55.080863928Z Traceback (most recent call last):
+airflow-init-1  | 2026-11-16T12:07:55.080869553Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/base.py", line 254, in _catch_revision_errors
+airflow-init-1  | 2026-11-16T12:07:55.080880803Z     yield
+airflow-init-1  | 2026-11-16T12:07:55.080883511Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/base.py", line 462, in _upgrade_revs
+airflow-init-1  | 2026-11-16T12:07:55.080941678Z     for script in reversed(list(revs))
+airflow-init-1  | 2026-11-16T12:07:55.080944094Z                            ^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.080944761Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/revision.py", line 814, in iterate_revisions
+airflow-init-1  | 2026-11-16T12:07:55.081010969Z     revisions, heads = fn(
+airflow-init-1  | 2026-11-16T12:07:55.081012219Z                        ^^^
+airflow-init-1  | 2026-11-16T12:07:55.081012761Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/revision.py", line 1475, in _collect_upgrade_revisions
+airflow-init-1  | 2026-11-16T12:07:55.081126094Z     current_revisions = self.get_revisions(lower)
+airflow-init-1  | 2026-11-16T12:07:55.081127344Z                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.081127844Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/revision.py", line 542, in get_revisions
+airflow-init-1  | 2026-11-16T12:07:55.081174928Z     return sum([self.get_revisions(id_elem) for id_elem in id_], ())
+airflow-init-1  | 2026-11-16T12:07:55.081175803Z                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.081176678Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/revision.py", line 565, in get_revisions
+airflow-init-1  | 2026-11-16T12:07:55.081236761Z     return tuple(
+airflow-init-1  | 2026-11-16T12:07:55.081237594Z            ^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.081238094Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/revision.py", line 566, in <genexpr>
+airflow-init-1  | 2026-11-16T12:07:55.081279636Z     self._revision_for_ident(rev_id, branch_label)
+airflow-init-1  | 2026-11-16T12:07:55.081280678Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/revision.py", line 637, in _revision_for_ident
+airflow-init-1  | 2026-11-16T12:07:55.081349386Z     raise ResolutionError(
+airflow-init-1  | 2026-11-16T12:07:55.081350511Z alembic.script.revision.ResolutionError: No such revision or branch '0584bdc529eb'
+airflow-init-1  | 2026-11-16T12:07:55.081351303Z 
+airflow-init-1  | 2026-11-16T12:07:55.081353136Z The above exception was the direct cause of the following exception:
+airflow-init-1  | 2026-11-16T12:07:55.081353844Z 
+airflow-init-1  | 2026-11-16T12:07:55.081354303Z Traceback (most recent call last):
+airflow-init-1  | 2026-11-16T12:07:55.081354803Z   File "/home/airflow/.local/bin/airflow", line 8, in <module>
+airflow-init-1  | 2026-11-16T12:07:55.081356594Z     sys.exit(main())
+airflow-init-1  | 2026-11-16T12:07:55.081357178Z              ^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.081380011Z   File "/home/airflow/.local/lib/python3.12/site-packages/airflow/__main__.py", line 62, in main
+airflow-init-1  | 2026-11-16T12:07:55.081398511Z     args.func(args)
+airflow-init-1  | 2026-11-16T12:07:55.081399886Z   File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+airflow-init-1  | 2026-11-16T12:07:55.081427219Z     return func(*args, **kwargs)
+airflow-init-1  | 2026-11-16T12:07:55.081428386Z            ^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.081428969Z   File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 116, in wrapper
+airflow-init-1  | 2026-11-16T12:07:55.081467928Z     return f(*args, **kwargs)
+airflow-init-1  | 2026-11-16T12:07:55.081468678Z            ^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.081469303Z   File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/providers_configuration_loader.py", line 55, in wrapped_function
+airflow-init-1  | 2026-11-16T12:07:55.081492636Z     return func(*args, **kwargs)
+airflow-init-1  | 2026-11-16T12:07:55.081493886Z            ^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.081494344Z   File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/db_command.py", line 140, in migratedb
+airflow-init-1  | 2026-11-16T12:07:55.081542136Z     db.upgradedb(
+airflow-init-1  | 2026-11-16T12:07:55.081542928Z   File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+airflow-init-1  | 2026-11-16T12:07:55.081570178Z     return func(*args, session=session, **kwargs)
+airflow-init-1  | 2026-11-16T12:07:55.081573928Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.081574553Z   File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/db.py", line 1682, in upgradedb
+airflow-init-1  | 2026-11-16T12:07:55.081881011Z     command.upgrade(config, revision=to_revision or "heads")
+airflow-init-1  | 2026-11-16T12:07:55.081882928Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/command.py", line 406, in upgrade
+airflow-init-1  | 2026-11-16T12:07:55.081924011Z     script.run_env()
+airflow-init-1  | 2026-11-16T12:07:55.081924761Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/base.py", line 586, in run_env
+airflow-init-1  | 2026-11-16T12:07:55.081983469Z     util.load_python_file(self.dir, "env.py")
+airflow-init-1  | 2026-11-16T12:07:55.081984636Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/util/pyfiles.py", line 95, in load_python_file
+airflow-init-1  | 2026-11-16T12:07:55.082015803Z     module = load_module_py(module_id, path)
+airflow-init-1  | 2026-11-16T12:07:55.082016428Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.082016928Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/util/pyfiles.py", line 113, in load_module_py
+airflow-init-1  | 2026-11-16T12:07:55.082040636Z     spec.loader.exec_module(module)  # type: ignore
+airflow-init-1  | 2026-11-16T12:07:55.082041261Z     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.082041844Z   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+airflow-init-1  | 2026-11-16T12:07:55.082043636Z   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+airflow-init-1  | 2026-11-16T12:07:55.082044219Z   File "/home/airflow/.local/lib/python3.12/site-packages/airflow/migrations/env.py", line 131, in <module>
+airflow-init-1  | 2026-11-16T12:07:55.082079594Z     run_migrations_online()
+airflow-init-1  | 2026-11-16T12:07:55.082080344Z   File "/home/airflow/.local/lib/python3.12/site-packages/airflow/migrations/env.py", line 125, in run_migrations_online
+airflow-init-1  | 2026-11-16T12:07:55.082111178Z     context.run_migrations()
+airflow-init-1  | 2026-11-16T12:07:55.082112178Z   File "<string>", line 8, in run_migrations
+airflow-init-1  | 2026-11-16T12:07:55.082112761Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/runtime/environment.py", line 946, in run_migrations
+airflow-init-1  | 2026-11-16T12:07:55.082204803Z     self.get_context().run_migrations(**kw)
+airflow-init-1  | 2026-11-16T12:07:55.082205594Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/runtime/migration.py", line 611, in run_migrations
+airflow-init-1  | 2026-11-16T12:07:55.082258886Z     for step in self._migrations_fn(heads, self):
+airflow-init-1  | 2026-11-16T12:07:55.082259594Z                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.082260094Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/command.py", line 395, in upgrade
+airflow-init-1  | 2026-11-16T12:07:55.082313636Z     return script._upgrade_revs(revision, rev)
+airflow-init-1  | 2026-11-16T12:07:55.082314261Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.082314844Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/base.py", line 450, in _upgrade_revs
+airflow-init-1  | 2026-11-16T12:07:55.082355011Z     with self._catch_revision_errors(
+airflow-init-1  | 2026-11-16T12:07:55.082355594Z          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+airflow-init-1  | 2026-11-16T12:07:55.082356053Z   File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
+airflow-init-1  | 2026-11-16T12:07:55.082381469Z     self.gen.throw(value)
+airflow-init-1  | 2026-11-16T12:07:55.082383219Z   File "/home/airflow/.local/lib/python3.12/site-packages/alembic/script/base.py", line 286, in _catch_revision_errors
+airflow-init-1  | 2026-11-16T12:07:55.082432011Z     raise util.CommandError(resolution) from re
+airflow-init-1  | 2026-11-16T12:07:55.082433553Z alembic.util.exc.CommandError: Can't locate revision identified by '0584bdc529eb'
+mlflow-1        | 2026-11-16T12:07:52.113573010Z 2026/11/16 12:07:52 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+mlflow-1        | 2026-11-16T12:07:52.128175010Z 2026/11/16 12:07:52 INFO mlflow.store.db.utils: Updating database tables
+mlflow-1        | 2026-11-16T12:07:52.134152510Z INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+mlflow-1        | 2026-11-16T12:07:52.134166885Z INFO  [alembic.runtime.migration] Will assume transactional DDL.
+mlflow-1        | 2026-11-16T12:07:52.151620301Z INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+mlflow-1        | 2026-11-16T12:07:52.154128593Z INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+mlflow-1        | 2026-11-16T12:07:52.156931801Z INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+mlflow-1        | 2026-11-16T12:07:52.159275593Z INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+mlflow-1        | 2026-11-16T12:07:52.161888176Z INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+mlflow-1        | 2026-11-16T12:07:52.162303343Z INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+mlflow-1        | 2026-11-16T12:07:52.167914760Z INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+mlflow-1        | 2026-11-16T12:07:52.168195551Z INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+mlflow-1        | 2026-11-16T12:07:52.168197676Z INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+mlflow-1        | 2026-11-16T12:07:52.172111551Z INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+mlflow-1        | 2026-11-16T12:07:52.172439885Z INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+mlflow-1        | 2026-11-16T12:07:52.177183176Z INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+mlflow-1        | 2026-11-16T12:07:52.177527135Z INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+mlflow-1        | 2026-11-16T12:07:52.180975051Z INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+mlflow-1        | 2026-11-16T12:07:52.186251343Z INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+mlflow-1        | 2026-11-16T12:07:52.186727218Z INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+mlflow-1        | 2026-11-16T12:07:52.187230468Z INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+mlflow-1        | 2026-11-16T12:07:52.189085218Z INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+mlflow-1        | 2026-11-16T12:07:52.189438010Z INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+mlflow-1        | 2026-11-16T12:07:52.194219885Z INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+mlflow-1        | 2026-11-16T12:07:52.194756635Z INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+mlflow-1        | 2026-11-16T12:07:52.195185051Z INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+mlflow-1        | 2026-11-16T12:07:52.195801551Z INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+mlflow-1        | 2026-11-16T12:07:52.198609801Z INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+mlflow-1        | 2026-11-16T12:07:52.207544926Z INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+mlflow-1        | 2026-11-16T12:07:52.208024593Z INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+mlflow-1        | 2026-11-16T12:07:52.208373885Z INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+mlflow-1        | 2026-11-16T12:07:52.215812426Z INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+mlflow-1        | 2026-11-16T12:07:52.217260093Z INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+mlflow-1        | 2026-11-16T12:07:52.217418135Z INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+mlflow-1        | 2026-11-16T12:07:52.217861301Z INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+mlflow-1        | 2026-11-16T12:07:52.232371885Z INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+mlflow-1        | 2026-11-16T12:07:52.232381051Z INFO  [alembic.runtime.migration] Will assume transactional DDL.
+mlflow-1        | 2026-11-16T12:07:52.295564760Z [2026-11-16 12:07:52 +0000] [34] [INFO] Starting gunicorn 23.0.0
+mlflow-1        | 2026-11-16T12:07:52.295740968Z [2026-11-16 12:07:52 +0000] [34] [INFO] Listening at: http://0.0.0.0:5000 (34)
+mlflow-1        | 2026-11-16T12:07:52.295749843Z [2026-11-16 12:07:52 +0000] [34] [INFO] Using worker: sync
+mlflow-1        | 2026-11-16T12:07:52.297098926Z [2026-11-16 12:07:52 +0000] [35] [INFO] Booting worker with pid: 35
+mlflow-1        | 2026-11-16T12:07:52.361772426Z [2026-11-16 12:07:52 +0000] [36] [INFO] Booting worker with pid: 36
+mlflow-1        | 2026-11-16T12:07:52.373456135Z [2026-11-16 12:07:52 +0000] [37] [INFO] Booting worker with pid: 37
+mlflow-1        | 2026-11-16T12:07:52.392590468Z [2026-11-16 12:07:52 +0000] [38] [INFO] Booting worker with pid: 38
+spark-master-1  | 2026-11-16T12:07:39.237580253Z /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+spark-master-1  | 2026-11-16T12:07:39.959920337Z Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+spark-master-1  | 2026-11-16T12:07:39.963498587Z 26/11/16 12:07:39 INFO Master: Started daemon with process name: 1@570eea29ed98
+spark-master-1  | 2026-11-16T12:07:39.965996587Z 26/11/16 12:07:39 INFO SignalUtils: Registering signal handler for TERM
+spark-master-1  | 2026-11-16T12:07:39.966352379Z 26/11/16 12:07:39 INFO SignalUtils: Registering signal handler for HUP
+spark-master-1  | 2026-11-16T12:07:39.966407462Z 26/11/16 12:07:39 INFO SignalUtils: Registering signal handler for INT
+spark-master-1  | 2026-11-16T12:07:40.104534671Z 26/11/16 12:07:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+spark-master-1  | 2026-11-16T12:07:40.134905212Z 26/11/16 12:07:40 INFO SecurityManager: Changing view acls to: root
+spark-master-1  | 2026-11-16T12:07:40.135035337Z 26/11/16 12:07:40 INFO SecurityManager: Changing modify acls to: root
+spark-master-1  | 2026-11-16T12:07:40.135245379Z 26/11/16 12:07:40 INFO SecurityManager: Changing view acls groups to: 
+spark-master-1  | 2026-11-16T12:07:40.135391337Z 26/11/16 12:07:40 INFO SecurityManager: Changing modify acls groups to: 
+spark-master-1  | 2026-11-16T12:07:40.135528254Z 26/11/16 12:07:40 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-master-1  | 2026-11-16T12:07:40.254940712Z 26/11/16 12:07:40 INFO Utils: Successfully started service 'sparkMaster' on port 7077.
+spark-master-1  | 2026-11-16T12:07:40.261362712Z 26/11/16 12:07:40 INFO Master: Starting Spark master at spark://spark-master:7077
+spark-master-1  | 2026-11-16T12:07:40.263025129Z 26/11/16 12:07:40 INFO Master: Running Spark version 3.5.4
+spark-master-1  | 2026-11-16T12:07:40.286670504Z 26/11/16 12:07:40 INFO JettyUtils: Start Jetty 0.0.0.0:8080 for MasterUI
+spark-master-1  | 2026-11-16T12:07:40.308509546Z 26/11/16 12:07:40 INFO Utils: Successfully started service 'MasterUI' on port 8080.
+spark-master-1  | 2026-11-16T12:07:40.322260462Z 26/11/16 12:07:40 INFO MasterWebUI: Bound MasterWebUI to 0.0.0.0, and started at http://570eea29ed98:8080
+spark-master-1  | 2026-11-16T12:07:40.389652712Z 26/11/16 12:07:40 INFO Master: I have been elected leader! New state: ALIVE
+spark-master-1  | 2026-11-16T12:07:51.413895176Z 26/11/16 12:07:51 INFO Master: Registering worker 172.18.0.7:32837 with 14 cores, 6.7 GiB RAM
+seaweedfs-1     | 2026-11-16T12:07:39.169656128Z I1116 12:07:39.169518 master.go:400 current: 172.18.0.3:9333 peers:
+seaweedfs-1     | 2026-11-16T12:07:39.169766837Z I1116 12:07:39.169606 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+seaweedfs-1     | 2026-11-16T12:07:39.169770295Z I1116 12:07:39.169687 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+seaweedfs-1     | 2026-11-16T12:07:39.169968503Z I1116 12:07:39.169692 master.go:400 current: 172.18.0.3:9333 peers:
+seaweedfs-1     | 2026-11-16T12:07:39.170056837Z I1116 12:07:39.169962 master_server.go:161 Volume Size Limit is 1024 MB
+seaweedfs-1     | 2026-11-16T12:07:39.170124712Z I1116 12:07:39.170051 collector.go:84 Reporting anonymous cluster statistics to https://telemetry.seaweedfs.com/api/collect every 24h0m0s once 10 GiB are stored, use -telemetry=false to opt out
+seaweedfs-1     | 2026-11-16T12:07:39.170201587Z I1116 12:07:39.170135 volume_grpc_client_to_master.go:98 checkWithMaster 172.18.0.3:9333: get master 172.18.0.3:9333 configuration: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-master-grpc-19333.sock: connect: no such file or directory"
+seaweedfs-1     | 2026-11-16T12:07:39.170205212Z I1116 12:07:39.170159 master.go:209 Start Seaweed Master 30GB 4.48 530be3e37 at 172.18.0.3:9333
+seaweedfs-1     | 2026-11-16T12:07:39.173084795Z I1116 12:07:39.172930 raft_server.go:145 Starting RaftServer with 172.18.0.3:9333
+seaweedfs-1     | 2026-11-16T12:07:39.175041962Z I1116 12:07:39.174954 raft_server.go:231 current cluster leader: 
+seaweedfs-1     | 2026-11-16T12:07:39.175046837Z I1116 12:07:39.174980 master_server.go:291 [172.18.0.3:9333.19333]  - is the leader.
+seaweedfs-1     | 2026-11-16T12:07:39.175269628Z I1116 12:07:39.175169 master.go:279 Start Seaweed Master 30GB 4.48 530be3e37 grpc server at 172.18.0.3:19333
+seaweedfs-1     | 2026-11-16T12:07:39.175337087Z I1116 12:07:39.175237 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-master-grpc-19333.sock
+seaweedfs-1     | 2026-11-16T12:07:39.175339753Z I1116 12:07:39.175271 master.go:300 bootstrap check in 1.859460144s (peer index 0 of 1)
+seaweedfs-1     | 2026-11-16T12:07:39.175981462Z I1116 12:07:39.175911 masterclient.go:271 .master masterClient failed to receive from 172.18.0.3:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | 2026-11-16T12:07:40.171145879Z I1116 12:07:40.171045 filer.go:370 Initialized credential manager: filer_etc
+seaweedfs-1     | 2026-11-16T12:07:40.171845921Z W1116 12:07:40.171772 filer_server.go:227 skipping default store dir in /data/filerldb2
+seaweedfs-1     | 2026-11-16T12:07:40.171940796Z I1116 12:07:40.171892 filer_server.go:233 max_file_name_length 255
+seaweedfs-1     | 2026-11-16T12:07:40.176536462Z I1116 12:07:40.176123 masterclient.go:617 .master masterClient reconnection attempt #1
+seaweedfs-1     | 2026-11-16T12:07:40.177381046Z I1116 12:07:40.177309 masterclient.go:271 .master masterClient failed to receive from 172.18.0.3:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | 2026-11-16T12:07:40.178619837Z I1116 12:07:40.178551 masterclient.go:271 .filer masterClient failed to receive from 172.18.0.3:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | 2026-11-16T12:07:40.178801379Z I1116 12:07:40.178746 leveldb2_store.go:43 filer store leveldb2 dir: /data/filerldb2
+seaweedfs-1     | 2026-11-16T12:07:40.178805671Z I1116 12:07:40.178765 file_util.go:29 Folder /data/filerldb2 Permission: -rwxr-xr-x
+seaweedfs-1     | 2026-11-16T12:07:40.198996421Z I1116 12:07:40.198889 filer.go:224 create filer.store.id to 2071404602
+seaweedfs-1     | 2026-11-16T12:07:40.199008462Z I1116 12:07:40.198906 configuration.go:29 configured filer store to leveldb2
+seaweedfs-1     | 2026-11-16T12:07:40.199339629Z I1116 12:07:40.199260 filer_server_tus_session.go:637 TUS session cleanup started with interval 1h0m0s
+seaweedfs-1     | 2026-11-16T12:07:40.965493671Z I1116 12:07:40.965165 volume_grpc_client_to_master.go:107 Volume server start with seed master nodes: [172.18.0.3:9333]
+seaweedfs-1     | 2026-11-16T12:07:40.966276879Z I1116 12:07:40.965636 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-volume-grpc-18080.sock
+seaweedfs-1     | 2026-11-16T12:07:40.966296963Z I1116 12:07:40.965684 volume.go:626 Start Seaweed volume server 30GB 4.48 530be3e37 at 172.18.0.3:8080
+seaweedfs-1     | 2026-11-16T12:07:40.966657588Z I1116 12:07:40.966383 volume_grpc_client_to_master.go:181 Heartbeat to: 172.18.0.3:9333
+seaweedfs-1     | 2026-11-16T12:07:40.968129338Z I1116 12:07:40.967962 volume_grpc_client_to_master.go:127 heartbeat to 172.18.0.3:9333 error: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1     | 2026-11-16T12:07:41.038113546Z I1116 12:07:41.037729 masterclient.go:650 No existing leader found!
+seaweedfs-1     | 2026-11-16T12:07:41.038151254Z I1116 12:07:41.037787 raft_server.go:311 Initializing new cluster
+seaweedfs-1     | 2026-11-16T12:07:41.038155379Z I1116 12:07:41.037883 master_server.go:256 leader change event:  => 172.18.0.3:9333.19333
+seaweedfs-1     | 2026-11-16T12:07:41.038158546Z I1116 12:07:41.037925 master_server.go:259 [172.18.0.3:9333.19333] 172.18.0.3:9333.19333 becomes leader.
+seaweedfs-1     | 2026-11-16T12:07:41.040165671Z I1116 12:07:41.040023 cluster_commands.go:40 TopologyId generated and applied on leader: f9817626-1a66-47c3-8981-5708a79b27fd
+seaweedfs-1     | 2026-11-16T12:07:41.040178088Z I1116 12:07:41.040048 raft_common.go:60 TopologyId generated: f9817626-1a66-47c3-8981-5708a79b27fd
+seaweedfs-1     | 2026-11-16T12:07:41.042025921Z I1116 12:07:41.041936 master_server.go:359 snapshot taken to persist TopologyId f9817626-1a66-47c3-8981-5708a79b27fd
+seaweedfs-1     | 2026-11-16T12:07:41.179018754Z I1116 12:07:41.178759 masterclient.go:617 .filer masterClient reconnection attempt #1
+seaweedfs-1     | 2026-11-16T12:07:41.179077463Z I1116 12:07:41.178782 masterclient.go:617 .master masterClient reconnection attempt #2
+seaweedfs-1     | 2026-11-16T12:07:41.180180963Z I1116 12:07:41.179855 master_grpc_server.go:598 + client .master@172.18.0.3:9333.19333
+seaweedfs-1     | 2026-11-16T12:07:41.180608546Z I1116 12:07:41.180368 master_grpc_server.go:598 + client .filer@172.18.0.3:8888.18888
+seaweedfs-1     | 2026-11-16T12:07:41.180618338Z I1116 12:07:41.180433 masterclient.go:397 updateVidMap ignore short heartbeat: volume_location:{leader:"172.18.0.3:9333.19333"}
+seaweedfs-1     | 2026-11-16T12:07:41.180799838Z I1116 12:07:41.180547 masterclient.go:331 + master@172.18.0.3:9333 noticed .master 172.18.0.3:9333.19333
+seaweedfs-1     | 2026-11-16T12:07:41.180983963Z I1116 12:07:41.180711 masterclient.go:397 updateVidMap ignore short heartbeat: volume_location:{leader:"172.18.0.3:9333.19333"}
+seaweedfs-1     | 2026-11-16T12:07:41.180989088Z I1116 12:07:41.180768 masterclient.go:331 + master@172.18.0.3:9333 noticed .filer 172.18.0.3:8888.18888
+seaweedfs-1     | 2026-11-16T12:07:41.333132504Z I1116 12:07:41.332973 master_client.go:24 the cluster has 1 filer
+seaweedfs-1     | 2026-11-16T12:07:41.333154046Z I1116 12:07:41.333002 filer_server.go:304 172.18.0.3:8888 bootstrap from peers [node_type:"filer" address:"172.18.0.3:8888.18888" is_add:true created_at_ns:1794830861180436713]
+seaweedfs-1     | 2026-11-16T12:07:41.333156171Z I1116 12:07:41.333085 filer.go:159 172.18.0.3:8888 aggregate from peers [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:07:41.333563254Z I1116 12:07:41.333455 filer.go:448 Start Seaweed Filer 30GB 4.48 530be3e37 at 172.18.0.3:8888
+seaweedfs-1     | 2026-11-16T12:07:41.333759129Z I1116 12:07:41.333532 meta_aggregator.go:335 loopSubscribeToOneFiler read 172.18.0.3:8888 start from 2026-11-16 12:06:41.332992004 +0000 UTC 1794830801332992004
+seaweedfs-1     | 2026-11-16T12:07:41.333930796Z I1116 12:07:41.333856 filer.go:477 Registered IAM gRPC service on filer (unauthenticated; set jwt.filer_signing.key in security.toml to require admin Bearer token)
+seaweedfs-1     | 2026-11-16T12:07:41.333981088Z I1116 12:07:41.333901 meta_aggregator.go:351 subscribing remote 172.18.0.3:8888 meta change: connecting to peer filer 172.18.0.3:8888: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-filer-grpc-18888.sock: connect: no such file or directory"
+seaweedfs-1     | 2026-11-16T12:07:41.333982921Z I1116 12:07:41.333914 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-filer-grpc-18888.sock
+seaweedfs-1     | 2026-11-16T12:07:42.173745505Z I1116 12:07:42.173527 s3.go:312 S3 read filer buckets dir: /buckets
+seaweedfs-1     | 2026-11-16T12:07:42.173766380Z I1116 12:07:42.173547 s3.go:313 S3 read filer maxMB: 4
+seaweedfs-1     | 2026-11-16T12:07:42.173769172Z I1116 12:07:42.173552 s3.go:315 S3 read master addresses for discovery: [172.18.0.3:9333]
+seaweedfs-1     | 2026-11-16T12:07:42.173771088Z I1116 12:07:42.173559 s3.go:323 connected to filers [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:07:42.173772380Z I1116 12:07:42.173576 s3.go:344 Starting S3 API Server with standard IAM
+seaweedfs-1     | 2026-11-16T12:07:42.178098630Z I1116 12:07:42.176397 filer_client.go:177 FilerClient: started filer discovery for group '' (refresh interval: 5m0s)
+seaweedfs-1     | 2026-11-16T12:07:42.178125963Z W1116 12:07:42.176547 s3_sse_s3.go:861 SSE-S3 KeyManager: neither s3.sse.kek.passphrase nor WEED_S3_SSE_KEK_PASSPHRASE is set; the KEK will be stored on the filer in plaintext. Set one to enable encrypted-at-rest KEK storage.
+seaweedfs-1     | 2026-11-16T12:07:42.178143713Z I1116 12:07:42.177160 master_grpc_server.go:598 + client .s3@172.18.0.3:18333
+seaweedfs-1     | 2026-11-16T12:07:42.178145838Z I1116 12:07:42.177193 s3_sse_s3.go:566 SSE-S3 KeyManager: No KEK configured. SSE-S3 encryption is disabled. Set s3.sse.kek or s3.sse.key in security.toml to enable it.
+seaweedfs-1     | 2026-11-16T12:07:42.178147463Z I1116 12:07:42.177661 masterclient.go:397 updateVidMap ignore short heartbeat: volume_location:{leader:"172.18.0.3:9333.19333"}
+seaweedfs-1     | 2026-11-16T12:07:42.178148672Z I1116 12:07:42.177737 masterclient.go:331 + filer@172.18.0.3:8888 noticed .s3 172.18.0.3:18333
+seaweedfs-1     | 2026-11-16T12:07:42.178150338Z I1116 12:07:42.177757 masterclient.go:331 + master@172.18.0.3:9333 noticed .s3 172.18.0.3:18333
+seaweedfs-1     | 2026-11-16T12:07:42.178151338Z E1116 12:07:42.177841 s3api_server.go:403 Failed to load IAM configuration: no signing key found for STS service; please provide 'signingKey' in IAM config, configure 'jwt.filer_signing.key' in security.toml, or ensure SSE-S3 is initialized
+seaweedfs-1     | 2026-11-16T12:07:42.181137213Z I1116 12:07:42.180881 lock_ring_manager.go:159 LockRing: broadcasting ring update for group "" version 1794830862180838338: [172.18.0.3:8888.18888]
+seaweedfs-1     | 2026-11-16T12:07:42.181696255Z I1116 12:07:42.181283 masterclient.go:346 LockRing: s3@172.18.0.3:18333 received ring update v1794830862180838338: [172.18.0.3:8888.18888]
+seaweedfs-1     | 2026-11-16T12:07:42.181727422Z I1116 12:07:42.181336 masterclient.go:346 LockRing: filer@172.18.0.3:8888 received ring update v1794830862180838338: [172.18.0.3:8888.18888]
+seaweedfs-1     | 2026-11-16T12:07:42.181734297Z I1116 12:07:42.181360 filer.go:181 LockRing: applying master ring update v1794830862180838338: [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:07:42.185019588Z I1116 12:07:42.184917 s3api_bucket_owner_index.go:277 bucket owner index ready
+seaweedfs-1     | 2026-11-16T12:07:42.185924922Z I1116 12:07:42.185820 s3.go:591 Start Iceberg REST Catalog Server at http://172.18.0.3:8181
+seaweedfs-1     | 2026-11-16T12:07:42.185932088Z I1116 12:07:42.185841 s3.go:636 Start Lance Namespace Server at http://172.18.0.3:9101
+seaweedfs-1     | 2026-11-16T12:07:42.186133338Z I1116 12:07:42.186029 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-s3-grpc-18333.sock
+seaweedfs-1     | 2026-11-16T12:07:42.186136755Z I1116 12:07:42.186042 s3.go:538 Start Seaweed S3 API Server 30GB 4.48 530be3e37 at http port 8333
+seaweedfs-1     | 2026-11-16T12:07:42.186137588Z I1116 12:07:42.186093 filer_grpc_server_sub_meta.go:1534 + local listener s3@@ clientId -621998110 clientEpoch 2
+seaweedfs-1     | 2026-11-16T12:07:42.186167297Z I1116 12:07:42.186105 filer_grpc_server_sub_meta.go:973  + s3@@ local subscribe /etc/ from {Time:2026-11-16 12:07:42.17361638 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:-621998110
+seaweedfs-1     | 2026-11-16T12:07:42.296777755Z I1116 12:07:42.296366 master_client.go:24 the cluster has 1 filer
+seaweedfs-1     | 2026-11-16T12:07:42.296814338Z I1116 12:07:42.296414 filer_client.go:430 FilerClient: removed 1 filer(s) no longer in group '': [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:07:42.296818755Z I1116 12:07:42.296430 filer_client.go:433 FilerClient: discovered 1 new filer(s) in group '': [172.18.0.3:8888]
+seaweedfs-1     | 2026-11-16T12:07:43.071840755Z I1116 12:07:43.071167 meta_aggregator.go:335 loopSubscribeToOneFiler read 172.18.0.3:8888 start from 2026-11-16 12:06:41.332992004 +0000 UTC 1794830801332992004
+seaweedfs-1     | 2026-11-16T12:07:43.072338464Z I1116 12:07:43.072179 meta_aggregator.go:462 subscribing remote 172.18.0.3:8888 meta change: 2026-11-16 12:06:41.332992004 +0000 UTC, clientId:1734755793
+seaweedfs-1     | 2026-11-16T12:07:43.073679714Z I1116 12:07:43.073486 filer_grpc_server_sub_meta.go:1534 + local listener filer:172.18.0.3:8888.18888@@ clientId -1734755793 clientEpoch 1
+seaweedfs-1     | 2026-11-16T12:07:43.073697547Z I1116 12:07:43.073505 filer_grpc_server_sub_meta.go:973  + filer:172.18.0.3:8888.18888@@ local subscribe / from {Time:2026-11-16 12:06:41.332992004 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:-1734755793
+seaweedfs-1     | 2026-11-16T12:07:45.969545382Z I1116 12:07:45.969145 volume_grpc_client_to_master.go:181 Heartbeat to: 172.18.0.3:9333
+seaweedfs-1     | 2026-11-16T12:07:45.969785632Z I1116 12:07:45.969520 node.go:523 topo adds child DefaultDataCenter
+seaweedfs-1     | 2026-11-16T12:07:45.969824590Z I1116 12:07:45.969568 node.go:523 topo:DefaultDataCenter adds child DefaultRack
+seaweedfs-1     | 2026-11-16T12:07:45.969830257Z I1116 12:07:45.969583 node.go:523 topo:DefaultDataCenter:DefaultRack adds child 172.18.0.3:8080
+seaweedfs-1     | 2026-11-16T12:07:45.969833257Z I1116 12:07:45.969593 node.go:523 topo:DefaultDataCenter:DefaultRack:172.18.0.3:8080 adds child 
+seaweedfs-1     | 2026-11-16T12:07:45.969835673Z I1116 12:07:45.969602 master_grpc_server.go:191 added volume server 0: 172.18.0.3:8080 (id=172.18.0.3:8080, ip=172.18.0.3:8080) [2c5aa006-0474-4cb2-8c6b-162ee529411d]
+seaweedfs-1     | 2026-11-16T12:07:45.969838632Z I1116 12:07:45.969617 master_grpc_server.go:75 found new uuid:172.18.0.3:8080 [2c5aa006-0474-4cb2-8c6b-162ee529411d] , map[172.18.0.3:8080:[2c5aa006-0474-4cb2-8c6b-162ee529411d]]
+postgres-1      | 2026-11-16T12:07:39.038500253Z The files belonging to this database system will be owned by user "postgres".
+postgres-1      | 2026-11-16T12:07:39.038521378Z This user must also own the server process.
+postgres-1      | 2026-11-16T12:07:39.038522920Z 
+postgres-1      | 2026-11-16T12:07:39.040985295Z The database cluster will be initialized with locale "en_US.utf8".
+postgres-1      | 2026-11-16T12:07:39.040994712Z The default database encoding has accordingly been set to "UTF8".
+postgres-1      | 2026-11-16T12:07:39.040995503Z The default text search configuration will be set to "english".
+postgres-1      | 2026-11-16T12:07:39.040996503Z 
+postgres-1      | 2026-11-16T12:07:39.040997045Z Data page checksums are disabled.
+postgres-1      | 2026-11-16T12:07:39.041007670Z 
+postgres-1      | 2026-11-16T12:07:39.041045587Z fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1      | 2026-11-16T12:07:39.044866503Z creating subdirectories ... ok
+postgres-1      | 2026-11-16T12:07:39.044870420Z selecting dynamic shared memory implementation ... posix
+postgres-1      | 2026-11-16T12:07:39.068489920Z selecting default max_connections ... 100
+postgres-1      | 2026-11-16T12:07:39.083585587Z selecting default shared_buffers ... 128MB
+postgres-1      | 2026-11-16T12:07:39.092053878Z selecting default time zone ... Etc/UTC
+postgres-1      | 2026-11-16T12:07:39.093139045Z creating configuration files ... ok
+postgres-1      | 2026-11-16T12:07:39.156780670Z running bootstrap script ... ok
+postgres-1      | 2026-11-16T12:07:39.337696628Z performing post-bootstrap initialization ... ok
+postgres-1      | 2026-11-16T12:07:39.423431837Z syncing data to disk ... ok
+postgres-1      | 2026-11-16T12:07:39.423454920Z 
+postgres-1      | 2026-11-16T12:07:39.423456587Z 
+postgres-1      | 2026-11-16T12:07:39.423457254Z Success. You can now start the database server using:
+postgres-1      | 2026-11-16T12:07:39.423458462Z 
+postgres-1      | 2026-11-16T12:07:39.423458962Z     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1      | 2026-11-16T12:07:39.423459462Z 
+postgres-1      | 2026-11-16T12:07:39.423433420Z initdb: warning: enabling "trust" authentication for local connections
+postgres-1      | 2026-11-16T12:07:39.423463129Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1      | 2026-11-16T12:07:39.447823337Z waiting for server to start....2026-11-16 12:07:39.447 UTC [48] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+postgres-1      | 2026-11-16T12:07:39.448357545Z 2026-11-16 12:07:39.448 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1      | 2026-11-16T12:07:39.450375504Z 2026-11-16 12:07:39.450 UTC [51] LOG:  database system was shut down at 2026-11-16 12:07:39 UTC
+postgres-1      | 2026-11-16T12:07:39.452563920Z 2026-11-16 12:07:39.452 UTC [48] LOG:  database system is ready to accept connections
+postgres-1      | 2026-11-16T12:07:39.536204295Z  done
+postgres-1      | 2026-11-16T12:07:39.536210087Z server started
+postgres-1      | 2026-11-16T12:07:39.605253754Z CREATE DATABASE
+postgres-1      | 2026-11-16T12:07:39.605662670Z 
+postgres-1      | 2026-11-16T12:07:39.605729129Z 
+postgres-1      | 2026-11-16T12:07:39.605741254Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1      | 2026-11-16T12:07:39.605742712Z 
+postgres-1      | 2026-11-16T12:07:39.606182795Z waiting for server to shut down...2026-11-16 12:07:39.606 UTC [48] LOG:  received fast shutdown request
+postgres-1      | 2026-11-16T12:07:39.607222045Z .2026-11-16 12:07:39.607 UTC [48] LOG:  aborting any active transactions
+postgres-1      | 2026-11-16T12:07:39.608032212Z 2026-11-16 12:07:39.607 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+postgres-1      | 2026-11-16T12:07:39.608309087Z 2026-11-16 12:07:39.608 UTC [49] LOG:  shutting down
+postgres-1      | 2026-11-16T12:07:39.608905879Z 2026-11-16 12:07:39.608 UTC [49] LOG:  checkpoint starting: shutdown immediate
+postgres-1      | 2026-11-16T12:07:39.636774545Z 2026-11-16 12:07:39.636 UTC [49] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.018 s, total=0.029 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4255 kB, estimate=4255 kB; lsn=0/1912070, redo lsn=0/1912070
+postgres-1      | 2026-11-16T12:07:39.640331837Z 2026-11-16 12:07:39.640 UTC [48] LOG:  database system is shut down
+postgres-1      | 2026-11-16T12:07:39.706950004Z  done
+postgres-1      | 2026-11-16T12:07:39.706961962Z server stopped
+postgres-1      | 2026-11-16T12:07:39.708105587Z 
+postgres-1      | 2026-11-16T12:07:39.708109212Z PostgreSQL init process complete; ready for start up.
+postgres-1      | 2026-11-16T12:07:39.708110045Z 
+postgres-1      | 2026-11-16T12:07:39.717527712Z 2026-11-16 12:07:39.717 UTC [1] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+postgres-1      | 2026-11-16T12:07:39.717814545Z 2026-11-16 12:07:39.717 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1      | 2026-11-16T12:07:39.717817712Z 2026-11-16 12:07:39.717 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1      | 2026-11-16T12:07:39.719081504Z 2026-11-16 12:07:39.719 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1      | 2026-11-16T12:07:39.720999712Z 2026-11-16 12:07:39.720 UTC [64] LOG:  database system was shut down at 2026-11-16 12:07:39 UTC
+postgres-1      | 2026-11-16T12:07:39.723325295Z 2026-11-16 12:07:39.723 UTC [1] LOG:  database system is ready to accept connections
+postgres-1      | 2026-11-16T12:07:53.646095260Z 2026-11-16 12:07:53.645 UTC [78] ERROR:  relation "log" does not exist at character 13
+postgres-1      | 2026-11-16T12:07:53.646120469Z 2026-11-16 12:07:53.645 UTC [78] STATEMENT:  INSERT INTO log (dttm, event, owner, extra) VALUES ('2026-11-16T12:07:53.639307+00:00'::timestamptz, 'cli_check', 'airflow', '{"host_name": "3e6098e77967", "full_command": "[''/home/airflow/.local/bin/airflow'', ''db'', ''check'']"}') RETURNING log.id
+postgres-1      | 2026-11-16T12:07:54.705842344Z 2026-11-16 12:07:54.705 UTC [79] ERROR:  relation "log" does not exist at character 13
+postgres-1      | 2026-11-16T12:07:54.705858636Z 2026-11-16 12:07:54.705 UTC [79] STATEMENT:  INSERT INTO log (dttm, event, owner, extra) VALUES ('2026-11-16T12:07:54.701223+00:00'::timestamptz, 'cli_migratedb', 'airflow', '{"host_name": "3e6098e77967", "full_command": "[''/home/airflow/.local/bin/airflow'', ''db'', ''migrate'']"}') RETURNING log.id
+postgres-1      | 2026-11-16T12:07:54.978046678Z 2026-11-16 12:07:54.977 UTC [79] ERROR:  relation "connection" does not exist at character 33
+postgres-1      | 2026-11-16T12:07:54.978060844Z 2026-11-16 12:07:54.977 UTC [79] STATEMENT:  SELECT connection.conn_id 
+postgres-1      | 2026-11-16T12:07:54.978062344Z 	FROM connection GROUP BY connection.conn_id 
+postgres-1      | 2026-11-16T12:07:54.978063594Z 	HAVING count(*) > 1
+postgres-1      | 2026-11-16T12:07:54.978726053Z 2026-11-16 12:07:54.978 UTC [79] ERROR:  relation "connection" does not exist at character 33
+postgres-1      | 2026-11-16T12:07:54.978730553Z 2026-11-16 12:07:54.978 UTC [79] STATEMENT:  SELECT connection.conn_id 
+postgres-1      | 2026-11-16T12:07:54.978731219Z 	FROM connection 
+postgres-1      | 2026-11-16T12:07:54.978731928Z 	WHERE connection.conn_type IS NULL
+postgres-1      | 2026-11-16T12:07:54.987484011Z 2026-11-16 12:07:54.987 UTC [79] ERROR:  relation "ab_user" does not exist at character 31
+postgres-1      | 2026-11-16T12:07:54.987489844Z 2026-11-16 12:07:54.987 UTC [79] STATEMENT:  SELECT ab_user.username 
+postgres-1      | 2026-11-16T12:07:54.987490803Z 	FROM ab_user GROUP BY ab_user.username 
+postgres-1      | 2026-11-16T12:07:54.987491761Z 	HAVING count(*) > 1
+postgres-1      | 2026-11-16T12:07:54.988102011Z 2026-11-16 12:07:54.988 UTC [79] ERROR:  relation "ab_register_user" does not exist at character 40
+postgres-1      | 2026-11-16T12:07:54.988109969Z 2026-11-16 12:07:54.988 UTC [79] STATEMENT:  SELECT ab_register_user.username 
+postgres-1      | 2026-11-16T12:07:54.988110969Z 	FROM ab_register_user GROUP BY ab_register_user.username 
+postgres-1      | 2026-11-16T12:07:54.988111844Z 	HAVING count(*) > 1

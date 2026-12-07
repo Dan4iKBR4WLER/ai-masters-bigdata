@@ -1,0 +1,62 @@
+ Image hw3_check_181eb4d3617d4fd8_build_2 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 607B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 575B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 1.40kB done
+#6 DONE 0.0s
+
+#7 FROM docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#7 resolve docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 done
+#7 DONE 0.0s
+
+#8 [stage-0 1/7] FROM docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#8 resolve docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3 done
+#8 DONE 0.0s
+
+#9 [stage-0 5/7] RUN pip install --no-cache-dir -r /requirements.lock
+#9 CACHED
+
+#10 [stage-0 3/7] RUN apt-get update && apt-get install -y curl && apt-get clean
+#10 CACHED
+
+#11 [stage-0 2/7] COPY --from=eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 /opt/java/openjdk /opt/java/openjdk
+#11 CACHED
+
+#12 [stage-0 4/7] COPY requirements.lock /requirements.lock
+#12 CACHED
+
+#13 [stage-0 6/7] COPY src /opt/airflow/src
+#13 CACHED
+
+#14 [stage-0 7/7] COPY config /opt/airflow/config
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:2c266958572e6e6d204e515341fe8019221eb6c4a0fdd9c6a0707a53f441f9ec done
+#15 exporting config sha256:2f02cf9dd61e0fa948937c8d0234443d5ed12c7f6e183f2a5c6317747a5ce0ca done
+#15 exporting attestation manifest sha256:fd5b06cc59c6533d81b5791e16caaf917bf3b0c3a6e61bbc3613bd44a7641891 done
+#15 exporting manifest list sha256:b8875c42bedeb2fa87763f4877dd2d024729c459f3ed90e436fe1ab086cdc3b3 done
+#15 naming to docker.io/library/hw3_check_181eb4d3617d4fd8_build_2:latest done
+#15 unpacking to docker.io/library/hw3_check_181eb4d3617d4fd8_build_2:latest done
+#15 DONE 0.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image hw3_check_181eb4d3617d4fd8_build_2 Built 

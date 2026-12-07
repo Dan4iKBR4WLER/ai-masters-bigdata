@@ -1,0 +1,43 @@
+ Network hw3_check_4c2a7b3ffc70478f_default Creating 
+ Network hw3_check_4c2a7b3ffc70478f_default Creating 
+ Network hw3_check_4c2a7b3ffc70478f_default Created 
+ Network hw3_check_4c2a7b3ffc70478f_default Created 
+ Container hw3_check_4c2a7b3ffc70478f-postgres-1 Creating 
+ Container hw3_check_4c2a7b3ffc70478f-postgres-1 Created 
+ Container hw3_check_4c2a7b3ffc70478f-spark-master-1 Creating 
+ Container hw3_check_4c2a7b3ffc70478f-spark-master-1 Created 
+ Container hw3_check_4c2a7b3ffc70478f-seaweedfs-1 Creating 
+ Container hw3_check_4c2a7b3ffc70478f-seaweedfs-1 Created 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Creating 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Created 
+ Container hw3_check_4c2a7b3ffc70478f-spark-worker-1 Creating 
+ Container hw3_check_4c2a7b3ffc70478f-spark-worker-1 Created 
+ Container hw3_check_4c2a7b3ffc70478f-mlflow-1 Creating 
+ Container hw3_check_4c2a7b3ffc70478f-mlflow-1 Created 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-webserver-1 Creating 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-webserver-1 Created 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-scheduler-1 Creating 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-scheduler-1 Created 
+ Container hw3_check_4c2a7b3ffc70478f-seaweedfs-1 Starting 
+ Container hw3_check_4c2a7b3ffc70478f-seaweedfs-1 Started 
+ Container hw3_check_4c2a7b3ffc70478f-postgres-1 Starting 
+ Container hw3_check_4c2a7b3ffc70478f-postgres-1 Started 
+ Container hw3_check_4c2a7b3ffc70478f-spark-master-1 Starting 
+ Container hw3_check_4c2a7b3ffc70478f-spark-master-1 Started 
+ Container hw3_check_4c2a7b3ffc70478f-postgres-1 Waiting 
+ Container hw3_check_4c2a7b3ffc70478f-postgres-1 Healthy 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Starting 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Started 
+ Container hw3_check_4c2a7b3ffc70478f-spark-master-1 Waiting 
+ Container hw3_check_4c2a7b3ffc70478f-spark-master-1 Healthy 
+ Container hw3_check_4c2a7b3ffc70478f-spark-worker-1 Starting 
+ Container hw3_check_4c2a7b3ffc70478f-spark-worker-1 Started 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Waiting 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Error service "airflow-init" didn't complete successfully: exit 1
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Waiting 
+ Container hw3_check_4c2a7b3ffc70478f-seaweedfs-1 Waiting 
+ Container hw3_check_4c2a7b3ffc70478f-seaweedfs-1 Healthy 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Error service "airflow-init" didn't complete successfully: exit 1
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Waiting 
+ Container hw3_check_4c2a7b3ffc70478f-airflow-init-1 Error service "airflow-init" didn't complete successfully: exit 1
+service "airflow-init" didn't complete successfully: exit 1

@@ -1,0 +1,71 @@
+ Image hw3_check_928c6b361f3a4d4e_build_0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 609B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.18kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#4 ...
+
+#3 [internal] load metadata for docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#3 DONE 17.7s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#4 DONE 18.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 62.10kB done
+#6 DONE 0.0s
+
+#7 [stage-0 1/8] FROM docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#7 resolve docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79 0.0s done
+#7 DONE 0.0s
+
+#8 FROM docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#8 resolve docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 done
+#8 DONE 0.0s
+
+#9 [stage-0 2/8] COPY --from=eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 /opt/java/openjdk /opt/java/openjdk
+#9 CACHED
+
+#10 [stage-0 5/8] COPY airflow/dags /opt/airflow/dags
+#10 CACHED
+
+#11 [stage-0 6/8] COPY src /opt/airflow/src
+#11 CACHED
+
+#12 [stage-0 3/8] COPY requirements.lock /requirements.lock
+#12 CACHED
+
+#13 [stage-0 4/8] RUN pip install --no-cache-dir -r /requirements.lock &&     JARS_DIR=$(python -c "import pyspark, pathlib; print(pathlib.Path(pyspark.__file__).parent / 'jars')") &&     curl -fsSL https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar -o "${JARS_DIR}/hadoop-aws-3.3.4.jar" &&     curl -fsSL https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar -o "${JARS_DIR}/aws-java-sdk-bundle-1.12.262.jar" &&     test -s "${JARS_DIR}/hadoop-aws-3.3.4.jar" &&     test -s "${JARS_DIR}/aws-java-sdk-bundle-1.12.262.jar"
+#13 CACHED
+
+#14 [stage-0 7/8] COPY config /opt/airflow/config
+#14 CACHED
+
+#15 [stage-0 8/8] COPY requirements.lock /opt/airflow/requirements.lock
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:250d541b6b4e1963c47ee381a2c0cc5fda48808e2caf742abebcb3cb373db28b done
+#16 exporting config sha256:fef4978bdb9ba9e76a15f8d957d3b3f8e5a68ca29c29975618cc0511fba77db5 done
+#16 exporting attestation manifest sha256:03f62398cbd423a86003bb4083f894c190c8e6fd8d5d4ba6d7de5b1778404072 done
+#16 exporting manifest list sha256:0e3cd5073d22ff6ab9e86d31e46957925fe4c7fca422b46f2bb5a4a75a7ea213 done
+#16 naming to docker.io/library/hw3_check_928c6b361f3a4d4e_build_0:latest done
+#16 unpacking to docker.io/library/hw3_check_928c6b361f3a4d4e_build_0:latest done
+#16 DONE 0.0s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image hw3_check_928c6b361f3a4d4e_build_0 Built 

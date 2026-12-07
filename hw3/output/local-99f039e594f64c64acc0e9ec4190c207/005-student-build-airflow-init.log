@@ -1,0 +1,62 @@
+ Image hw3_check_181eb4d3617d4fd8_build_0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 609B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 802B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#4 ...
+
+#3 [internal] load metadata for docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#3 DONE 16.5s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#4 DONE 16.8s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-0 1/5] FROM docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
+#6 resolve docker.io/apache/airflow:2.10.5-python3.12@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79 done
+#6 DONE 0.0s
+
+#7 FROM docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7
+#7 resolve docker.io/library/eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 39B done
+#8 DONE 0.0s
+
+#9 [stage-0 3/5] RUN apt-get update && apt-get install -y curl default-jre procps &&     curl -o spark.tgz https://archive.apache.org/dist/spark/spark-3.5.4/spark-3.5.4-bin-hadoop3.tgz &&     tar -xzf spark.tgz && mv spark-3.5.4-bin-hadoop3 /opt/spark && rm spark.tgz
+#9 CACHED
+
+#10 [stage-0 4/5] COPY requirements.lock /requirements.lock
+#10 CACHED
+
+#11 [stage-0 2/5] COPY --from=eclipse-temurin:17-jre-jammy@sha256:8993f1aed8b25fcea7a7047a7949c1866fa558fc6830d938c22c4f13b26be9d7 /opt/java/openjdk /opt/java/openjdk
+#11 CACHED
+
+#12 [stage-0 5/5] RUN pip install --no-cache-dir -r /requirements.lock
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:be096331f524f1f2eb35699cb3a5d45373400c4613fbedf3378cf485e512e7d0 done
+#13 exporting config sha256:461b710b3f5ce8c7c4d2512ab87c5333975caa4ec0496d7f859c2beece617d48 done
+#13 exporting attestation manifest sha256:7f2e3d9f4bbd47e119196794883c8b1c6d3b034aa275b3a6c372450020668344 done
+#13 exporting manifest list sha256:83a74d2e85aad9737426f1bf9ff9153bec94b2ecf0c845c427f45970766ae7ef done
+#13 naming to docker.io/library/hw3_check_181eb4d3617d4fd8_build_0:latest done
+#13 unpacking to docker.io/library/hw3_check_181eb4d3617d4fd8_build_0:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image hw3_check_181eb4d3617d4fd8_build_0 Built 

@@ -1,0 +1,1012 @@
+airflow-scheduler-1  | 2026-11-16T12:11:38.729661212Z 
+airflow-scheduler-1  | 2026-11-16T12:11:39.339251337Z /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-scheduler-1  | 2026-11-16T12:11:40.522210421Z /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-scheduler-1  | 2026-11-16T12:11:41.534084880Z   ____________       _____________
+airflow-scheduler-1  | 2026-11-16T12:11:41.534092671Z  ____    |__( )_________  __/__  /________      __
+airflow-scheduler-1  | 2026-11-16T12:11:41.534093588Z ____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+airflow-scheduler-1  | 2026-11-16T12:11:41.534094130Z ___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+airflow-scheduler-1  | 2026-11-16T12:11:41.534094755Z  _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+airflow-scheduler-1  | 2026-11-16T12:11:41.534095380Z [2026-11-16T12:11:41.533+0000] {executor_loader.py:258} INFO - Loaded executor: LocalExecutor
+airflow-scheduler-1  | 2026-11-16T12:11:41.571097296Z [2026-11-16 12:11:41 +0000] [37] [INFO] Starting gunicorn 23.0.0
+airflow-scheduler-1  | 2026-11-16T12:11:41.571248963Z [2026-11-16T12:11:41.570+0000] {scheduler_job_runner.py:950} INFO - Starting the scheduler
+airflow-scheduler-1  | 2026-11-16T12:11:41.571672921Z [2026-11-16T12:11:41.571+0000] {scheduler_job_runner.py:957} INFO - Processing each file at most -1 times
+airflow-scheduler-1  | 2026-11-16T12:11:41.573042338Z [2026-11-16 12:11:41 +0000] [37] [INFO] Listening at: http://[::]:8793 (37)
+airflow-scheduler-1  | 2026-11-16T12:11:41.573045463Z [2026-11-16 12:11:41 +0000] [37] [INFO] Using worker: sync
+airflow-scheduler-1  | 2026-11-16T12:11:41.576204671Z [2026-11-16 12:11:41 +0000] [38] [INFO] Booting worker with pid: 38
+airflow-scheduler-1  | 2026-11-16T12:11:41.615194213Z [2026-11-16 12:11:41 +0000] [79] [INFO] Booting worker with pid: 79
+airflow-scheduler-1  | 2026-11-16T12:11:41.684152130Z [2026-11-16T12:11:41.683+0000] {manager.py:174} INFO - Launched DagFileProcessorManager with pid: 175
+airflow-scheduler-1  | 2026-11-16T12:11:41.684537255Z [2026-11-16T12:11:41.684+0000] {scheduler_job_runner.py:1949} INFO - Adopting or resetting orphaned tasks for active dag runs
+airflow-scheduler-1  | 2026-11-16T12:11:41.688445713Z [2026-11-16T12:11:41.687+0000] {settings.py:63} INFO - Configured default timezone UTC
+airflow-scheduler-1  | 2026-11-16T12:11:51.735650551Z [2026-11-16T12:11:51.735+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 2026-11-16T12:11:51.735684051Z 	<TaskInstance: online_retail_training.setup_conn hw3_check_661b34501ba840db_a [scheduled]>
+airflow-scheduler-1  | 2026-11-16T12:11:51.735743509Z [2026-11-16T12:11:51.735+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_training has 0/16 running and queued tasks
+airflow-scheduler-1  | 2026-11-16T12:11:51.736072509Z [2026-11-16T12:11:51.735+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+airflow-scheduler-1  | 2026-11-16T12:11:51.736074551Z 	<TaskInstance: online_retail_training.setup_conn hw3_check_661b34501ba840db_a [scheduled]>
+airflow-scheduler-1  | 2026-11-16T12:11:51.736996801Z [2026-11-16T12:11:51.736+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_training.setup_conn hw3_check_661b34501ba840db_a [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | 2026-11-16T12:11:51.737296218Z [2026-11-16T12:11:51.737+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_training', task_id='setup_conn', run_id='hw3_check_661b34501ba840db_a', try_number=1, map_index=-1) to LocalExecutor with priority 6 and queue default
+airflow-scheduler-1  | 2026-11-16T12:11:51.737375926Z [2026-11-16T12:11:51.737+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_training', 'setup_conn', 'hw3_check_661b34501ba840db_a', '--local', '--subdir', 'DAGS_FOLDER/online_retail_training.py']
+airflow-scheduler-1  | 2026-11-16T12:11:51.739767593Z [2026-11-16T12:11:51.738+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_training', 'setup_conn', 'hw3_check_661b34501ba840db_a', '--local', '--subdir', 'DAGS_FOLDER/online_retail_training.py']
+airflow-scheduler-1  | 2026-11-16T12:11:51.746488551Z /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=47) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | 2026-11-16T12:11:51.766393301Z [2026-11-16T12:11:51.764+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_training.py
+airflow-scheduler-1  | 2026-11-16T12:11:51.792952051Z [2026-11-16T12:11:51.792+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_training.setup_conn hw3_check_661b34501ba840db_a [queued]> on host 607cef8673b7
+airflow-scheduler-1  | 2026-11-16T12:11:52.831993343Z [2026-11-16T12:11:52.831+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 2026-11-16T12:11:52.832011177Z 	<TaskInstance: online_retail_training.stage_input hw3_check_661b34501ba840db_a [scheduled]>
+airflow-scheduler-1  | 2026-11-16T12:11:52.832053968Z [2026-11-16T12:11:52.831+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_training has 0/16 running and queued tasks
+airflow-scheduler-1  | 2026-11-16T12:11:52.832171385Z [2026-11-16T12:11:52.832+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+airflow-scheduler-1  | 2026-11-16T12:11:52.832173260Z 	<TaskInstance: online_retail_training.stage_input hw3_check_661b34501ba840db_a [scheduled]>
+airflow-scheduler-1  | 2026-11-16T12:11:52.832782552Z [2026-11-16T12:11:52.832+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_training.stage_input hw3_check_661b34501ba840db_a [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | 2026-11-16T12:11:52.832957260Z [2026-11-16T12:11:52.832+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_training', task_id='stage_input', run_id='hw3_check_661b34501ba840db_a', try_number=1, map_index=-1) to LocalExecutor with priority 5 and queue default
+airflow-scheduler-1  | 2026-11-16T12:11:52.833020093Z [2026-11-16T12:11:52.832+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_training', 'stage_input', 'hw3_check_661b34501ba840db_a', '--local', '--subdir', 'DAGS_FOLDER/online_retail_training.py']
+airflow-scheduler-1  | 2026-11-16T12:11:52.834168468Z [2026-11-16T12:11:52.833+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_training', task_id='setup_conn', run_id='hw3_check_661b34501ba840db_a', try_number=1, map_index=-1)
+airflow-scheduler-1  | 2026-11-16T12:11:52.835447677Z [2026-11-16T12:11:52.834+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_training', 'stage_input', 'hw3_check_661b34501ba840db_a', '--local', '--subdir', 'DAGS_FOLDER/online_retail_training.py']
+airflow-scheduler-1  | 2026-11-16T12:11:52.837035093Z [2026-11-16T12:11:52.836+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_training, task_id=setup_conn, run_id=hw3_check_661b34501ba840db_a, map_index=-1, run_start_date=2026-11-16 12:11:51.834191+00:00, run_end_date=2026-11-16 12:11:51.934902+00:00, run_duration=0.100711, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=2, pool=default_pool, queue=default, priority_weight=6, operator=PythonOperator, queued_dttm=2026-11-16 12:11:51.736139+00:00, queued_by_job_id=1, pid=192
+airflow-scheduler-1  | 2026-11-16T12:11:52.839164718Z /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=50) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | 2026-11-16T12:11:52.853849593Z [2026-11-16T12:11:52.852+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_training.py
+airflow-scheduler-1  | 2026-11-16T12:11:52.877041468Z [2026-11-16T12:11:52.876+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_training.stage_input hw3_check_661b34501ba840db_a [queued]> on host 607cef8673b7
+airflow-scheduler-1  | 2026-11-16T12:11:53.894454260Z [2026-11-16T12:11:53.894+0000] {scheduler_job_runner.py:435} INFO - 1 tasks up for execution:
+airflow-scheduler-1  | 2026-11-16T12:11:53.894474969Z 	<TaskInstance: online_retail_training.build_examples hw3_check_661b34501ba840db_a [scheduled]>
+airflow-scheduler-1  | 2026-11-16T12:11:53.894478969Z [2026-11-16T12:11:53.894+0000] {scheduler_job_runner.py:507} INFO - DAG online_retail_training has 0/16 running and queued tasks
+airflow-scheduler-1  | 2026-11-16T12:11:53.894591052Z [2026-11-16T12:11:53.894+0000] {scheduler_job_runner.py:646} INFO - Setting the following tasks to queued state:
+airflow-scheduler-1  | 2026-11-16T12:11:53.894601635Z 	<TaskInstance: online_retail_training.build_examples hw3_check_661b34501ba840db_a [scheduled]>
+airflow-scheduler-1  | 2026-11-16T12:11:53.895297802Z [2026-11-16T12:11:53.895+0000] {scheduler_job_runner.py:748} INFO - Trying to enqueue tasks: [<TaskInstance: online_retail_training.build_examples hw3_check_661b34501ba840db_a [scheduled]>] for executor: LocalExecutor(parallelism=32)
+airflow-scheduler-1  | 2026-11-16T12:11:53.895487510Z [2026-11-16T12:11:53.895+0000] {scheduler_job_runner.py:692} INFO - Sending TaskInstanceKey(dag_id='online_retail_training', task_id='build_examples', run_id='hw3_check_661b34501ba840db_a', try_number=1, map_index=-1) to LocalExecutor with priority 4 and queue default
+airflow-scheduler-1  | 2026-11-16T12:11:53.895570010Z [2026-11-16T12:11:53.895+0000] {base_executor.py:169} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'online_retail_training', 'build_examples', 'hw3_check_661b34501ba840db_a', '--local', '--subdir', 'DAGS_FOLDER/online_retail_training.py']
+airflow-scheduler-1  | 2026-11-16T12:11:53.896751594Z [2026-11-16T12:11:53.896+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_training', task_id='stage_input', run_id='hw3_check_661b34501ba840db_a', try_number=1, map_index=-1)
+airflow-scheduler-1  | 2026-11-16T12:11:53.897768094Z [2026-11-16T12:11:53.896+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'online_retail_training', 'build_examples', 'hw3_check_661b34501ba840db_a', '--local', '--subdir', 'DAGS_FOLDER/online_retail_training.py']
+airflow-scheduler-1  | 2026-11-16T12:11:53.898225344Z [2026-11-16T12:11:53.897+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_training, task_id=stage_input, run_id=hw3_check_661b34501ba840db_a, map_index=-1, run_start_date=2026-11-16 12:11:52.907491+00:00, run_end_date=2026-11-16 12:11:52.983250+00:00, run_duration=0.075759, state=success, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=3, pool=default_pool, queue=default, priority_weight=5, operator=PythonOperator, queued_dttm=2026-11-16 12:11:52.832241+00:00, queued_by_job_id=1, pid=195
+airflow-scheduler-1  | 2026-11-16T12:11:53.902915177Z /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=54) is multi-threaded, use of fork() may lead to deadlocks in the child.
+airflow-scheduler-1  | 2026-11-16T12:11:53.916582719Z [2026-11-16T12:11:53.915+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/***/dags/online_retail_training.py
+airflow-scheduler-1  | 2026-11-16T12:11:53.939729427Z [2026-11-16T12:11:53.939+0000] {task_command.py:467} INFO - Running <TaskInstance: online_retail_training.build_examples hw3_check_661b34501ba840db_a [queued]> on host 607cef8673b7
+airflow-scheduler-1  | 2026-11-16T12:11:55.981426386Z [2026-11-16T12:11:55.980+0000] {scheduler_job_runner.py:776} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='online_retail_training', task_id='build_examples', run_id='hw3_check_661b34501ba840db_a', try_number=1, map_index=-1)
+airflow-scheduler-1  | 2026-11-16T12:11:55.983062011Z [2026-11-16T12:11:55.982+0000] {scheduler_job_runner.py:813} INFO - TaskInstance Finished: dag_id=online_retail_training, task_id=build_examples, run_id=hw3_check_661b34501ba840db_a, map_index=-1, run_start_date=2026-11-16 12:11:53.973083+00:00, run_end_date=2026-11-16 12:11:55.075507+00:00, run_duration=1.102424, state=failed, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=4, pool=default_pool, queue=default, priority_weight=4, operator=SparkSubmitOperator, queued_dttm=2026-11-16 12:11:53.894638+00:00, queued_by_job_id=1, pid=198
+airflow-scheduler-1  | 2026-11-16T12:11:56.768781970Z [2026-11-16T12:11:56.768+0000] {dagrun.py:823} ERROR - Marking run <DagRun online_retail_training @ 2026-11-16 12:11:51.335011+00:00: hw3_check_661b34501ba840db_a, state:running, queued_at: 2026-11-16 12:11:51.340266+00:00. externally triggered: True> failed
+airflow-scheduler-1  | 2026-11-16T12:11:56.768914137Z [2026-11-16T12:11:56.768+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=online_retail_training, execution_date=2026-11-16 12:11:51.335011+00:00, run_id=hw3_check_661b34501ba840db_a, run_start_date=2026-11-16 12:11:51.718374+00:00, run_end_date=2026-11-16 12:11:56.768699+00:00, run_duration=5.050325, state=failed, external_trigger=True, run_type=manual, data_interval_start=2026-11-16 12:11:51.335011+00:00, data_interval_end=2026-11-16 12:11:51.335011+00:00, dag_hash=e9f67854f7a05f49d1f705e4ebace294
+airflow-webserver-1  | 2026-11-16T12:11:39.337903045Z 
+airflow-webserver-1  | 2026-11-16T12:11:39.925903504Z /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-webserver-1  | 2026-11-16T12:11:40.339059962Z [2026-11-16T12:11:40.338+0000] {configuration.py:2112} INFO - Creating new FAB webserver config file in: /opt/airflow/webserver_config.py
+airflow-webserver-1  | 2026-11-16T12:11:41.858928255Z /home/airflow/.local/lib/python3.12/site-packages/flask_limiter/extension.py:333 UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+airflow-webserver-1  | 2026-11-16T12:11:42.073975005Z [2026-11-16T12:11:42.073+0000] {override.py:1912} INFO - Created Permission View: can create on DAG Runs
+airflow-webserver-1  | 2026-11-16T12:11:42.075969921Z [2026-11-16T12:11:42.075+0000] {override.py:1963} INFO - Added Permission can create on DAG Runs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.077447713Z [2026-11-16T12:11:42.077+0000] {override.py:1912} INFO - Created Permission View: can read on DAG Runs
+airflow-webserver-1  | 2026-11-16T12:11:42.078633005Z [2026-11-16T12:11:42.078+0000] {override.py:1963} INFO - Added Permission can read on DAG Runs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.080499171Z [2026-11-16T12:11:42.080+0000] {override.py:1912} INFO - Created Permission View: can edit on DAG Runs
+airflow-webserver-1  | 2026-11-16T12:11:42.082068588Z [2026-11-16T12:11:42.081+0000] {override.py:1963} INFO - Added Permission can edit on DAG Runs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.083443921Z [2026-11-16T12:11:42.083+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG Runs
+airflow-webserver-1  | 2026-11-16T12:11:42.084668630Z [2026-11-16T12:11:42.084+0000] {override.py:1963} INFO - Added Permission can delete on DAG Runs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.086479963Z [2026-11-16T12:11:42.086+0000] {override.py:1912} INFO - Created Permission View: menu access on DAG Runs
+airflow-webserver-1  | 2026-11-16T12:11:42.087815713Z [2026-11-16T12:11:42.087+0000] {override.py:1963} INFO - Added Permission menu access on DAG Runs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.092212838Z [2026-11-16T12:11:42.091+0000] {override.py:1912} INFO - Created Permission View: menu access on Browse
+airflow-webserver-1  | 2026-11-16T12:11:42.093621880Z [2026-11-16T12:11:42.093+0000] {override.py:1963} INFO - Added Permission menu access on Browse to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.101058171Z [2026-11-16T12:11:42.100+0000] {override.py:1912} INFO - Created Permission View: can read on Jobs
+airflow-webserver-1  | 2026-11-16T12:11:42.103141255Z [2026-11-16T12:11:42.102+0000] {override.py:1963} INFO - Added Permission can read on Jobs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.104673505Z [2026-11-16T12:11:42.104+0000] {override.py:1912} INFO - Created Permission View: menu access on Jobs
+airflow-webserver-1  | 2026-11-16T12:11:42.105999130Z [2026-11-16T12:11:42.105+0000] {override.py:1963} INFO - Added Permission menu access on Jobs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.116168380Z [2026-11-16T12:11:42.115+0000] {override.py:1912} INFO - Created Permission View: can read on Audit Logs
+airflow-webserver-1  | 2026-11-16T12:11:42.117549130Z [2026-11-16T12:11:42.117+0000] {override.py:1963} INFO - Added Permission can read on Audit Logs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.119092546Z [2026-11-16T12:11:42.118+0000] {override.py:1912} INFO - Created Permission View: menu access on Audit Logs
+airflow-webserver-1  | 2026-11-16T12:11:42.120376338Z [2026-11-16T12:11:42.120+0000] {override.py:1963} INFO - Added Permission menu access on Audit Logs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.130954088Z [2026-11-16T12:11:42.130+0000] {override.py:1912} INFO - Created Permission View: can create on Variables
+airflow-webserver-1  | 2026-11-16T12:11:42.132262713Z [2026-11-16T12:11:42.132+0000] {override.py:1963} INFO - Added Permission can create on Variables to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.133539588Z [2026-11-16T12:11:42.133+0000] {override.py:1912} INFO - Created Permission View: can read on Variables
+airflow-webserver-1  | 2026-11-16T12:11:42.134778380Z [2026-11-16T12:11:42.134+0000] {override.py:1963} INFO - Added Permission can read on Variables to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.136223921Z [2026-11-16T12:11:42.136+0000] {override.py:1912} INFO - Created Permission View: can edit on Variables
+airflow-webserver-1  | 2026-11-16T12:11:42.137400005Z [2026-11-16T12:11:42.137+0000] {override.py:1963} INFO - Added Permission can edit on Variables to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.138664380Z [2026-11-16T12:11:42.138+0000] {override.py:1912} INFO - Created Permission View: can delete on Variables
+airflow-webserver-1  | 2026-11-16T12:11:42.139950713Z [2026-11-16T12:11:42.139+0000] {override.py:1963} INFO - Added Permission can delete on Variables to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.141684963Z [2026-11-16T12:11:42.141+0000] {override.py:1912} INFO - Created Permission View: menu access on Variables
+airflow-webserver-1  | 2026-11-16T12:11:42.142900380Z [2026-11-16T12:11:42.142+0000] {override.py:1963} INFO - Added Permission menu access on Variables to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.146263505Z [2026-11-16T12:11:42.146+0000] {override.py:1912} INFO - Created Permission View: menu access on Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.147435838Z [2026-11-16T12:11:42.147+0000] {override.py:1963} INFO - Added Permission menu access on Admin to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.156039505Z [2026-11-16T12:11:42.155+0000] {override.py:1912} INFO - Created Permission View: can create on Task Instances
+airflow-webserver-1  | 2026-11-16T12:11:42.157684755Z [2026-11-16T12:11:42.157+0000] {override.py:1963} INFO - Added Permission can create on Task Instances to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.159121630Z [2026-11-16T12:11:42.158+0000] {override.py:1912} INFO - Created Permission View: can read on Task Instances
+airflow-webserver-1  | 2026-11-16T12:11:42.160275546Z [2026-11-16T12:11:42.160+0000] {override.py:1963} INFO - Added Permission can read on Task Instances to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.161455213Z [2026-11-16T12:11:42.161+0000] {override.py:1912} INFO - Created Permission View: can edit on Task Instances
+airflow-webserver-1  | 2026-11-16T12:11:42.162555713Z [2026-11-16T12:11:42.162+0000] {override.py:1963} INFO - Added Permission can edit on Task Instances to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.163716296Z [2026-11-16T12:11:42.163+0000] {override.py:1912} INFO - Created Permission View: can delete on Task Instances
+airflow-webserver-1  | 2026-11-16T12:11:42.164943838Z [2026-11-16T12:11:42.164+0000] {override.py:1963} INFO - Added Permission can delete on Task Instances to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.166114005Z [2026-11-16T12:11:42.165+0000] {override.py:1912} INFO - Created Permission View: menu access on Task Instances
+airflow-webserver-1  | 2026-11-16T12:11:42.167283755Z [2026-11-16T12:11:42.167+0000] {override.py:1963} INFO - Added Permission menu access on Task Instances to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.177548463Z [2026-11-16T12:11:42.177+0000] {override.py:1912} INFO - Created Permission View: can read on Task Reschedules
+airflow-webserver-1  | 2026-11-16T12:11:42.178857588Z [2026-11-16T12:11:42.178+0000] {override.py:1963} INFO - Added Permission can read on Task Reschedules to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.180184421Z [2026-11-16T12:11:42.180+0000] {override.py:1912} INFO - Created Permission View: menu access on Task Reschedules
+airflow-webserver-1  | 2026-11-16T12:11:42.181359338Z [2026-11-16T12:11:42.181+0000] {override.py:1963} INFO - Added Permission menu access on Task Reschedules to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.192208963Z [2026-11-16T12:11:42.191+0000] {override.py:1912} INFO - Created Permission View: can read on Triggers
+airflow-webserver-1  | 2026-11-16T12:11:42.193599921Z [2026-11-16T12:11:42.193+0000] {override.py:1963} INFO - Added Permission can read on Triggers to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.194973838Z [2026-11-16T12:11:42.194+0000] {override.py:1912} INFO - Created Permission View: menu access on Triggers
+airflow-webserver-1  | 2026-11-16T12:11:42.196235630Z [2026-11-16T12:11:42.196+0000] {override.py:1963} INFO - Added Permission menu access on Triggers to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.201601296Z [2026-11-16T12:11:42.201+0000] {override.py:1912} INFO - Created Permission View: can read on Configurations
+airflow-webserver-1  | 2026-11-16T12:11:42.203102796Z [2026-11-16T12:11:42.202+0000] {override.py:1963} INFO - Added Permission can read on Configurations to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.204546255Z [2026-11-16T12:11:42.204+0000] {override.py:1912} INFO - Created Permission View: menu access on Configurations
+airflow-webserver-1  | 2026-11-16T12:11:42.205846255Z [2026-11-16T12:11:42.205+0000] {override.py:1963} INFO - Added Permission menu access on Configurations to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.216235588Z [2026-11-16T12:11:42.215+0000] {override.py:1912} INFO - Created Permission View: can create on Connections
+airflow-webserver-1  | 2026-11-16T12:11:42.217807921Z [2026-11-16T12:11:42.217+0000] {override.py:1963} INFO - Added Permission can create on Connections to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.219277338Z [2026-11-16T12:11:42.219+0000] {override.py:1912} INFO - Created Permission View: can read on Connections
+airflow-webserver-1  | 2026-11-16T12:11:42.220705296Z [2026-11-16T12:11:42.220+0000] {override.py:1963} INFO - Added Permission can read on Connections to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.222127296Z [2026-11-16T12:11:42.221+0000] {override.py:1912} INFO - Created Permission View: can edit on Connections
+airflow-webserver-1  | 2026-11-16T12:11:42.223644672Z [2026-11-16T12:11:42.223+0000] {override.py:1963} INFO - Added Permission can edit on Connections to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.225286547Z [2026-11-16T12:11:42.225+0000] {override.py:1912} INFO - Created Permission View: can delete on Connections
+airflow-webserver-1  | 2026-11-16T12:11:42.226752088Z [2026-11-16T12:11:42.226+0000] {override.py:1963} INFO - Added Permission can delete on Connections to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.228164463Z [2026-11-16T12:11:42.228+0000] {override.py:1912} INFO - Created Permission View: menu access on Connections
+airflow-webserver-1  | 2026-11-16T12:11:42.229444130Z [2026-11-16T12:11:42.229+0000] {override.py:1963} INFO - Added Permission menu access on Connections to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.240009630Z [2026-11-16T12:11:42.239+0000] {override.py:1912} INFO - Created Permission View: can read on SLA Misses
+airflow-webserver-1  | 2026-11-16T12:11:42.241708255Z [2026-11-16T12:11:42.241+0000] {override.py:1963} INFO - Added Permission can read on SLA Misses to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.243197713Z [2026-11-16T12:11:42.243+0000] {override.py:1912} INFO - Created Permission View: menu access on SLA Misses
+airflow-webserver-1  | 2026-11-16T12:11:42.244570005Z [2026-11-16T12:11:42.244+0000] {override.py:1963} INFO - Added Permission menu access on SLA Misses to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.245880422Z [2026-11-16T12:11:42.245+0000] {override.py:1912} INFO - Created Permission View: can delete on SLA Misses
+airflow-webserver-1  | 2026-11-16T12:11:42.247198005Z [2026-11-16T12:11:42.247+0000] {override.py:1963} INFO - Added Permission can delete on SLA Misses to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.248484088Z [2026-11-16T12:11:42.248+0000] {override.py:1912} INFO - Created Permission View: can edit on SLA Misses
+airflow-webserver-1  | 2026-11-16T12:11:42.249787505Z [2026-11-16T12:11:42.249+0000] {override.py:1963} INFO - Added Permission can edit on SLA Misses to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.255339630Z [2026-11-16T12:11:42.255+0000] {override.py:1912} INFO - Created Permission View: can read on Plugins
+airflow-webserver-1  | 2026-11-16T12:11:42.257101297Z [2026-11-16T12:11:42.256+0000] {override.py:1963} INFO - Added Permission can read on Plugins to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.258540047Z [2026-11-16T12:11:42.258+0000] {override.py:1912} INFO - Created Permission View: menu access on Plugins
+airflow-webserver-1  | 2026-11-16T12:11:42.259815630Z [2026-11-16T12:11:42.259+0000] {override.py:1963} INFO - Added Permission menu access on Plugins to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.264704297Z [2026-11-16T12:11:42.264+0000] {override.py:1912} INFO - Created Permission View: can read on Providers
+airflow-webserver-1  | 2026-11-16T12:11:42.266047588Z [2026-11-16T12:11:42.265+0000] {override.py:1963} INFO - Added Permission can read on Providers to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.267342255Z [2026-11-16T12:11:42.267+0000] {override.py:1912} INFO - Created Permission View: menu access on Providers
+airflow-webserver-1  | 2026-11-16T12:11:42.269177922Z [2026-11-16T12:11:42.268+0000] {override.py:1963} INFO - Added Permission menu access on Providers to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.281416005Z [2026-11-16T12:11:42.281+0000] {override.py:1912} INFO - Created Permission View: can create on Pools
+airflow-webserver-1  | 2026-11-16T12:11:42.282923672Z [2026-11-16T12:11:42.282+0000] {override.py:1963} INFO - Added Permission can create on Pools to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.284494547Z [2026-11-16T12:11:42.284+0000] {override.py:1912} INFO - Created Permission View: can read on Pools
+airflow-webserver-1  | 2026-11-16T12:11:42.286055672Z [2026-11-16T12:11:42.285+0000] {override.py:1963} INFO - Added Permission can read on Pools to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.287439963Z [2026-11-16T12:11:42.287+0000] {override.py:1912} INFO - Created Permission View: can edit on Pools
+airflow-webserver-1  | 2026-11-16T12:11:42.288773672Z [2026-11-16T12:11:42.288+0000] {override.py:1963} INFO - Added Permission can edit on Pools to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.290242797Z [2026-11-16T12:11:42.290+0000] {override.py:1912} INFO - Created Permission View: can delete on Pools
+airflow-webserver-1  | 2026-11-16T12:11:42.292166088Z [2026-11-16T12:11:42.292+0000] {override.py:1963} INFO - Added Permission can delete on Pools to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.293498005Z [2026-11-16T12:11:42.293+0000] {override.py:1912} INFO - Created Permission View: menu access on Pools
+airflow-webserver-1  | 2026-11-16T12:11:42.294789380Z [2026-11-16T12:11:42.294+0000] {override.py:1963} INFO - Added Permission menu access on Pools to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.305423297Z [2026-11-16T12:11:42.305+0000] {override.py:1912} INFO - Created Permission View: can read on XComs
+airflow-webserver-1  | 2026-11-16T12:11:42.307134505Z [2026-11-16T12:11:42.306+0000] {override.py:1963} INFO - Added Permission can read on XComs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.308747505Z [2026-11-16T12:11:42.308+0000] {override.py:1912} INFO - Created Permission View: can delete on XComs
+airflow-webserver-1  | 2026-11-16T12:11:42.310275755Z [2026-11-16T12:11:42.310+0000] {override.py:1963} INFO - Added Permission can delete on XComs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.311558755Z [2026-11-16T12:11:42.311+0000] {override.py:1912} INFO - Created Permission View: menu access on XComs
+airflow-webserver-1  | 2026-11-16T12:11:42.312881505Z [2026-11-16T12:11:42.312+0000] {override.py:1963} INFO - Added Permission menu access on XComs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.319362713Z [2026-11-16T12:11:42.319+0000] {override.py:1912} INFO - Created Permission View: menu access on DAG Dependencies
+airflow-webserver-1  | 2026-11-16T12:11:42.320947463Z [2026-11-16T12:11:42.320+0000] {override.py:1963} INFO - Added Permission menu access on DAG Dependencies to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.328840797Z [2026-11-16T12:11:42.328+0000] {override.py:1912} INFO - Created Permission View: menu access on DAGs
+airflow-webserver-1  | 2026-11-16T12:11:42.330352838Z [2026-11-16T12:11:42.330+0000] {override.py:1963} INFO - Added Permission menu access on DAGs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.332566713Z [2026-11-16T12:11:42.332+0000] {override.py:1912} INFO - Created Permission View: menu access on Cluster Activity
+airflow-webserver-1  | 2026-11-16T12:11:42.333935047Z [2026-11-16T12:11:42.333+0000] {override.py:1963} INFO - Added Permission menu access on Cluster Activity to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.336513130Z [2026-11-16T12:11:42.336+0000] {override.py:1912} INFO - Created Permission View: menu access on Datasets
+airflow-webserver-1  | 2026-11-16T12:11:42.338100130Z [2026-11-16T12:11:42.337+0000] {override.py:1963} INFO - Added Permission menu access on Datasets to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.340821547Z [2026-11-16T12:11:42.340+0000] {override.py:1912} INFO - Created Permission View: menu access on Documentation
+airflow-webserver-1  | 2026-11-16T12:11:42.342417213Z [2026-11-16T12:11:42.342+0000] {override.py:1963} INFO - Added Permission menu access on Documentation to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.344551630Z [2026-11-16T12:11:42.344+0000] {override.py:1912} INFO - Created Permission View: menu access on Docs
+airflow-webserver-1  | 2026-11-16T12:11:42.345906213Z [2026-11-16T12:11:42.345+0000] {override.py:1963} INFO - Added Permission menu access on Docs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:42.805659838Z /home/airflow/.local/lib/python3.12/site-packages/airflow/api_connexion/schemas/task_schema.py:52 ChangedInMarshmallow4Warning: `Number` field should not be instantiated. Use `Integer`, `Float`, or `Decimal` instead.
+airflow-webserver-1  | 2026-11-16T12:11:42.805806880Z /home/airflow/.local/lib/python3.12/site-packages/airflow/api_connexion/schemas/task_schema.py:55 ChangedInMarshmallow4Warning: `Number` field should not be instantiated. Use `Integer`, `Float`, or `Decimal` instead.
+airflow-webserver-1  | 2026-11-16T12:11:42.805989130Z /home/airflow/.local/lib/python3.12/site-packages/airflow/api_connexion/schemas/task_schema.py:59 ChangedInMarshmallow4Warning: `Number` field should not be instantiated. Use `Integer`, `Float`, or `Decimal` instead.
+airflow-webserver-1  | 2026-11-16T12:11:42.877395838Z [2026-11-16T12:11:42.877+0000] {override.py:1912} INFO - Created Permission View: can delete on DAGs
+airflow-webserver-1  | 2026-11-16T12:11:42.879441005Z [2026-11-16T12:11:42.879+0000] {override.py:1912} INFO - Created Permission View: can edit on DAGs
+airflow-webserver-1  | 2026-11-16T12:11:42.881273463Z [2026-11-16T12:11:42.881+0000] {override.py:1912} INFO - Created Permission View: can read on DAGs
+airflow-webserver-1  | 2026-11-16T12:11:42.885689547Z [2026-11-16T12:11:42.885+0000] {override.py:1508} INFO - Inserted Role: Public
+airflow-webserver-1  | 2026-11-16T12:11:42.886656130Z [2026-11-16T12:11:42.886+0000] {override.py:1508} INFO - Inserted Role: Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.888578672Z [2026-11-16T12:11:42.888+0000] {override.py:1963} INFO - Added Permission can read on DAGs to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.890205880Z [2026-11-16T12:11:42.889+0000] {override.py:1912} INFO - Created Permission View: can read on DAG Dependencies
+airflow-webserver-1  | 2026-11-16T12:11:42.891011047Z [2026-11-16T12:11:42.890+0000] {override.py:1963} INFO - Added Permission can read on DAG Dependencies to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.892818005Z [2026-11-16T12:11:42.892+0000] {override.py:1912} INFO - Created Permission View: can read on DAG Code
+airflow-webserver-1  | 2026-11-16T12:11:42.893622172Z [2026-11-16T12:11:42.893+0000] {override.py:1963} INFO - Added Permission can read on DAG Code to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.894275547Z [2026-11-16T12:11:42.894+0000] {override.py:1963} INFO - Added Permission can read on DAG Runs to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.895722672Z [2026-11-16T12:11:42.895+0000] {override.py:1912} INFO - Created Permission View: can read on Datasets
+airflow-webserver-1  | 2026-11-16T12:11:42.896333797Z [2026-11-16T12:11:42.896+0000] {override.py:1963} INFO - Added Permission can read on Datasets to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.897606338Z [2026-11-16T12:11:42.897+0000] {override.py:1912} INFO - Created Permission View: can read on Cluster Activity
+airflow-webserver-1  | 2026-11-16T12:11:42.898292088Z [2026-11-16T12:11:42.898+0000] {override.py:1963} INFO - Added Permission can read on Cluster Activity to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.898920130Z [2026-11-16T12:11:42.898+0000] {override.py:1963} INFO - Added Permission can read on Pools to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.900690255Z [2026-11-16T12:11:42.900+0000] {override.py:1912} INFO - Created Permission View: can read on ImportError
+airflow-webserver-1  | 2026-11-16T12:11:42.901370797Z [2026-11-16T12:11:42.901+0000] {override.py:1963} INFO - Added Permission can read on ImportError to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.903127505Z [2026-11-16T12:11:42.902+0000] {override.py:1912} INFO - Created Permission View: can read on DAG Warnings
+airflow-webserver-1  | 2026-11-16T12:11:42.903789380Z [2026-11-16T12:11:42.903+0000] {override.py:1963} INFO - Added Permission can read on DAG Warnings to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.904403422Z [2026-11-16T12:11:42.904+0000] {override.py:1963} INFO - Added Permission can read on Jobs to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.905015380Z [2026-11-16T12:11:42.904+0000] {override.py:1963} INFO - Added Permission can read on My Password to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.905617422Z [2026-11-16T12:11:42.905+0000] {override.py:1963} INFO - Added Permission can edit on My Password to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.906376463Z [2026-11-16T12:11:42.906+0000] {override.py:1963} INFO - Added Permission can read on My Profile to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.907126922Z [2026-11-16T12:11:42.906+0000] {override.py:1963} INFO - Added Permission can edit on My Profile to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.907789588Z [2026-11-16T12:11:42.907+0000] {override.py:1963} INFO - Added Permission can read on SLA Misses to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.908361672Z [2026-11-16T12:11:42.908+0000] {override.py:1963} INFO - Added Permission can read on Task Instances to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.909966838Z [2026-11-16T12:11:42.909+0000] {override.py:1912} INFO - Created Permission View: can read on Task Logs
+airflow-webserver-1  | 2026-11-16T12:11:42.910576797Z [2026-11-16T12:11:42.910+0000] {override.py:1963} INFO - Added Permission can read on Task Logs to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.911246422Z [2026-11-16T12:11:42.911+0000] {override.py:1963} INFO - Added Permission can read on XComs to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.912677422Z [2026-11-16T12:11:42.912+0000] {override.py:1912} INFO - Created Permission View: can read on Website
+airflow-webserver-1  | 2026-11-16T12:11:42.913274255Z [2026-11-16T12:11:42.913+0000] {override.py:1963} INFO - Added Permission can read on Website to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.913863880Z [2026-11-16T12:11:42.913+0000] {override.py:1963} INFO - Added Permission menu access on Browse to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.914515713Z [2026-11-16T12:11:42.914+0000] {override.py:1963} INFO - Added Permission menu access on DAGs to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.915085130Z [2026-11-16T12:11:42.914+0000] {override.py:1963} INFO - Added Permission menu access on DAG Dependencies to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.915680630Z [2026-11-16T12:11:42.915+0000] {override.py:1963} INFO - Added Permission menu access on DAG Runs to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.916294672Z [2026-11-16T12:11:42.916+0000] {override.py:1963} INFO - Added Permission menu access on Datasets to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.916909588Z [2026-11-16T12:11:42.916+0000] {override.py:1963} INFO - Added Permission menu access on Cluster Activity to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.917514088Z [2026-11-16T12:11:42.917+0000] {override.py:1963} INFO - Added Permission menu access on Documentation to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.918099672Z [2026-11-16T12:11:42.917+0000] {override.py:1963} INFO - Added Permission menu access on Docs to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.918707338Z [2026-11-16T12:11:42.918+0000] {override.py:1963} INFO - Added Permission menu access on Jobs to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.919330588Z [2026-11-16T12:11:42.919+0000] {override.py:1963} INFO - Added Permission menu access on SLA Misses to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.920125338Z [2026-11-16T12:11:42.919+0000] {override.py:1963} INFO - Added Permission menu access on Task Instances to role Viewer
+airflow-webserver-1  | 2026-11-16T12:11:42.921080005Z [2026-11-16T12:11:42.920+0000] {override.py:1508} INFO - Inserted Role: User
+airflow-webserver-1  | 2026-11-16T12:11:42.922086130Z [2026-11-16T12:11:42.921+0000] {override.py:1963} INFO - Added Permission can read on DAGs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.923550297Z [2026-11-16T12:11:42.923+0000] {override.py:1963} INFO - Added Permission can read on DAG Dependencies to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.925003047Z [2026-11-16T12:11:42.924+0000] {override.py:1963} INFO - Added Permission can read on DAG Code to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.925602255Z [2026-11-16T12:11:42.925+0000] {override.py:1963} INFO - Added Permission can read on DAG Runs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.926743047Z [2026-11-16T12:11:42.926+0000] {override.py:1963} INFO - Added Permission can read on Datasets to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.927817380Z [2026-11-16T12:11:42.927+0000] {override.py:1963} INFO - Added Permission can read on Cluster Activity to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.928377505Z [2026-11-16T12:11:42.928+0000] {override.py:1963} INFO - Added Permission can read on Pools to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.929499880Z [2026-11-16T12:11:42.929+0000] {override.py:1963} INFO - Added Permission can read on ImportError to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.930576047Z [2026-11-16T12:11:42.930+0000] {override.py:1963} INFO - Added Permission can read on DAG Warnings to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.931151547Z [2026-11-16T12:11:42.931+0000] {override.py:1963} INFO - Added Permission can read on Jobs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.931749589Z [2026-11-16T12:11:42.931+0000] {override.py:1963} INFO - Added Permission can read on My Password to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.932304214Z [2026-11-16T12:11:42.932+0000] {override.py:1963} INFO - Added Permission can edit on My Password to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.932888839Z [2026-11-16T12:11:42.932+0000] {override.py:1963} INFO - Added Permission can read on My Profile to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.933461089Z [2026-11-16T12:11:42.933+0000] {override.py:1963} INFO - Added Permission can edit on My Profile to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.934076005Z [2026-11-16T12:11:42.933+0000] {override.py:1963} INFO - Added Permission can read on SLA Misses to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.934689922Z [2026-11-16T12:11:42.934+0000] {override.py:1963} INFO - Added Permission can read on Task Instances to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.936020005Z [2026-11-16T12:11:42.935+0000] {override.py:1963} INFO - Added Permission can read on Task Logs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.936798130Z [2026-11-16T12:11:42.936+0000] {override.py:1963} INFO - Added Permission can read on XComs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.938013214Z [2026-11-16T12:11:42.937+0000] {override.py:1963} INFO - Added Permission can read on Website to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.938641339Z [2026-11-16T12:11:42.938+0000] {override.py:1963} INFO - Added Permission menu access on Browse to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.939296589Z [2026-11-16T12:11:42.939+0000] {override.py:1963} INFO - Added Permission menu access on DAGs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.940020297Z [2026-11-16T12:11:42.939+0000] {override.py:1963} INFO - Added Permission menu access on DAG Dependencies to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.940816130Z [2026-11-16T12:11:42.940+0000] {override.py:1963} INFO - Added Permission menu access on DAG Runs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.941448922Z [2026-11-16T12:11:42.941+0000] {override.py:1963} INFO - Added Permission menu access on Datasets to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.942071005Z [2026-11-16T12:11:42.941+0000] {override.py:1963} INFO - Added Permission menu access on Cluster Activity to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.942661797Z [2026-11-16T12:11:42.942+0000] {override.py:1963} INFO - Added Permission menu access on Documentation to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.943231214Z [2026-11-16T12:11:42.943+0000] {override.py:1963} INFO - Added Permission menu access on Docs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.943820380Z [2026-11-16T12:11:42.943+0000] {override.py:1963} INFO - Added Permission menu access on Jobs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.944371172Z [2026-11-16T12:11:42.944+0000] {override.py:1963} INFO - Added Permission menu access on SLA Misses to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.944940630Z [2026-11-16T12:11:42.944+0000] {override.py:1963} INFO - Added Permission menu access on Task Instances to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.945510380Z [2026-11-16T12:11:42.945+0000] {override.py:1963} INFO - Added Permission can edit on DAGs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.946098255Z [2026-11-16T12:11:42.945+0000] {override.py:1963} INFO - Added Permission can delete on DAGs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.946663505Z [2026-11-16T12:11:42.946+0000] {override.py:1963} INFO - Added Permission can create on Task Instances to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.947210922Z [2026-11-16T12:11:42.947+0000] {override.py:1963} INFO - Added Permission can edit on Task Instances to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.947799589Z [2026-11-16T12:11:42.947+0000] {override.py:1963} INFO - Added Permission can delete on Task Instances to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.948351422Z [2026-11-16T12:11:42.948+0000] {override.py:1963} INFO - Added Permission can create on DAG Runs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.948963005Z [2026-11-16T12:11:42.948+0000] {override.py:1963} INFO - Added Permission can edit on DAG Runs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.949554839Z [2026-11-16T12:11:42.949+0000] {override.py:1963} INFO - Added Permission can delete on DAG Runs to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.951254005Z [2026-11-16T12:11:42.951+0000] {override.py:1912} INFO - Created Permission View: can create on Datasets
+airflow-webserver-1  | 2026-11-16T12:11:42.951898922Z [2026-11-16T12:11:42.951+0000] {override.py:1963} INFO - Added Permission can create on Datasets to role User
+airflow-webserver-1  | 2026-11-16T12:11:42.952778839Z [2026-11-16T12:11:42.952+0000] {override.py:1508} INFO - Inserted Role: Op
+airflow-webserver-1  | 2026-11-16T12:11:42.953724672Z [2026-11-16T12:11:42.953+0000] {override.py:1963} INFO - Added Permission can read on DAGs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.954978130Z [2026-11-16T12:11:42.954+0000] {override.py:1963} INFO - Added Permission can read on DAG Dependencies to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.956228339Z [2026-11-16T12:11:42.956+0000] {override.py:1963} INFO - Added Permission can read on DAG Code to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.956938630Z [2026-11-16T12:11:42.956+0000] {override.py:1963} INFO - Added Permission can read on DAG Runs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.958270964Z [2026-11-16T12:11:42.958+0000] {override.py:1963} INFO - Added Permission can read on Datasets to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.959435505Z [2026-11-16T12:11:42.959+0000] {override.py:1963} INFO - Added Permission can read on Cluster Activity to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.960004630Z [2026-11-16T12:11:42.959+0000] {override.py:1963} INFO - Added Permission can read on Pools to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.961113380Z [2026-11-16T12:11:42.960+0000] {override.py:1963} INFO - Added Permission can read on ImportError to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.962217922Z [2026-11-16T12:11:42.962+0000] {override.py:1963} INFO - Added Permission can read on DAG Warnings to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.962814005Z [2026-11-16T12:11:42.962+0000] {override.py:1963} INFO - Added Permission can read on Jobs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.963360297Z [2026-11-16T12:11:42.963+0000] {override.py:1963} INFO - Added Permission can read on My Password to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.963978339Z [2026-11-16T12:11:42.963+0000] {override.py:1963} INFO - Added Permission can edit on My Password to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.964567755Z [2026-11-16T12:11:42.964+0000] {override.py:1963} INFO - Added Permission can read on My Profile to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.965136589Z [2026-11-16T12:11:42.965+0000] {override.py:1963} INFO - Added Permission can edit on My Profile to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.965723172Z [2026-11-16T12:11:42.965+0000] {override.py:1963} INFO - Added Permission can read on SLA Misses to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.966278672Z [2026-11-16T12:11:42.966+0000] {override.py:1963} INFO - Added Permission can read on Task Instances to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.967689589Z [2026-11-16T12:11:42.967+0000] {override.py:1963} INFO - Added Permission can read on Task Logs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.968297422Z [2026-11-16T12:11:42.968+0000] {override.py:1963} INFO - Added Permission can read on XComs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.969817005Z [2026-11-16T12:11:42.969+0000] {override.py:1963} INFO - Added Permission can read on Website to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.970464255Z [2026-11-16T12:11:42.970+0000] {override.py:1963} INFO - Added Permission menu access on Browse to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.971051797Z [2026-11-16T12:11:42.970+0000] {override.py:1963} INFO - Added Permission menu access on DAGs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.971659214Z [2026-11-16T12:11:42.971+0000] {override.py:1963} INFO - Added Permission menu access on DAG Dependencies to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.972429255Z [2026-11-16T12:11:42.972+0000] {override.py:1963} INFO - Added Permission menu access on DAG Runs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.973047130Z [2026-11-16T12:11:42.972+0000] {override.py:1963} INFO - Added Permission menu access on Datasets to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.973687714Z [2026-11-16T12:11:42.973+0000] {override.py:1963} INFO - Added Permission menu access on Cluster Activity to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.974272922Z [2026-11-16T12:11:42.974+0000] {override.py:1963} INFO - Added Permission menu access on Documentation to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.974964922Z [2026-11-16T12:11:42.974+0000] {override.py:1963} INFO - Added Permission menu access on Docs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.975720297Z [2026-11-16T12:11:42.975+0000] {override.py:1963} INFO - Added Permission menu access on Jobs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.976292047Z [2026-11-16T12:11:42.976+0000] {override.py:1963} INFO - Added Permission menu access on SLA Misses to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.976883172Z [2026-11-16T12:11:42.976+0000] {override.py:1963} INFO - Added Permission menu access on Task Instances to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.977456964Z [2026-11-16T12:11:42.977+0000] {override.py:1963} INFO - Added Permission can edit on DAGs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.977998089Z [2026-11-16T12:11:42.977+0000] {override.py:1963} INFO - Added Permission can delete on DAGs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.978578839Z [2026-11-16T12:11:42.978+0000] {override.py:1963} INFO - Added Permission can create on Task Instances to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.979186672Z [2026-11-16T12:11:42.979+0000] {override.py:1963} INFO - Added Permission can edit on Task Instances to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.979807422Z [2026-11-16T12:11:42.979+0000] {override.py:1963} INFO - Added Permission can delete on Task Instances to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.980374672Z [2026-11-16T12:11:42.980+0000] {override.py:1963} INFO - Added Permission can create on DAG Runs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.980963630Z [2026-11-16T12:11:42.980+0000] {override.py:1963} INFO - Added Permission can edit on DAG Runs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.981665255Z [2026-11-16T12:11:42.981+0000] {override.py:1963} INFO - Added Permission can delete on DAG Runs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.983053797Z [2026-11-16T12:11:42.982+0000] {override.py:1963} INFO - Added Permission can create on Datasets to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.983672797Z [2026-11-16T12:11:42.983+0000] {override.py:1963} INFO - Added Permission can read on Configurations to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.984288755Z [2026-11-16T12:11:42.984+0000] {override.py:1963} INFO - Added Permission menu access on Admin to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.984909464Z [2026-11-16T12:11:42.984+0000] {override.py:1963} INFO - Added Permission menu access on Configurations to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.985543380Z [2026-11-16T12:11:42.985+0000] {override.py:1963} INFO - Added Permission menu access on Connections to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.986186839Z [2026-11-16T12:11:42.986+0000] {override.py:1963} INFO - Added Permission menu access on Pools to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.986808047Z [2026-11-16T12:11:42.986+0000] {override.py:1963} INFO - Added Permission menu access on Plugins to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.987399880Z [2026-11-16T12:11:42.987+0000] {override.py:1963} INFO - Added Permission menu access on Variables to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.987985630Z [2026-11-16T12:11:42.987+0000] {override.py:1963} INFO - Added Permission menu access on Providers to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.988561964Z [2026-11-16T12:11:42.988+0000] {override.py:1963} INFO - Added Permission menu access on XComs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.989136964Z [2026-11-16T12:11:42.989+0000] {override.py:1963} INFO - Added Permission can create on Connections to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.989866130Z [2026-11-16T12:11:42.989+0000] {override.py:1963} INFO - Added Permission can read on Connections to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.990592714Z [2026-11-16T12:11:42.990+0000] {override.py:1963} INFO - Added Permission can edit on Connections to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.991164005Z [2026-11-16T12:11:42.991+0000] {override.py:1963} INFO - Added Permission can delete on Connections to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.991771880Z [2026-11-16T12:11:42.991+0000] {override.py:1963} INFO - Added Permission can create on Pools to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.992368589Z [2026-11-16T12:11:42.992+0000] {override.py:1963} INFO - Added Permission can edit on Pools to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.992975297Z [2026-11-16T12:11:42.992+0000] {override.py:1963} INFO - Added Permission can delete on Pools to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.993562422Z [2026-11-16T12:11:42.993+0000] {override.py:1963} INFO - Added Permission can read on Plugins to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.994139630Z [2026-11-16T12:11:42.994+0000] {override.py:1963} INFO - Added Permission can read on Providers to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.994727672Z [2026-11-16T12:11:42.994+0000] {override.py:1963} INFO - Added Permission can create on Variables to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.995303089Z [2026-11-16T12:11:42.995+0000] {override.py:1963} INFO - Added Permission can read on Variables to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.995898589Z [2026-11-16T12:11:42.995+0000] {override.py:1963} INFO - Added Permission can edit on Variables to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.996466005Z [2026-11-16T12:11:42.996+0000] {override.py:1963} INFO - Added Permission can delete on Variables to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.997007797Z [2026-11-16T12:11:42.996+0000] {override.py:1963} INFO - Added Permission can delete on XComs to role Op
+airflow-webserver-1  | 2026-11-16T12:11:42.999206130Z [2026-11-16T12:11:42.999+0000] {override.py:1912} INFO - Created Permission View: can delete on Datasets
+airflow-webserver-1  | 2026-11-16T12:11:42.999846964Z [2026-11-16T12:11:42.999+0000] {override.py:1963} INFO - Added Permission can delete on Datasets to role Op
+airflow-webserver-1  | 2026-11-16T12:11:43.001184339Z [2026-11-16T12:11:43.001+0000] {override.py:1963} INFO - Added Permission can read on DAGs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.002449714Z [2026-11-16T12:11:43.002+0000] {override.py:1963} INFO - Added Permission can read on DAG Dependencies to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.003659214Z [2026-11-16T12:11:43.003+0000] {override.py:1963} INFO - Added Permission can read on DAG Code to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.004964089Z [2026-11-16T12:11:43.004+0000] {override.py:1963} INFO - Added Permission can read on Datasets to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.006616922Z [2026-11-16T12:11:43.006+0000] {override.py:1963} INFO - Added Permission can read on Cluster Activity to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.007964464Z [2026-11-16T12:11:43.007+0000] {override.py:1963} INFO - Added Permission can read on ImportError to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.009119922Z [2026-11-16T12:11:43.009+0000] {override.py:1963} INFO - Added Permission can read on DAG Warnings to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.010264005Z [2026-11-16T12:11:43.010+0000] {override.py:1963} INFO - Added Permission can read on Task Logs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.011366672Z [2026-11-16T12:11:43.011+0000] {override.py:1963} INFO - Added Permission can read on Website to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.012000380Z [2026-11-16T12:11:43.011+0000] {override.py:1963} INFO - Added Permission can edit on DAGs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.012669964Z [2026-11-16T12:11:43.012+0000] {override.py:1963} INFO - Added Permission can delete on DAGs to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.063637755Z [2026-11-16T12:11:43.063+0000] {override.py:1963} INFO - Added Permission can create on Datasets to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.065289797Z [2026-11-16T12:11:43.065+0000] {override.py:1963} INFO - Added Permission can delete on Datasets to role Admin
+airflow-webserver-1  | 2026-11-16T12:11:43.074367339Z [2026-11-16 12:11:43 +0000] [15] [INFO] Starting gunicorn 23.0.0
+airflow-webserver-1  | 2026-11-16T12:11:47.367229591Z [2026-11-16T12:11:47.366+0000] {providers_manager.py:287} INFO - Optional provider feature disabled when importing 'airflow.providers.google.leveldb.hooks.leveldb.LevelDBHook' from 'apache-airflow-providers-google' package
+airflow-webserver-1  | 2026-11-16T12:11:47.612343466Z /home/airflow/.local/lib/python3.12/site-packages/azure/batch/models/_models_py3.py:4839 SyntaxWarning: invalid escape sequence '\s'
+airflow-webserver-1  | 2026-11-16T12:11:48.681260550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:175 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.681455258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:222 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.682526675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:1151 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.682759925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:1248 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.682972091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:1271 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.683228466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:1406 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.683415925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:1439 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.683609508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:1495 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.683915800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:1683 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.684111133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:1750 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.684490466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:2025 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.684736341Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:2110 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.685119341Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:2407 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.685332425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:2468 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.686991050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:3987 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.687213591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:4096 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.687362925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:4127 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.687566300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:4186 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.687718133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:4225 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.687889591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:4275 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.688870966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:5209 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.689254466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:5265 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.689435841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:5302 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.689759425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:5358 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.690972258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:6437 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.691117091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:6497 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.691266175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:6538 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.691480841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:6588 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.692016175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:7023 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.692225175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:7096 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.692501716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:7267 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.692718008Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:7333 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.692889175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:7378 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.693089800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:7440 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.693899133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:8222 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.694085925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:8282 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.694227800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:8322 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.694412091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:8368 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.695589258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:9475 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.695776925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:9531 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.696803091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:10532 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.697003966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:10588 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.697143675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:10625 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.697330675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:10680 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.697818633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:10923 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.698072466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:10979 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.698220425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:11016 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.698428591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:11072 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.698715425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:11231 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.698887050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:11282 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.699114258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:11420 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.699294508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:11477 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.700223216Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:12300 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.700511966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:12383 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.700715425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:12439 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.700968300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:12524 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.701571550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:13019 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.701788341Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:13090 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.701954883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:13139 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.702161050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:13200 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.702908800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:13886 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.703098091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:13941 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.703253133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:13977 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.703482966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:14026 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.703876508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:14318 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.704131758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:14388 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.704293716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:14436 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.704529258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:14492 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.704901633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:14744 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.705114550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:14810 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.705820675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:15415 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.706033550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:15482 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.706216758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:15527 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.706639883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:15578 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.707074425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:15897 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.707272925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:15953 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.708076300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:16617 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.708265841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:16674 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.708447300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:16712 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.708654550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:16780 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.708918716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:16932 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.709112133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:16988 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.709265008Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:17025 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.709518800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:17090 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.709757383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:17228 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.709940383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:17284 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.712666341Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:20234 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.712859091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:20289 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.713535050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:20862 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.713723300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:20921 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.713875425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:20960 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.714071300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:21014 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.715754050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:21316 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.715981550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:21377 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.716161133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:21418 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.716364716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:21478 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.716609841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:21612 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.716801841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:21668 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.717367466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22155 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.717579133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22218 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.717982258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22559 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.718184133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22626 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.718342758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22671 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.718541383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:22722 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.718954258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23061 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.719154466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23128 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.719313591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23173 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.719536925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23224 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.719961758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23511 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.720154550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23567 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.720673258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:23968 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.720869966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:24018 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.722248716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:25343 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.722525425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:25398 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.722686800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:25434 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.722876383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:25485 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.724262383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:26723 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.724492425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:26779 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.724914550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:27121 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.725098758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:27177 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.725494050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:27461 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.725687675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:27517 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.726307050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28053 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.726537800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28109 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.727068716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28536 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.727258383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28592 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.727673800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28932 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.727856341Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:28982 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.729697050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:30727 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.729886133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:30783 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.730476383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:31296 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.730644091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:31344 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.730999508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:31617 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.731182883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:31673 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.731725175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32120 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.731911800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32176 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.732162133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32339 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.732344133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32395 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.732510425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32432 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.732694591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:32487 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.733733466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33502 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.733924633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33558 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.734309550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33869 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.734544425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33928 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.734714508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:33967 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.734931050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34021 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.735720925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34739 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.735925341Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34806 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.736085008Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34852 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.736301175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:34908 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.738420175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:36915 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.738628633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:36971 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.739242133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:37417 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.739411175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:37473 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.739883800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:37845 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.740092133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:37901 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.740520966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38208 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.740710883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38264 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.740861633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38301 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.741035966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38351 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.741497841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38690 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.741705008Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:38758 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.742175925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39141 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.742353050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39192 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.742760716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39419 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.742976883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39487 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.743279175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39683 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.743491883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:39738 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.743861925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:40019 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.744099300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:40084 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.745260841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41138 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.745509133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41196 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.745809758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41359 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.746019591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41415 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.746181341Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41452 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.746412550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41507 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.746953466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41875 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.747170966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:41947 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.752799008Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42441 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.753166175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42497 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.753509341Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42534 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.753865841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42590 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.754160466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42627 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.754581675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:42692 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.755257883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43020 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.755696841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43079 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.756211966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43118 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.756691383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43168 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.757178175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43514 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.757414008Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43573 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.757577175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43612 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.757790716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43666 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.758237175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:43989 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.758412133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:44045 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.758862675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:44386 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.759038508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:44442 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.760178425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:45003 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.760339966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:45058 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.760845716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:45444 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.761027591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:45499 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.761683383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:46042 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.761885966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:46098 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.762607758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:46702 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.762798716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:46758 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.763160175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:47000 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.763601925Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:47050 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.764544050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:47648 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.764747383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:47704 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.765366675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:48113 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.765616425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:48190 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.765788050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:48244 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.766020425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:48321 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.767284133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:49499 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.767449091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:49555 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.767934716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:49932 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.768127758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50002 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.768287508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50052 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.768496675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50107 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.768895841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50379 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.769097675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50449 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.769264800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50499 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.769462716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50554 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.769623091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50590 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.769839050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50660 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.769977175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50710 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.770179841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:50770 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.770574050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51046 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.770805508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51116 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.770979091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51166 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.771201633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51226 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.771574758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51485 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.771772633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51540 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.772142966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51787 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.772349425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51851 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.772529008Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51895 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.772744466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:51958 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.773095550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:52212 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.773305675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:52275 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.773601508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:52463 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.773822800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:52532 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.774437550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53040 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.774657050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53111 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.774982091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53334 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.775207425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53407 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.775927175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:53961 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.776307591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:54059 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.776754008Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:54322 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.777004091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:54398 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.777791800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:55022 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.778007841Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:55078 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.778343216Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:55310 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.778631675Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:55365 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.779604591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:56196 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.779812050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:56248 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.780874258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:56508 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.781081466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:56564 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.781749175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57087 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.781966425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57147 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.782137508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57187 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.782347425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57237 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.782842175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57560 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.783070300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57620 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.783258716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57660 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.783529383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:57710 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.785223133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59106 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.785445383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59162 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.785789466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59316 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.786060883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59396 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.786247883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59452 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.786532633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59535 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.786723383Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59594 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.786971508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59677 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.787158008Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59733 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.787419550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:59818 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.788358175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:60639 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.788603591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:60722 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.788785716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:60778 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.789031633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:60863 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.789481758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61167 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.789727508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61250 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.789986633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61306 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.790329050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61387 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.790834050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61696 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.791061175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61752 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.791425300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61954 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.791644758Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:61992 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.792559591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:62660 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.792755466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:62715 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.794160258Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:63882 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.794416883Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:63946 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.795225050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:64582 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.795524050Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:64674 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.795924966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:64940 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.796164550Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65014 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.796413800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65117 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.796670175Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65199 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.796975508Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65385 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.797185133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65441 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.797707300Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65874 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.797924341Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:65950 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.798091591Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66003 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.798330091Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66087 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.798998800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66686 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.799260966Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66779 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.799517425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66918 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.799712466Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:66964 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.800631633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:67735 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.800846716Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:67791 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.801192133Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:68043 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.801386425Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:68097 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.801910800Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:68532 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:48.802134633Z /home/airflow/.local/lib/python3.12/site-packages/azure/synapse/artifacts/models/_models_py3.py:68588 SyntaxWarning: invalid escape sequence '\d'
+airflow-webserver-1  | 2026-11-16T12:11:49.805981967Z [2026-11-16 12:11:49 +0000] [15] [INFO] Listening at: http://0.0.0.0:8080 (15)
+airflow-webserver-1  | 2026-11-16T12:11:49.806132508Z [2026-11-16 12:11:49 +0000] [15] [INFO] Using worker: sync
+airflow-webserver-1  | 2026-11-16T12:11:49.823033675Z [2026-11-16 12:11:49 +0000] [43] [INFO] Booting worker with pid: 43
+airflow-webserver-1  | 2026-11-16T12:11:49.924803425Z [2026-11-16 12:11:49 +0000] [44] [INFO] Booting worker with pid: 44
+airflow-webserver-1  | 2026-11-16T12:11:49.968070925Z [2026-11-16 12:11:49 +0000] [45] [INFO] Booting worker with pid: 45
+airflow-webserver-1  | 2026-11-16T12:11:50.039404842Z [2026-11-16 12:11:50 +0000] [46] [INFO] Booting worker with pid: 46
+airflow-webserver-1  | 2026-11-16T12:11:51.009222217Z [2026-11-16T12:11:51.008+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:51.024406301Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:51 +0000] "GET /api/v1/dags/online_retail_training/details HTTP/1.1" 200 1370 "-" "python-requests/2.32.3"
+airflow-webserver-1  | 2026-11-16T12:11:51.133573509Z [2026-11-16T12:11:51.133+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:51.137991426Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:51 +0000] "GET /api/v1/importErrors HTTP/1.1" 200 48 "-" "python-requests/2.32.3"
+airflow-webserver-1  | 2026-11-16T12:11:51.197025217Z [2026-11-16T12:11:51.196+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:51.203482384Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:51 +0000] "PATCH /api/v1/dags/online_retail_training HTTP/1.1" 200 986 "-" "python-requests/2.32.3"
+airflow-webserver-1  | 2026-11-16T12:11:51.262708384Z [2026-11-16T12:11:51.262+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:51.267177759Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:51 +0000] "GET /api/v1/dags/online_retail_training/tasks HTTP/1.1" 200 7130 "-" "python-requests/2.32.3"
+airflow-webserver-1  | 2026-11-16T12:11:51.331814843Z [2026-11-16T12:11:51.331+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:51.351149093Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:51 +0000] "POST /api/v1/dags/online_retail_training/dagRuns HTTP/1.1" 200 539 "-" "python-requests/2.32.3"
+airflow-webserver-1  | 2026-11-16T12:11:51.411029676Z [2026-11-16T12:11:51.410+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:51.414020759Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:51 +0000] "GET /api/v1/dags/online_retail_training/dagRuns/hw3_check_661b34501ba840db_a HTTP/1.1" 200 539 "-" "python-requests/2.32.3"
+airflow-webserver-1  | 2026-11-16T12:11:53.499521344Z [2026-11-16T12:11:53.499+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:53.502923094Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:53 +0000] "GET /api/v1/dags/online_retail_training/dagRuns/hw3_check_661b34501ba840db_a HTTP/1.1" 200 600 "-" "python-requests/2.32.3"
+airflow-webserver-1  | 2026-11-16T12:11:55.586477553Z [2026-11-16T12:11:55.585+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:55.591202470Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:55 +0000] "GET /api/v1/dags/online_retail_training/dagRuns/hw3_check_661b34501ba840db_a HTTP/1.1" 200 600 "-" "python-requests/2.32.3"
+airflow-webserver-1  | 2026-11-16T12:11:56.179377511Z 127.0.0.1 - - [16/Nov/2026:12:11:56 +0000] "GET /health HTTP/1.1" 200 283 "-" "curl/7.88.1"
+airflow-webserver-1  | 2026-11-16T12:11:57.712973221Z [2026-11-16T12:11:57.711+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:57.722427762Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:57 +0000] "GET /api/v1/dags/online_retail_training/dagRuns/hw3_check_661b34501ba840db_a HTTP/1.1" 200 629 "-" "python-requests/2.32.3"
+airflow-webserver-1  | 2026-11-16T12:11:57.784033346Z [2026-11-16T12:11:57.783+0000] {override.py:1679} INFO - Updated user Admin Admin
+airflow-webserver-1  | 2026-11-16T12:11:57.799744054Z 172.18.0.9 - hw3 [16/Nov/2026:12:11:57 +0000] "GET /api/v1/dags/online_retail_training/dagRuns/hw3_check_661b34501ba840db_a/taskInstances HTTP/1.1" 200 6447 "-" "python-requests/2.32.3"
+mlflow-1             | 2026-11-16T12:11:29.131765513Z 2026/11/16 12:11:29 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+mlflow-1             | 2026-11-16T12:11:29.147705805Z 2026/11/16 12:11:29 INFO mlflow.store.db.utils: Updating database tables
+mlflow-1             | 2026-11-16T12:11:29.154208096Z INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+mlflow-1             | 2026-11-16T12:11:29.154217763Z INFO  [alembic.runtime.migration] Will assume transactional DDL.
+mlflow-1             | 2026-11-16T12:11:29.168688805Z INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+mlflow-1             | 2026-11-16T12:11:29.171850471Z INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+mlflow-1             | 2026-11-16T12:11:29.175286763Z INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+mlflow-1             | 2026-11-16T12:11:29.178177263Z INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+mlflow-1             | 2026-11-16T12:11:29.180987846Z INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+mlflow-1             | 2026-11-16T12:11:29.181492221Z INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+mlflow-1             | 2026-11-16T12:11:29.187792513Z INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+mlflow-1             | 2026-11-16T12:11:29.188195471Z INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+mlflow-1             | 2026-11-16T12:11:29.188280221Z INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+mlflow-1             | 2026-11-16T12:11:29.193317180Z INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+mlflow-1             | 2026-11-16T12:11:29.193740180Z INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+mlflow-1             | 2026-11-16T12:11:29.196954721Z INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+mlflow-1             | 2026-11-16T12:11:29.197169346Z INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+mlflow-1             | 2026-11-16T12:11:29.199572763Z INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+mlflow-1             | 2026-11-16T12:11:29.203059555Z INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+mlflow-1             | 2026-11-16T12:11:29.203448971Z INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+mlflow-1             | 2026-11-16T12:11:29.204032846Z INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+mlflow-1             | 2026-11-16T12:11:29.205488138Z INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+mlflow-1             | 2026-11-16T12:11:29.205685305Z INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+mlflow-1             | 2026-11-16T12:11:29.209861513Z INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+mlflow-1             | 2026-11-16T12:11:29.210440471Z INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+mlflow-1             | 2026-11-16T12:11:29.211002638Z INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+mlflow-1             | 2026-11-16T12:11:29.211538221Z INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+mlflow-1             | 2026-11-16T12:11:29.214268138Z INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+mlflow-1             | 2026-11-16T12:11:29.222887680Z INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+mlflow-1             | 2026-11-16T12:11:29.223464096Z INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+mlflow-1             | 2026-11-16T12:11:29.223991430Z INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+mlflow-1             | 2026-11-16T12:11:29.232186388Z INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+mlflow-1             | 2026-11-16T12:11:29.233966930Z INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+mlflow-1             | 2026-11-16T12:11:29.234307221Z INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+mlflow-1             | 2026-11-16T12:11:29.234946013Z INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+mlflow-1             | 2026-11-16T12:11:29.249808638Z INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+mlflow-1             | 2026-11-16T12:11:29.249812055Z INFO  [alembic.runtime.migration] Will assume transactional DDL.
+mlflow-1             | 2026-11-16T12:11:29.319581930Z [2026-11-16 12:11:29 +0000] [34] [INFO] Starting gunicorn 23.0.0
+mlflow-1             | 2026-11-16T12:11:29.319659763Z [2026-11-16 12:11:29 +0000] [34] [INFO] Listening at: http://0.0.0.0:5000 (34)
+mlflow-1             | 2026-11-16T12:11:29.319662305Z [2026-11-16 12:11:29 +0000] [34] [INFO] Using worker: sync
+mlflow-1             | 2026-11-16T12:11:29.322010888Z [2026-11-16 12:11:29 +0000] [35] [INFO] Booting worker with pid: 35
+mlflow-1             | 2026-11-16T12:11:29.346234555Z [2026-11-16 12:11:29 +0000] [36] [INFO] Booting worker with pid: 36
+mlflow-1             | 2026-11-16T12:11:29.411372680Z [2026-11-16 12:11:29 +0000] [37] [INFO] Booting worker with pid: 37
+mlflow-1             | 2026-11-16T12:11:29.508525888Z [2026-11-16 12:11:29 +0000] [38] [INFO] Booting worker with pid: 38
+airflow-init-1       | 2026-11-16T12:11:31.566228208Z 
+airflow-init-1       | 2026-11-16T12:11:32.118818708Z /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-init-1       | 2026-11-16T12:11:32.784058875Z DB: postgresql+psycopg2://airflow:***@postgres:5432/airflow
+airflow-init-1       | 2026-11-16T12:11:32.784063500Z Performing upgrade to the metadata database postgresql+psycopg2://airflow:***@postgres:5432/airflow
+airflow-init-1       | 2026-11-16T12:11:32.784064875Z [2026-11-16T12:11:32.783+0000] {migration.py:207} INFO - Context impl PostgresqlImpl.
+airflow-init-1       | 2026-11-16T12:11:32.784155000Z [2026-11-16T12:11:32.784+0000] {migration.py:210} INFO - Will assume transactional DDL.
+airflow-init-1       | 2026-11-16T12:11:32.784870750Z [2026-11-16T12:11:32.784+0000] {migration.py:207} INFO - Context impl PostgresqlImpl.
+airflow-init-1       | 2026-11-16T12:11:32.784943042Z [2026-11-16T12:11:32.784+0000] {migration.py:210} INFO - Will assume transactional DDL.
+airflow-init-1       | 2026-11-16T12:11:32.920651959Z INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+airflow-init-1       | 2026-11-16T12:11:32.920658792Z INFO  [alembic.runtime.migration] Will assume transactional DDL.
+airflow-init-1       | 2026-11-16T12:11:32.981728375Z INFO  [alembic.runtime.migration] Running stamp_revision  -> 5f2621c13b39
+airflow-init-1       | 2026-11-16T12:11:32.993271834Z Database migrating done!
+airflow-init-1       | 2026-11-16T12:11:33.751419251Z /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:765 FutureWarning: The auth_backends setting in [api] has had airflow.api.auth.backend.session added in the running config, which is needed by the UI. Please update your config before Apache Airflow 3.0.
+airflow-init-1       | 2026-11-16T12:11:34.335297293Z /home/airflow/.local/lib/python3.12/site-packages/flask_limiter/extension.py:333 UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+airflow-init-1       | 2026-11-16T12:11:34.340882876Z [2026-11-16T12:11:34.340+0000] {override.py:1508} INFO - Inserted Role: Admin
+airflow-init-1       | 2026-11-16T12:11:34.342148751Z [2026-11-16T12:11:34.341+0000] {override.py:965} WARNING - No user yet created, use flask fab command to do it.
+airflow-init-1       | 2026-11-16T12:11:34.357597626Z [2026-11-16T12:11:34.357+0000] {override.py:1912} INFO - Created Permission View: can edit on Passwords
+airflow-init-1       | 2026-11-16T12:11:34.359190876Z [2026-11-16T12:11:34.359+0000] {override.py:1963} INFO - Added Permission can edit on Passwords to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.360612584Z [2026-11-16T12:11:34.360+0000] {override.py:1912} INFO - Created Permission View: can read on Passwords
+airflow-init-1       | 2026-11-16T12:11:34.361530709Z [2026-11-16T12:11:34.361+0000] {override.py:1963} INFO - Added Permission can read on Passwords to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.364837293Z [2026-11-16T12:11:34.364+0000] {override.py:1912} INFO - Created Permission View: can edit on My Password
+airflow-init-1       | 2026-11-16T12:11:34.365797043Z [2026-11-16T12:11:34.365+0000] {override.py:1963} INFO - Added Permission can edit on My Password to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.367155668Z [2026-11-16T12:11:34.367+0000] {override.py:1912} INFO - Created Permission View: can read on My Password
+airflow-init-1       | 2026-11-16T12:11:34.368193459Z [2026-11-16T12:11:34.368+0000] {override.py:1963} INFO - Added Permission can read on My Password to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.371051501Z [2026-11-16T12:11:34.370+0000] {override.py:1912} INFO - Created Permission View: can edit on My Profile
+airflow-init-1       | 2026-11-16T12:11:34.372043084Z [2026-11-16T12:11:34.371+0000] {override.py:1963} INFO - Added Permission can edit on My Profile to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.373808209Z [2026-11-16T12:11:34.373+0000] {override.py:1912} INFO - Created Permission View: can read on My Profile
+airflow-init-1       | 2026-11-16T12:11:34.374997543Z [2026-11-16T12:11:34.374+0000] {override.py:1963} INFO - Added Permission can read on My Profile to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.385150626Z [2026-11-16T12:11:34.384+0000] {override.py:1912} INFO - Created Permission View: can create on Users
+airflow-init-1       | 2026-11-16T12:11:34.386307334Z [2026-11-16T12:11:34.386+0000] {override.py:1963} INFO - Added Permission can create on Users to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.387732501Z [2026-11-16T12:11:34.387+0000] {override.py:1912} INFO - Created Permission View: can read on Users
+airflow-init-1       | 2026-11-16T12:11:34.388819876Z [2026-11-16T12:11:34.388+0000] {override.py:1963} INFO - Added Permission can read on Users to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.390400834Z [2026-11-16T12:11:34.390+0000] {override.py:1912} INFO - Created Permission View: can edit on Users
+airflow-init-1       | 2026-11-16T12:11:34.391744668Z [2026-11-16T12:11:34.391+0000] {override.py:1963} INFO - Added Permission can edit on Users to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.393139834Z [2026-11-16T12:11:34.392+0000] {override.py:1912} INFO - Created Permission View: can delete on Users
+airflow-init-1       | 2026-11-16T12:11:34.394106293Z [2026-11-16T12:11:34.393+0000] {override.py:1963} INFO - Added Permission can delete on Users to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.396074293Z [2026-11-16T12:11:34.395+0000] {override.py:1912} INFO - Created Permission View: menu access on List Users
+airflow-init-1       | 2026-11-16T12:11:34.397076626Z [2026-11-16T12:11:34.396+0000] {override.py:1963} INFO - Added Permission menu access on List Users to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.399377001Z [2026-11-16T12:11:34.399+0000] {override.py:1912} INFO - Created Permission View: menu access on Security
+airflow-init-1       | 2026-11-16T12:11:34.400574459Z [2026-11-16T12:11:34.400+0000] {override.py:1963} INFO - Added Permission menu access on Security to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.408249251Z [2026-11-16T12:11:34.407+0000] {override.py:1912} INFO - Created Permission View: can create on Roles
+airflow-init-1       | 2026-11-16T12:11:34.409334709Z [2026-11-16T12:11:34.409+0000] {override.py:1963} INFO - Added Permission can create on Roles to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.410617459Z [2026-11-16T12:11:34.410+0000] {override.py:1912} INFO - Created Permission View: can read on Roles
+airflow-init-1       | 2026-11-16T12:11:34.411629043Z [2026-11-16T12:11:34.411+0000] {override.py:1963} INFO - Added Permission can read on Roles to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.413021918Z [2026-11-16T12:11:34.412+0000] {override.py:1912} INFO - Created Permission View: can edit on Roles
+airflow-init-1       | 2026-11-16T12:11:34.414086626Z [2026-11-16T12:11:34.413+0000] {override.py:1963} INFO - Added Permission can edit on Roles to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.415412751Z [2026-11-16T12:11:34.415+0000] {override.py:1912} INFO - Created Permission View: can delete on Roles
+airflow-init-1       | 2026-11-16T12:11:34.416541084Z [2026-11-16T12:11:34.416+0000] {override.py:1963} INFO - Added Permission can delete on Roles to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.419118793Z [2026-11-16T12:11:34.418+0000] {override.py:1912} INFO - Created Permission View: menu access on List Roles
+airflow-init-1       | 2026-11-16T12:11:34.420402793Z [2026-11-16T12:11:34.420+0000] {override.py:1963} INFO - Added Permission menu access on List Roles to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.425676209Z [2026-11-16T12:11:34.425+0000] {override.py:1912} INFO - Created Permission View: can read on User Stats Chart
+airflow-init-1       | 2026-11-16T12:11:34.426928084Z [2026-11-16T12:11:34.426+0000] {override.py:1963} INFO - Added Permission can read on User Stats Chart to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.429547959Z [2026-11-16T12:11:34.429+0000] {override.py:1912} INFO - Created Permission View: menu access on User's Statistics
+airflow-init-1       | 2026-11-16T12:11:34.430686293Z [2026-11-16T12:11:34.430+0000] {override.py:1963} INFO - Added Permission menu access on User's Statistics to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.439599793Z [2026-11-16T12:11:34.439+0000] {override.py:1912} INFO - Created Permission View: can read on Permissions
+airflow-init-1       | 2026-11-16T12:11:34.440919543Z [2026-11-16T12:11:34.440+0000] {override.py:1963} INFO - Added Permission can read on Permissions to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.443473126Z [2026-11-16T12:11:34.443+0000] {override.py:1912} INFO - Created Permission View: menu access on Actions
+airflow-init-1       | 2026-11-16T12:11:34.444626709Z [2026-11-16T12:11:34.444+0000] {override.py:1963} INFO - Added Permission menu access on Actions to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.452683626Z [2026-11-16T12:11:34.452+0000] {override.py:1912} INFO - Created Permission View: can read on View Menus
+airflow-init-1       | 2026-11-16T12:11:34.453839543Z [2026-11-16T12:11:34.453+0000] {override.py:1963} INFO - Added Permission can read on View Menus to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.456153293Z [2026-11-16T12:11:34.455+0000] {override.py:1912} INFO - Created Permission View: menu access on Resources
+airflow-init-1       | 2026-11-16T12:11:34.457365584Z [2026-11-16T12:11:34.457+0000] {override.py:1963} INFO - Added Permission menu access on Resources to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.466038959Z [2026-11-16T12:11:34.465+0000] {override.py:1912} INFO - Created Permission View: can read on Permission Views
+airflow-init-1       | 2026-11-16T12:11:34.467246084Z [2026-11-16T12:11:34.467+0000] {override.py:1963} INFO - Added Permission can read on Permission Views to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.470049084Z [2026-11-16T12:11:34.469+0000] {override.py:1912} INFO - Created Permission View: menu access on Permission Pairs
+airflow-init-1       | 2026-11-16T12:11:34.471220918Z [2026-11-16T12:11:34.471+0000] {override.py:1963} INFO - Added Permission menu access on Permission Pairs to role Admin
+airflow-init-1       | 2026-11-16T12:11:34.952917876Z [2026-11-16T12:11:34.952+0000] {override.py:1597} INFO - Added user hw3
+airflow-init-1       | 2026-11-16T12:11:34.953165585Z User "hw3" created with role "Admin"
+spark-worker-1       | 2026-11-16T12:11:28.486994888Z /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+spark-worker-1       | 2026-11-16T12:11:29.019807638Z Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+spark-worker-1       | 2026-11-16T12:11:29.023572638Z 26/11/16 12:11:29 INFO Worker: Started daemon with process name: 1@48f7db34c3c1
+spark-worker-1       | 2026-11-16T12:11:29.026398763Z 26/11/16 12:11:29 INFO SignalUtils: Registering signal handler for TERM
+spark-worker-1       | 2026-11-16T12:11:29.026738930Z 26/11/16 12:11:29 INFO SignalUtils: Registering signal handler for HUP
+spark-worker-1       | 2026-11-16T12:11:29.026777763Z 26/11/16 12:11:29 INFO SignalUtils: Registering signal handler for INT
+spark-worker-1       | 2026-11-16T12:11:29.146071971Z 26/11/16 12:11:29 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+spark-worker-1       | 2026-11-16T12:11:29.174402013Z 26/11/16 12:11:29 INFO SecurityManager: Changing view acls to: root
+spark-worker-1       | 2026-11-16T12:11:29.174561263Z 26/11/16 12:11:29 INFO SecurityManager: Changing modify acls to: root
+spark-worker-1       | 2026-11-16T12:11:29.174726888Z 26/11/16 12:11:29 INFO SecurityManager: Changing view acls groups to: 
+spark-worker-1       | 2026-11-16T12:11:29.174920680Z 26/11/16 12:11:29 INFO SecurityManager: Changing modify acls groups to: 
+spark-worker-1       | 2026-11-16T12:11:29.175189680Z 26/11/16 12:11:29 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-worker-1       | 2026-11-16T12:11:29.284529805Z 26/11/16 12:11:29 INFO Utils: Successfully started service 'sparkWorker' on port 42507.
+spark-worker-1       | 2026-11-16T12:11:29.285223055Z 26/11/16 12:11:29 INFO Worker: Worker decommissioning not enabled.
+spark-worker-1       | 2026-11-16T12:11:29.369921180Z 26/11/16 12:11:29 INFO Worker: Starting Spark worker 172.18.0.7:42507 with 14 cores, 6.7 GiB RAM
+spark-worker-1       | 2026-11-16T12:11:29.372006846Z 26/11/16 12:11:29 INFO Worker: Running Spark version 3.5.4
+spark-worker-1       | 2026-11-16T12:11:29.372192971Z 26/11/16 12:11:29 INFO Worker: Spark home: /usr/local/lib/python3.12/site-packages/pyspark
+spark-worker-1       | 2026-11-16T12:11:29.379071513Z 26/11/16 12:11:29 INFO ResourceUtils: ==============================================================
+spark-worker-1       | 2026-11-16T12:11:29.379151305Z 26/11/16 12:11:29 INFO ResourceUtils: No custom resources configured for spark.worker.
+spark-worker-1       | 2026-11-16T12:11:29.379261596Z 26/11/16 12:11:29 INFO ResourceUtils: ==============================================================
+spark-worker-1       | 2026-11-16T12:11:29.404580763Z 26/11/16 12:11:29 INFO JettyUtils: Start Jetty 0.0.0.0:8081 for WorkerUI
+spark-worker-1       | 2026-11-16T12:11:29.430791471Z 26/11/16 12:11:29 INFO Utils: Successfully started service 'WorkerUI' on port 8081.
+spark-worker-1       | 2026-11-16T12:11:29.446360888Z 26/11/16 12:11:29 INFO WorkerWebUI: Bound WorkerWebUI to 0.0.0.0, and started at http://48f7db34c3c1:8081
+spark-worker-1       | 2026-11-16T12:11:29.447766096Z 26/11/16 12:11:29 INFO Worker: Connecting to master spark-master:7077...
+spark-worker-1       | 2026-11-16T12:11:29.474018221Z 26/11/16 12:11:29 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 14 ms (0 ms spent in bootstraps)
+spark-worker-1       | 2026-11-16T12:11:29.529514430Z 26/11/16 12:11:29 INFO Worker: Successfully registered with master spark://spark-master:7077
+postgres-1           | 2026-11-16T12:11:17.146103757Z The files belonging to this database system will be owned by user "postgres".
+postgres-1           | 2026-11-16T12:11:17.146139799Z This user must also own the server process.
+postgres-1           | 2026-11-16T12:11:17.146141549Z 
+postgres-1           | 2026-11-16T12:11:17.146212757Z The database cluster will be initialized with locale "en_US.utf8".
+postgres-1           | 2026-11-16T12:11:17.146221549Z The default database encoding has accordingly been set to "UTF8".
+postgres-1           | 2026-11-16T12:11:17.146222382Z The default text search configuration will be set to "english".
+postgres-1           | 2026-11-16T12:11:17.146224549Z 
+postgres-1           | 2026-11-16T12:11:17.146225132Z Data page checksums are disabled.
+postgres-1           | 2026-11-16T12:11:17.146225966Z 
+postgres-1           | 2026-11-16T12:11:17.146229882Z fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1           | 2026-11-16T12:11:17.150227674Z creating subdirectories ... ok
+postgres-1           | 2026-11-16T12:11:17.150232882Z selecting dynamic shared memory implementation ... posix
+postgres-1           | 2026-11-16T12:11:17.159942299Z selecting default max_connections ... 100
+postgres-1           | 2026-11-16T12:11:17.171142132Z selecting default shared_buffers ... 128MB
+postgres-1           | 2026-11-16T12:11:17.176968382Z selecting default time zone ... Etc/UTC
+postgres-1           | 2026-11-16T12:11:17.177199299Z creating configuration files ... ok
+postgres-1           | 2026-11-16T12:11:17.269857966Z running bootstrap script ... ok
+postgres-1           | 2026-11-16T12:11:17.458163299Z performing post-bootstrap initialization ... ok
+postgres-1           | 2026-11-16T12:11:17.515877049Z initdb: warning: enabling "trust" authentication for local connections
+postgres-1           | 2026-11-16T12:11:17.515897216Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1           | 2026-11-16T12:11:17.515881632Z syncing data to disk ... ok
+postgres-1           | 2026-11-16T12:11:17.515900841Z 
+postgres-1           | 2026-11-16T12:11:17.515901382Z 
+postgres-1           | 2026-11-16T12:11:17.515901966Z Success. You can now start the database server using:
+postgres-1           | 2026-11-16T12:11:17.515902799Z 
+postgres-1           | 2026-11-16T12:11:17.515903299Z     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1           | 2026-11-16T12:11:17.515903757Z 
+postgres-1           | 2026-11-16T12:11:17.540199007Z waiting for server to start....2026-11-16 12:11:17.540 UTC [49] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+postgres-1           | 2026-11-16T12:11:17.540971549Z 2026-11-16 12:11:17.540 UTC [49] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1           | 2026-11-16T12:11:17.544379299Z 2026-11-16 12:11:17.544 UTC [52] LOG:  database system was shut down at 2026-11-16 12:11:17 UTC
+postgres-1           | 2026-11-16T12:11:17.550042424Z 2026-11-16 12:11:17.549 UTC [49] LOG:  database system is ready to accept connections
+postgres-1           | 2026-11-16T12:11:17.630063549Z  done
+postgres-1           | 2026-11-16T12:11:17.630073049Z server started
+postgres-1           | 2026-11-16T12:11:17.697591966Z CREATE DATABASE
+postgres-1           | 2026-11-16T12:11:17.698061257Z 
+postgres-1           | 2026-11-16T12:11:17.698112132Z 
+postgres-1           | 2026-11-16T12:11:17.698118007Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1           | 2026-11-16T12:11:17.698119549Z 
+postgres-1           | 2026-11-16T12:11:17.699258716Z waiting for server to shut down....2026-11-16 12:11:17.699 UTC [49] LOG:  received fast shutdown request
+postgres-1           | 2026-11-16T12:11:17.699964924Z 2026-11-16 12:11:17.699 UTC [49] LOG:  aborting any active transactions
+postgres-1           | 2026-11-16T12:11:17.701152174Z 2026-11-16 12:11:17.701 UTC [49] LOG:  background worker "logical replication launcher" (PID 55) exited with exit code 1
+postgres-1           | 2026-11-16T12:11:17.701225507Z 2026-11-16 12:11:17.701 UTC [50] LOG:  shutting down
+postgres-1           | 2026-11-16T12:11:17.701898507Z 2026-11-16 12:11:17.701 UTC [50] LOG:  checkpoint starting: shutdown immediate
+postgres-1           | 2026-11-16T12:11:17.726624424Z 2026-11-16 12:11:17.726 UTC [50] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.014 s, total=0.026 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4255 kB, estimate=4255 kB; lsn=0/1912070, redo lsn=0/1912070
+postgres-1           | 2026-11-16T12:11:17.730175549Z 2026-11-16 12:11:17.730 UTC [49] LOG:  database system is shut down
+postgres-1           | 2026-11-16T12:11:17.799342966Z  done
+postgres-1           | 2026-11-16T12:11:17.799374716Z server stopped
+postgres-1           | 2026-11-16T12:11:17.800088424Z 
+postgres-1           | 2026-11-16T12:11:17.800092382Z PostgreSQL init process complete; ready for start up.
+postgres-1           | 2026-11-16T12:11:17.800093091Z 
+postgres-1           | 2026-11-16T12:11:17.818187466Z 2026-11-16 12:11:17.818 UTC [1] LOG:  starting PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+postgres-1           | 2026-11-16T12:11:17.818292383Z 2026-11-16 12:11:17.818 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1           | 2026-11-16T12:11:17.818295133Z 2026-11-16 12:11:17.818 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1           | 2026-11-16T12:11:17.819701299Z 2026-11-16 12:11:17.819 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1           | 2026-11-16T12:11:17.822531091Z 2026-11-16 12:11:17.822 UTC [65] LOG:  database system was shut down at 2026-11-16 12:11:17 UTC
+postgres-1           | 2026-11-16T12:11:17.825883633Z 2026-11-16 12:11:17.825 UTC [1] LOG:  database system is ready to accept connections
+postgres-1           | 2026-11-16T12:11:31.371299833Z 2026-11-16 12:11:31.371 UTC [80] ERROR:  relation "log" does not exist at character 13
+postgres-1           | 2026-11-16T12:11:31.371318916Z 2026-11-16 12:11:31.371 UTC [80] STATEMENT:  INSERT INTO log (dttm, event, owner, extra) VALUES ('2026-11-16T12:11:31.362850+00:00'::timestamptz, 'cli_check', 'airflow', '{"host_name": "4264f9309725", "full_command": "[''/home/airflow/.local/bin/airflow'', ''db'', ''check'']"}') RETURNING log.id
+postgres-1           | 2026-11-16T12:11:32.507189250Z 2026-11-16 12:11:32.507 UTC [81] ERROR:  relation "log" does not exist at character 13
+postgres-1           | 2026-11-16T12:11:32.507207459Z 2026-11-16 12:11:32.507 UTC [81] STATEMENT:  INSERT INTO log (dttm, event, owner, extra) VALUES ('2026-11-16T12:11:32.501642+00:00'::timestamptz, 'cli_migratedb', 'airflow', '{"host_name": "4264f9309725", "full_command": "[''/home/airflow/.local/bin/airflow'', ''db'', ''migrate'']"}') RETURNING log.id
+postgres-1           | 2026-11-16T12:11:32.773699042Z 2026-11-16 12:11:32.773 UTC [81] ERROR:  relation "connection" does not exist at character 33
+postgres-1           | 2026-11-16T12:11:32.773715459Z 2026-11-16 12:11:32.773 UTC [81] STATEMENT:  SELECT connection.conn_id 
+postgres-1           | 2026-11-16T12:11:32.773716875Z 	FROM connection GROUP BY connection.conn_id 
+postgres-1           | 2026-11-16T12:11:32.773717834Z 	HAVING count(*) > 1
+postgres-1           | 2026-11-16T12:11:32.774400500Z 2026-11-16 12:11:32.774 UTC [81] ERROR:  relation "connection" does not exist at character 33
+postgres-1           | 2026-11-16T12:11:32.774405917Z 2026-11-16 12:11:32.774 UTC [81] STATEMENT:  SELECT connection.conn_id 
+postgres-1           | 2026-11-16T12:11:32.774406542Z 	FROM connection 
+postgres-1           | 2026-11-16T12:11:32.774407209Z 	WHERE connection.conn_type IS NULL
+postgres-1           | 2026-11-16T12:11:32.782481042Z 2026-11-16 12:11:32.782 UTC [81] ERROR:  relation "ab_user" does not exist at character 31
+postgres-1           | 2026-11-16T12:11:32.782484209Z 2026-11-16 12:11:32.782 UTC [81] STATEMENT:  SELECT ab_user.username 
+postgres-1           | 2026-11-16T12:11:32.782485042Z 	FROM ab_user GROUP BY ab_user.username 
+postgres-1           | 2026-11-16T12:11:32.782485709Z 	HAVING count(*) > 1
+postgres-1           | 2026-11-16T12:11:32.783070417Z 2026-11-16 12:11:32.783 UTC [81] ERROR:  relation "ab_register_user" does not exist at character 40
+postgres-1           | 2026-11-16T12:11:32.783071959Z 2026-11-16 12:11:32.783 UTC [81] STATEMENT:  SELECT ab_register_user.username 
+postgres-1           | 2026-11-16T12:11:32.783072667Z 	FROM ab_register_user GROUP BY ab_register_user.username 
+postgres-1           | 2026-11-16T12:11:32.783073417Z 	HAVING count(*) > 1
+seaweedfs-1          | 2026-11-16T12:11:17.291009591Z I1116 12:11:17.290843 master.go:400 current: 172.18.0.3:9333 peers:
+seaweedfs-1          | 2026-11-16T12:11:17.291035299Z I1116 12:11:17.290943 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+seaweedfs-1          | 2026-11-16T12:11:17.291120174Z I1116 12:11:17.291068 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+seaweedfs-1          | 2026-11-16T12:11:17.291313507Z I1116 12:11:17.291258 master.go:400 current: 172.18.0.3:9333 peers:
+seaweedfs-1          | 2026-11-16T12:11:17.291762257Z I1116 12:11:17.291710 master_server.go:161 Volume Size Limit is 1024 MB
+seaweedfs-1          | 2026-11-16T12:11:17.291907216Z I1116 12:11:17.291856 volume_grpc_client_to_master.go:98 checkWithMaster 172.18.0.3:9333: get master 172.18.0.3:9333 configuration: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-master-grpc-19333.sock: connect: no such file or directory"
+seaweedfs-1          | 2026-11-16T12:11:17.292102341Z I1116 12:11:17.292047 collector.go:84 Reporting anonymous cluster statistics to https://telemetry.seaweedfs.com/api/collect every 24h0m0s once 10 GiB are stored, use -telemetry=false to opt out
+seaweedfs-1          | 2026-11-16T12:11:17.292356174Z I1116 12:11:17.292311 master.go:209 Start Seaweed Master 30GB 4.48 530be3e37 at 172.18.0.3:9333
+seaweedfs-1          | 2026-11-16T12:11:17.296178591Z I1116 12:11:17.296124 raft_server.go:145 Starting RaftServer with 172.18.0.3:9333
+seaweedfs-1          | 2026-11-16T12:11:17.297850466Z I1116 12:11:17.297797 raft_server.go:231 current cluster leader: 
+seaweedfs-1          | 2026-11-16T12:11:17.297853216Z I1116 12:11:17.297809 master_server.go:291 [172.18.0.3:9333.19333]  - is the leader.
+seaweedfs-1          | 2026-11-16T12:11:17.298055966Z I1116 12:11:17.297995 master.go:279 Start Seaweed Master 30GB 4.48 530be3e37 grpc server at 172.18.0.3:19333
+seaweedfs-1          | 2026-11-16T12:11:17.298113632Z I1116 12:11:17.298058 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-master-grpc-19333.sock
+seaweedfs-1          | 2026-11-16T12:11:17.298118841Z I1116 12:11:17.298086 master.go:300 bootstrap check in 1.80775739s (peer index 0 of 1)
+seaweedfs-1          | 2026-11-16T12:11:17.298731341Z I1116 12:11:17.298688 masterclient.go:271 .master masterClient failed to receive from 172.18.0.3:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1          | 2026-11-16T12:11:18.291472383Z I1116 12:11:18.291357 filer.go:370 Initialized credential manager: filer_etc
+seaweedfs-1          | 2026-11-16T12:11:18.292321549Z W1116 12:11:18.292255 filer_server.go:227 skipping default store dir in /data/filerldb2
+seaweedfs-1          | 2026-11-16T12:11:18.292393174Z I1116 12:11:18.292347 filer_server.go:233 max_file_name_length 255
+seaweedfs-1          | 2026-11-16T12:11:18.297016383Z I1116 12:11:18.296931 leveldb2_store.go:43 filer store leveldb2 dir: /data/filerldb2
+seaweedfs-1          | 2026-11-16T12:11:18.297023258Z I1116 12:11:18.296949 file_util.go:29 Folder /data/filerldb2 Permission: -rwxr-xr-x
+seaweedfs-1          | 2026-11-16T12:11:18.297339216Z I1116 12:11:18.297277 masterclient.go:271 .filer masterClient failed to receive from 172.18.0.3:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1          | 2026-11-16T12:11:18.299644924Z I1116 12:11:18.299524 masterclient.go:617 .master masterClient reconnection attempt #1
+seaweedfs-1          | 2026-11-16T12:11:18.299887966Z I1116 12:11:18.299816 masterclient.go:271 .master masterClient failed to receive from 172.18.0.3:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1          | 2026-11-16T12:11:18.313724174Z I1116 12:11:18.313650 filer.go:224 create filer.store.id to -503297055
+seaweedfs-1          | 2026-11-16T12:11:18.313730008Z I1116 12:11:18.313663 configuration.go:29 configured filer store to leveldb2
+seaweedfs-1          | 2026-11-16T12:11:18.313781091Z I1116 12:11:18.313738 filer_server_tus_session.go:637 TUS session cleanup started with interval 1h0m0s
+seaweedfs-1          | 2026-11-16T12:11:19.087266758Z I1116 12:11:19.087162 volume_grpc_client_to_master.go:107 Volume server start with seed master nodes: [172.18.0.3:9333]
+seaweedfs-1          | 2026-11-16T12:11:19.087370716Z I1116 12:11:19.087308 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-volume-grpc-18080.sock
+seaweedfs-1          | 2026-11-16T12:11:19.087373300Z I1116 12:11:19.087325 volume.go:626 Start Seaweed volume server 30GB 4.48 530be3e37 at 172.18.0.3:8080
+seaweedfs-1          | 2026-11-16T12:11:19.087714466Z I1116 12:11:19.087593 volume_grpc_client_to_master.go:181 Heartbeat to: 172.18.0.3:9333
+seaweedfs-1          | 2026-11-16T12:11:19.088091466Z I1116 12:11:19.088036 volume_grpc_client_to_master.go:127 heartbeat to 172.18.0.3:9333 error: rpc error: code = Unknown desc = raft.Server: Not current leader
+seaweedfs-1          | 2026-11-16T12:11:19.106512883Z I1116 12:11:19.106407 masterclient.go:650 No existing leader found!
+seaweedfs-1          | 2026-11-16T12:11:19.106527883Z I1116 12:11:19.106421 raft_server.go:311 Initializing new cluster
+seaweedfs-1          | 2026-11-16T12:11:19.106528800Z I1116 12:11:19.106450 master_server.go:256 leader change event:  => 172.18.0.3:9333.19333
+seaweedfs-1          | 2026-11-16T12:11:19.106529800Z I1116 12:11:19.106460 master_server.go:259 [172.18.0.3:9333.19333] 172.18.0.3:9333.19333 becomes leader.
+seaweedfs-1          | 2026-11-16T12:11:19.107636050Z I1116 12:11:19.107559 cluster_commands.go:40 TopologyId generated and applied on leader: 7c4a40d7-35bc-4ff9-a95c-2d0cf50df2b6
+seaweedfs-1          | 2026-11-16T12:11:19.107641591Z I1116 12:11:19.107578 raft_common.go:60 TopologyId generated: 7c4a40d7-35bc-4ff9-a95c-2d0cf50df2b6
+seaweedfs-1          | 2026-11-16T12:11:19.108722841Z I1116 12:11:19.108651 master_server.go:359 snapshot taken to persist TopologyId 7c4a40d7-35bc-4ff9-a95c-2d0cf50df2b6
+seaweedfs-1          | 2026-11-16T12:11:19.298797217Z I1116 12:11:19.298462 masterclient.go:617 .filer masterClient reconnection attempt #1
+seaweedfs-1          | 2026-11-16T12:11:19.299717675Z I1116 12:11:19.299596 master_grpc_server.go:598 + client .filer@172.18.0.3:8888.18888
+seaweedfs-1          | 2026-11-16T12:11:19.300071092Z I1116 12:11:19.299942 masterclient.go:617 .master masterClient reconnection attempt #2
+seaweedfs-1          | 2026-11-16T12:11:19.300171050Z I1116 12:11:19.299947 masterclient.go:397 updateVidMap ignore short heartbeat: volume_location:{leader:"172.18.0.3:9333.19333"}
+seaweedfs-1          | 2026-11-16T12:11:19.300694258Z I1116 12:11:19.300466 master_grpc_server.go:598 + client .master@172.18.0.3:9333.19333
+seaweedfs-1          | 2026-11-16T12:11:19.300943092Z I1116 12:11:19.300801 masterclient.go:397 updateVidMap ignore short heartbeat: volume_location:{leader:"172.18.0.3:9333.19333"}
+seaweedfs-1          | 2026-11-16T12:11:19.300949550Z I1116 12:11:19.300848 masterclient.go:331 + master@172.18.0.3:9333 noticed .filer 172.18.0.3:8888.18888
+seaweedfs-1          | 2026-11-16T12:11:19.300951425Z I1116 12:11:19.300861 masterclient.go:331 + master@172.18.0.3:9333 noticed .master 172.18.0.3:9333.19333
+seaweedfs-1          | 2026-11-16T12:11:19.346853467Z I1116 12:11:19.346549 master_client.go:24 the cluster has 1 filer
+seaweedfs-1          | 2026-11-16T12:11:19.346913508Z I1116 12:11:19.346613 filer_server.go:304 172.18.0.3:8888 bootstrap from peers [node_type:"filer" address:"172.18.0.3:8888.18888" is_add:true created_at_ns:1794831079299620800]
+seaweedfs-1          | 2026-11-16T12:11:19.346927967Z I1116 12:11:19.346790 filer.go:159 172.18.0.3:8888 aggregate from peers [172.18.0.3:8888]
+seaweedfs-1          | 2026-11-16T12:11:19.349804175Z I1116 12:11:19.349078 meta_aggregator.go:335 loopSubscribeToOneFiler read 172.18.0.3:8888 start from 2026-11-16 12:10:19.346594092 +0000 UTC 1794831019346594092
+seaweedfs-1          | 2026-11-16T12:11:19.349821217Z I1116 12:11:19.349538 filer.go:448 Start Seaweed Filer 30GB 4.48 530be3e37 at 172.18.0.3:8888
+seaweedfs-1          | 2026-11-16T12:11:19.350038717Z I1116 12:11:19.349839 meta_aggregator.go:351 subscribing remote 172.18.0.3:8888 meta change: connecting to peer filer 172.18.0.3:8888: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /tmp/seaweedfs-filer-grpc-18888.sock: connect: no such file or directory"
+seaweedfs-1          | 2026-11-16T12:11:19.350397550Z I1116 12:11:19.350221 filer.go:477 Registered IAM gRPC service on filer (unauthenticated; set jwt.filer_signing.key in security.toml to require admin Bearer token)
+seaweedfs-1          | 2026-11-16T12:11:19.350544425Z I1116 12:11:19.350349 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-filer-grpc-18888.sock
+seaweedfs-1          | 2026-11-16T12:11:20.298372425Z I1116 12:11:20.298172 s3.go:312 S3 read filer buckets dir: /buckets
+seaweedfs-1          | 2026-11-16T12:11:20.298397800Z I1116 12:11:20.298194 s3.go:313 S3 read filer maxMB: 4
+seaweedfs-1          | 2026-11-16T12:11:20.298400550Z I1116 12:11:20.298198 s3.go:315 S3 read master addresses for discovery: [172.18.0.3:9333]
+seaweedfs-1          | 2026-11-16T12:11:20.298402800Z I1116 12:11:20.298207 s3.go:323 connected to filers [172.18.0.3:8888]
+seaweedfs-1          | 2026-11-16T12:11:20.298404217Z I1116 12:11:20.298226 s3.go:344 Starting S3 API Server with standard IAM
+seaweedfs-1          | 2026-11-16T12:11:20.299952259Z I1116 12:11:20.299789 lock_ring_manager.go:159 LockRing: broadcasting ring update for group "" version 1794831080299753842: [172.18.0.3:8888.18888]
+seaweedfs-1          | 2026-11-16T12:11:20.303310134Z I1116 12:11:20.303205 masterclient.go:346 LockRing: filer@172.18.0.3:8888 received ring update v1794831080299753842: [172.18.0.3:8888.18888]
+seaweedfs-1          | 2026-11-16T12:11:20.303328550Z I1116 12:11:20.303222 filer.go:181 LockRing: applying master ring update v1794831080299753842: [172.18.0.3:8888]
+seaweedfs-1          | 2026-11-16T12:11:20.303997509Z I1116 12:11:20.303909 filer_client.go:177 FilerClient: started filer discovery for group '' (refresh interval: 5m0s)
+seaweedfs-1          | 2026-11-16T12:11:20.304328509Z I1116 12:11:20.304252 master_grpc_server.go:598 + client .s3@172.18.0.3:18333
+seaweedfs-1          | 2026-11-16T12:11:20.304334842Z W1116 12:11:20.304284 s3_sse_s3.go:861 SSE-S3 KeyManager: neither s3.sse.kek.passphrase nor WEED_S3_SSE_KEK_PASSPHRASE is set; the KEK will be stored on the filer in plaintext. Set one to enable encrypted-at-rest KEK storage.
+seaweedfs-1          | 2026-11-16T12:11:20.304452509Z I1116 12:11:20.304368 masterclient.go:331 + master@172.18.0.3:9333 noticed .s3 172.18.0.3:18333
+seaweedfs-1          | 2026-11-16T12:11:20.304558467Z I1116 12:11:20.304397 masterclient.go:331 + filer@172.18.0.3:8888 noticed .s3 172.18.0.3:18333
+seaweedfs-1          | 2026-11-16T12:11:20.304566092Z I1116 12:11:20.304402 masterclient.go:397 updateVidMap ignore short heartbeat: volume_location:{leader:"172.18.0.3:9333.19333"}
+seaweedfs-1          | 2026-11-16T12:11:20.304567717Z I1116 12:11:20.304420 masterclient.go:346 LockRing: s3@172.18.0.3:18333 received ring update v1794831080299753842: [172.18.0.3:8888.18888]
+seaweedfs-1          | 2026-11-16T12:11:20.304569259Z I1116 12:11:20.304438 s3_sse_s3.go:566 SSE-S3 KeyManager: No KEK configured. SSE-S3 encryption is disabled. Set s3.sse.kek or s3.sse.key in security.toml to enable it.
+seaweedfs-1          | 2026-11-16T12:11:20.304801634Z E1116 12:11:20.304737 s3api_server.go:403 Failed to load IAM configuration: no signing key found for STS service; please provide 'signingKey' in IAM config, configure 'jwt.filer_signing.key' in security.toml, or ensure SSE-S3 is initialized
+seaweedfs-1          | 2026-11-16T12:11:20.307410384Z I1116 12:11:20.307301 master_client.go:24 the cluster has 1 filer
+seaweedfs-1          | 2026-11-16T12:11:20.307424592Z I1116 12:11:20.307317 filer_client.go:430 FilerClient: removed 1 filer(s) no longer in group '': [172.18.0.3:8888]
+seaweedfs-1          | 2026-11-16T12:11:20.307425800Z I1116 12:11:20.307320 filer_client.go:433 FilerClient: discovered 1 new filer(s) in group '': [172.18.0.3:8888]
+seaweedfs-1          | 2026-11-16T12:11:20.311439925Z I1116 12:11:20.311340 s3api_bucket_owner_index.go:277 bucket owner index ready
+seaweedfs-1          | 2026-11-16T12:11:20.313111259Z I1116 12:11:20.312943 s3.go:636 Start Lance Namespace Server at http://172.18.0.3:9101
+seaweedfs-1          | 2026-11-16T12:11:20.313118425Z I1116 12:11:20.312991 s3.go:591 Start Iceberg REST Catalog Server at http://172.18.0.3:8181
+seaweedfs-1          | 2026-11-16T12:11:20.313560050Z I1116 12:11:20.313428 grpc_client_server.go:160 gRPC also listening on Unix socket /tmp/seaweedfs-s3-grpc-18333.sock
+seaweedfs-1          | 2026-11-16T12:11:20.313569092Z I1116 12:11:20.313455 s3.go:538 Start Seaweed S3 API Server 30GB 4.48 530be3e37 at http port 8333
+seaweedfs-1          | 2026-11-16T12:11:20.313715759Z I1116 12:11:20.313648 filer_grpc_server_sub_meta.go:1534 + local listener s3@@ clientId -141407572 clientEpoch 2
+seaweedfs-1          | 2026-11-16T12:11:20.313719092Z I1116 12:11:20.313672 filer_grpc_server_sub_meta.go:973  + s3@@ local subscribe /etc/ from {Time:2026-11-16 12:11:20.298253509 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:-141407572
+seaweedfs-1          | 2026-11-16T12:11:21.086089759Z I1116 12:11:21.085659 meta_aggregator.go:335 loopSubscribeToOneFiler read 172.18.0.3:8888 start from 2026-11-16 12:10:19.346594092 +0000 UTC 1794831019346594092
+seaweedfs-1          | 2026-11-16T12:11:21.086550342Z I1116 12:11:21.086322 meta_aggregator.go:462 subscribing remote 172.18.0.3:8888 meta change: 2026-11-16 12:10:19.346594092 +0000 UTC, clientId:1085337077
+seaweedfs-1          | 2026-11-16T12:11:21.087697384Z I1116 12:11:21.087341 filer_grpc_server_sub_meta.go:1534 + local listener filer:172.18.0.3:8888.18888@@ clientId -1085337077 clientEpoch 1
+seaweedfs-1          | 2026-11-16T12:11:21.087737426Z I1116 12:11:21.087366 filer_grpc_server_sub_meta.go:973  + filer:172.18.0.3:8888.18888@@ local subscribe / from {Time:2026-11-16 12:10:19.346594092 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:-1085337077
+seaweedfs-1          | 2026-11-16T12:11:24.090065344Z I1116 12:11:24.089413 volume_grpc_client_to_master.go:181 Heartbeat to: 172.18.0.3:9333
+seaweedfs-1          | 2026-11-16T12:11:24.090390094Z I1116 12:11:24.089954 node.go:523 topo adds child DefaultDataCenter
+seaweedfs-1          | 2026-11-16T12:11:24.090448135Z I1116 12:11:24.090066 node.go:523 topo:DefaultDataCenter adds child DefaultRack
+seaweedfs-1          | 2026-11-16T12:11:24.090449885Z I1116 12:11:24.090089 node.go:523 topo:DefaultDataCenter:DefaultRack adds child 172.18.0.3:8080
+seaweedfs-1          | 2026-11-16T12:11:24.090451427Z I1116 12:11:24.090119 node.go:523 topo:DefaultDataCenter:DefaultRack:172.18.0.3:8080 adds child 
+seaweedfs-1          | 2026-11-16T12:11:24.090452635Z I1116 12:11:24.090132 master_grpc_server.go:191 added volume server 0: 172.18.0.3:8080 (id=172.18.0.3:8080, ip=172.18.0.3:8080) [e117bdde-3704-4f35-8e6a-a4ec466cbb92]
+seaweedfs-1          | 2026-11-16T12:11:24.090454344Z I1116 12:11:24.090150 master_grpc_server.go:75 found new uuid:172.18.0.3:8080 [e117bdde-3704-4f35-8e6a-a4ec466cbb92] , map[172.18.0.3:8080:[e117bdde-3704-4f35-8e6a-a4ec466cbb92]]
+seaweedfs-1          | 2026-11-16T12:11:50.302447884Z I1116 12:11:50.301815 lock_ring_manager.go:159 LockRing: broadcasting ring update for group "" version 1794831110301476800: [172.18.0.3:8888.18888]
+seaweedfs-1          | 2026-11-16T12:11:50.302938634Z I1116 12:11:50.302667 masterclient.go:346 LockRing: s3@172.18.0.3:18333 received ring update v1794831110301476800: [172.18.0.3:8888.18888]
+seaweedfs-1          | 2026-11-16T12:11:50.302952217Z I1116 12:11:50.302719 masterclient.go:346 LockRing: filer@172.18.0.3:8888 received ring update v1794831110301476800: [172.18.0.3:8888.18888]
+seaweedfs-1          | 2026-11-16T12:11:50.302954967Z I1116 12:11:50.302777 filer.go:181 LockRing: applying master ring update v1794831110301476800: [172.18.0.3:8888]
+spark-master-1       | 2026-11-16T12:11:17.260039257Z /usr/local/lib/python3.12/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+spark-master-1       | 2026-11-16T12:11:17.819100591Z Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+spark-master-1       | 2026-11-16T12:11:17.822874383Z 26/11/16 12:11:17 INFO Master: Started daemon with process name: 1@aa27e0d4b419
+spark-master-1       | 2026-11-16T12:11:17.825867924Z 26/11/16 12:11:17 INFO SignalUtils: Registering signal handler for TERM
+spark-master-1       | 2026-11-16T12:11:17.826177549Z 26/11/16 12:11:17 INFO SignalUtils: Registering signal handler for HUP
+spark-master-1       | 2026-11-16T12:11:17.826240174Z 26/11/16 12:11:17 INFO SignalUtils: Registering signal handler for INT
+spark-master-1       | 2026-11-16T12:11:17.944402174Z 26/11/16 12:11:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+spark-master-1       | 2026-11-16T12:11:17.973057883Z 26/11/16 12:11:17 INFO SecurityManager: Changing view acls to: root
+spark-master-1       | 2026-11-16T12:11:17.973206799Z 26/11/16 12:11:17 INFO SecurityManager: Changing modify acls to: root
+spark-master-1       | 2026-11-16T12:11:17.973399716Z 26/11/16 12:11:17 INFO SecurityManager: Changing view acls groups to: 
+spark-master-1       | 2026-11-16T12:11:17.973648799Z 26/11/16 12:11:17 INFO SecurityManager: Changing modify acls groups to: 
+spark-master-1       | 2026-11-16T12:11:17.973882633Z 26/11/16 12:11:17 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-master-1       | 2026-11-16T12:11:18.088118716Z 26/11/16 12:11:18 INFO Utils: Successfully started service 'sparkMaster' on port 7077.
+spark-master-1       | 2026-11-16T12:11:18.093966674Z 26/11/16 12:11:18 INFO Master: Starting Spark master at spark://spark-master:7077
+spark-master-1       | 2026-11-16T12:11:18.095700924Z 26/11/16 12:11:18 INFO Master: Running Spark version 3.5.4
+spark-master-1       | 2026-11-16T12:11:18.122983716Z 26/11/16 12:11:18 INFO JettyUtils: Start Jetty 0.0.0.0:8080 for MasterUI
+spark-master-1       | 2026-11-16T12:11:18.143815049Z 26/11/16 12:11:18 INFO Utils: Successfully started service 'MasterUI' on port 8080.
+spark-master-1       | 2026-11-16T12:11:18.156337758Z 26/11/16 12:11:18 INFO MasterWebUI: Bound MasterWebUI to 0.0.0.0, and started at http://aa27e0d4b419:8080
+spark-master-1       | 2026-11-16T12:11:18.220438258Z 26/11/16 12:11:18 INFO Master: I have been elected leader! New state: ALIVE
+spark-master-1       | 2026-11-16T12:11:29.522976263Z 26/11/16 12:11:29 INFO Master: Registering worker 172.18.0.7:42507 with 14 cores, 6.7 GiB RAM

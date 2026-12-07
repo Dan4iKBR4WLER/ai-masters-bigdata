@@ -1,0 +1,153 @@
+{
+  "candidates": [
+    {
+      "config": {
+        "estimator_params": {},
+        "experiment_id": "constant",
+        "family": "constant",
+        "preprocessing": []
+      },
+      "experiment_id": "constant",
+      "family": "constant",
+      "mlflow_run_id": "99d7175dcd8143889d30898b4d3efaa8",
+      "resolved_params": {
+        "pipeline": [
+          {
+            "class": "sklearn.dummy.DummyClassifier",
+            "name": "estimator",
+            "params": {
+              "constant": null,
+              "random_state": null,
+              "strategy": "prior"
+            }
+          }
+        ]
+      },
+      "status": "FINISHED"
+    },
+    {
+      "config": {
+        "estimator_params": {
+          "C": 1.0,
+          "max_iter": 1000,
+          "random_state": 2026
+        },
+        "experiment_id": "logreg_scaled",
+        "family": "logistic",
+        "preprocessing": [
+          {
+            "class": "sklearn.preprocessing.FunctionTransformer",
+            "name": "log1p",
+            "params": {
+              "func": "numpy.log1p"
+            }
+          },
+          {
+            "class": "sklearn.preprocessing.StandardScaler",
+            "name": "scaler",
+            "params": {}
+          }
+        ]
+      },
+      "experiment_id": "logreg_scaled",
+      "family": "logistic",
+      "mlflow_run_id": "81490c3fa9b146f09c6ff4e19266daeb",
+      "resolved_params": {
+        "pipeline": [
+          {
+            "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+            "name": "log1p",
+            "params": {
+              "accept_sparse": false,
+              "check_inverse": true,
+              "feature_names_out": null,
+              "func": "numpy.log1p",
+              "inv_kw_args": null,
+              "inverse_func": null,
+              "kw_args": null,
+              "validate": false
+            }
+          },
+          {
+            "class": "sklearn.preprocessing._data.StandardScaler",
+            "name": "scaler",
+            "params": {
+              "copy": true,
+              "with_mean": true,
+              "with_std": true
+            }
+          },
+          {
+            "class": "sklearn.linear_model._logistic.LogisticRegression",
+            "name": "estimator",
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "dual": false,
+              "fit_intercept": true,
+              "intercept_scaling": 1,
+              "l1_ratio": null,
+              "max_iter": 1000,
+              "multi_class": "deprecated",
+              "n_jobs": null,
+              "penalty": "l2",
+              "random_state": 2026,
+              "solver": "lbfgs",
+              "tol": 0.0001,
+              "verbose": 0,
+              "warm_start": false
+            }
+          }
+        ]
+      },
+      "status": "FINISHED"
+    },
+    {
+      "config": {
+        "estimator_params": {
+          "class_weight": null,
+          "criterion": "gini",
+          "max_depth": 4,
+          "min_samples_leaf": 50,
+          "random_state": 2026,
+          "splitter": "best"
+        },
+        "experiment_id": "tree_d4_l50",
+        "family": "tree",
+        "preprocessing": []
+      },
+      "experiment_id": "tree_d4_l50",
+      "family": "tree",
+      "mlflow_run_id": "58aa5a62229b4d9bb9e3ea63b209d1e3",
+      "resolved_params": {
+        "pipeline": [
+          {
+            "class": "sklearn.tree._classes.DecisionTreeClassifier",
+            "name": "estimator",
+            "params": {
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": 4,
+              "max_features": null,
+              "max_leaf_nodes": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 50,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "random_state": 2026,
+              "splitter": "best"
+            }
+          }
+        ]
+      },
+      "status": "FINISHED"
+    }
+  ],
+  "contract_version": "hw3-temporal-v1",
+  "dataset_version": "temporal-probe-v1",
+  "execution_id": "hw3_check_0c284fcca1c042dc_a",
+  "input_sha256": "c42d180316603f43199f16340c02f23830b31c0c8874fa2f279fd3df2efaa278",
+  "submission_sha": "de4ea08b8ab116fce953955b62477f1e65efbe57"
+}

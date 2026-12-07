@@ -1,0 +1,47 @@
+ Image hw3_check_47ee81963a79437a_build_1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 590B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 345B done
+#2 WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 5)
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:54c85f3c47607a77f32adec749d3c81d1348bf25833671f512b26a9b6d778cb3 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 39B done
+#6 DONE 0.0s
+
+#7 [2/4] RUN apt-get update && apt-get install -y curl && apt-get clean
+#7 CACHED
+
+#8 [3/4] COPY requirements.lock /requirements.lock
+#8 CACHED
+
+#9 [4/4] RUN pip install --no-cache-dir -r /requirements.lock
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:d9fb0c281ef4f634f4ecd0af88c00df9dd668dd150a6598b3e2386e3d0f19104 done
+#10 exporting config sha256:8e1ec17022bf097288263bfe73cfcffbdf1f1118febdb50fe26b759238880c07 done
+#10 exporting attestation manifest sha256:bba64ea249ccb4aa955c9bc09f403d43ef585de8c2add4b90650758b7533af0e done
+#10 exporting manifest list sha256:6f231cba0733bb1a2b47ec69cd4f93c1d80f5eca8474f565fa9e84b8f101e691 done
+#10 naming to docker.io/library/hw3_check_47ee81963a79437a_build_1:latest done
+#10 unpacking to docker.io/library/hw3_check_47ee81963a79437a_build_1:latest done
+#10 DONE 0.1s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+ Image hw3_check_47ee81963a79437a_build_1 Built 
