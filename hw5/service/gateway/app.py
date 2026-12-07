@@ -44,6 +44,18 @@ def _get_conn():
 
 
 def _init_db() -> None:
+    cfg = json.loads(MODELS_CONFIG_PATH.read_text(encoding="utf-8"))
+    def_m = cfg.get("default_model", "hw4-logistic")
+    if isinstance(def_m, dict):
+        def_name = str(def_m.get("model_name", "hw4-logistic"))
+        def_ver = str(def_m.get("model_version", "1"))
+        def_act = str(def_m.get("activation_id", "hw5-default-init"))
+    else:
+        def_name = str(def_m)
+        def_ver = str(cfg.get("default_version", "1"))
+        def_act = "hw5-default-init"
+    def_state = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"hw5:{def_act}"))
+
     conn = _get_conn()
     try:
         conn.autocommit = True
@@ -62,6 +74,16 @@ def _init_db() -> None:
                 );
                 """
             )
+            cur.execute("SELECT COUNT(*) FROM hw4.active_model;")
+            if cur.fetchone()[0] == 0:
+                cur.execute(
+                    """
+                    INSERT INTO hw4.active_model (model_name, model_version, activation_id, state_id)
+                    VALUES (%s, %s, %s, %s)
+                    ON CONFLICT (activation_id) DO NOTHING;
+                    """,
+                    (def_name, def_ver, def_act, def_state),
+                )
     finally:
         conn.close()
 
@@ -121,10 +143,12 @@ async def health():
         return _err(503, "not_ready", f"Downstream check failed: {exc}")
 
     active = _get_active_model()
+    if active is None:
+        return _err(503, "not_ready", "Active model state is not initialized")
     return {
         "status": "ok",
-        "model_name": active["model_name"] if active else None,
-        "model_version": active["model_version"] if active else None,
+        "model_name": active["model_name"],
+        "model_version": active["model_version"],
     }
 
 

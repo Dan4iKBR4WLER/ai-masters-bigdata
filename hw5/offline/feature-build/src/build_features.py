@@ -2,13 +2,11 @@ from __future__ import annotations
 
 import json
 import os
-import sys
 from datetime import datetime, timedelta
-from pathlib import Path
 
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
-from pyspark.sql.types import DecimalType, IntegerType, StringType, StructField, StructType
+from pyspark.sql.types import DecimalType, LongType, StringType, StructField, StructType
 
 S3_ENDPOINT = os.environ.get("MLFLOW_S3_ENDPOINT_URL", "http://seaweedfs:8333")
 S3_ACCESS_KEY = os.environ.get("AWS_ACCESS_KEY_ID", "local-hw4")
@@ -19,13 +17,13 @@ FEATURES_SCHEMA = StructType(
     [
         StructField("client_id", StringType(), False),
         StructField("as_of", StringType(), False),
-        StructField("order_count_90d", IntegerType(), False),
+        StructField("order_count_90d", LongType(), False),
         StructField("total_amount_90d", DecimalType(20, 6), False),
         StructField("average_order_amount_90d", DecimalType(20, 2), False),
-        StructField("days_since_last_order", IntegerType(), False),
-        StructField("distinct_stock_codes_90d", IntegerType(), False),
+        StructField("days_since_last_order", LongType(), False),
+        StructField("distinct_stock_codes_90d", LongType(), False),
         StructField("return_rate_90d", DecimalType(10, 6), False),
-        StructField("order_count_30d", IntegerType(), False),
+        StructField("order_count_30d", LongType(), False),
         StructField("total_amount_30d", DecimalType(20, 6), False),
     ]
 )
@@ -84,10 +82,15 @@ def main() -> None:
                 & F.col("qty_dec").isNotNull()
                 & F.col("unit_price").isNotNull()
             )
-            .withColumn("is_cancel", F.upper(F.col("invoice_id")).startswith("C"))
+            .withColumn(
+                "is_cancel",
+                F.upper(F.col("invoice_id")).startswith("C")
+                & (F.col("qty_dec") != F.lit(0))
+                & (F.col("unit_price") != F.lit(0)),
+            )
             .withColumn(
                 "is_purchase",
-                (~F.col("is_cancel"))
+                (~F.upper(F.col("invoice_id")).startswith("C"))
                 & (F.col("qty_dec") == F.floor(F.col("qty_dec")))
                 & (F.col("qty_dec") > F.lit(0))
                 & (F.col("unit_price") > F.lit(0)),
@@ -130,12 +133,12 @@ def main() -> None:
                 cleaned.filter((F.col("invoice_ts") >= s90_lit) & (F.col("invoice_ts") < as_of_lit))
                 .groupBy("client_id")
                 .agg(
-                    F.countDistinct(F.when(F.col("is_purchase"), F.col("invoice_id"))).cast(IntegerType()).alias("order_count_90d"),
+                    F.countDistinct(F.when(F.col("is_purchase"), F.col("invoice_id"))).cast(LongType()).alias("order_count_90d"),
                     F.coalesce(F.sum(F.when(F.col("is_purchase"), F.col("line_amount"))), F.lit(0))
                     .cast(DecimalType(20, 6))
                     .alias("total_amount_90d"),
-                    F.countDistinct(F.when(F.col("is_purchase"), F.col("stock_code"))).cast(IntegerType()).alias("distinct_stock_codes_90d"),
-                    F.countDistinct(F.when(F.col("is_cancel"), F.col("invoice_id"))).cast(IntegerType()).alias("cancel_count_90d"),
+                    F.countDistinct(F.when(F.col("is_purchase"), F.col("stock_code"))).cast(LongType()).alias("distinct_stock_codes_90d"),
+                    F.countDistinct(F.when(F.col("is_cancel"), F.col("invoice_id"))).cast(LongType()).alias("cancel_count_90d"),
                 )
             )
 
@@ -143,7 +146,7 @@ def main() -> None:
                 cleaned.filter((F.col("invoice_ts") >= s30_lit) & (F.col("invoice_ts") < as_of_lit) & F.col("is_purchase"))
                 .groupBy("client_id")
                 .agg(
-                    F.countDistinct("invoice_id").cast(IntegerType()).alias("order_count_30d"),
+                    F.countDistinct("invoice_id").cast(LongType()).alias("order_count_30d"),
                     F.coalesce(F.sum("line_amount"), F.lit(0)).cast(DecimalType(20, 6)).alias("total_amount_30d"),
                 )
             )
@@ -155,7 +158,7 @@ def main() -> None:
                 .select(
                     F.col("client_id").cast(StringType()).alias("client_id"),
                     F.lit(as_of_str).cast(StringType()).alias("as_of"),
-                    F.coalesce(F.col("order_count_90d"), F.lit(0)).cast(IntegerType()).alias("order_count_90d"),
+                    F.coalesce(F.col("order_count_90d"), F.lit(0)).cast(LongType()).alias("order_count_90d"),
                     F.coalesce(F.col("total_amount_90d"), F.lit(0)).cast(DecimalType(20, 6)).alias("total_amount_90d"),
                     F.when(
                         F.coalesce(F.col("order_count_90d"), F.lit(0)) > 0,
@@ -172,9 +175,9 @@ def main() -> None:
                         F.datediff(as_of_date_lit, F.col("last_order_date")),
                     )
                     .otherwise(F.lit(-1))
-                    .cast(IntegerType())
+                    .cast(LongType())
                     .alias("days_since_last_order"),
-                    F.coalesce(F.col("distinct_stock_codes_90d"), F.lit(0)).cast(IntegerType()).alias("distinct_stock_codes_90d"),
+                    F.coalesce(F.col("distinct_stock_codes_90d"), F.lit(0)).cast(LongType()).alias("distinct_stock_codes_90d"),
                     F.when(
                         (F.coalesce(F.col("order_count_90d"), F.lit(0)) + F.coalesce(F.col("cancel_count_90d"), F.lit(0))) > 0,
                         F.bround(
@@ -189,7 +192,7 @@ def main() -> None:
                     .otherwise(F.lit(0))
                     .cast(DecimalType(10, 6))
                     .alias("return_rate_90d"),
-                    F.coalesce(F.col("order_count_30d"), F.lit(0)).cast(IntegerType()).alias("order_count_30d"),
+                    F.coalesce(F.col("order_count_30d"), F.lit(0)).cast(LongType()).alias("order_count_30d"),
                     F.coalesce(F.col("total_amount_30d"), F.lit(0)).cast(DecimalType(20, 6)).alias("total_amount_30d"),
                 )
             )
