@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import tempfile
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -100,7 +101,19 @@ def _verify_manifest(manifest: dict[str, Any], base_dir: Path) -> None:
                 raise ModelError(409, "incompatible_model", f"Artifact hash mismatch: {entry['path']}")
 
 
+def _check_mlflow_available() -> None:
+    try:
+        with urllib.request.urlopen(f"{MLFLOW_URI}/health", timeout=2.0) as resp:
+            if resp.status != 200:
+                raise ModelError(503, "model_unavailable", f"MLflow health HTTP {resp.status}")
+    except ModelError:
+        raise
+    except Exception as exc:
+        raise ModelError(503, "model_unavailable", f"MLflow unavailable: {exc}") from exc
+
+
 def _load_model(model_name: str, model_version: str) -> tuple[Any, list[str]]:
+    _check_mlflow_available()
     key = (model_name, model_version)
     if key in _MODEL_CACHE:
         return _MODEL_CACHE[key]
@@ -153,10 +166,10 @@ def _load_model(model_name: str, model_version: str) -> tuple[Any, list[str]]:
 @app.get("/health")
 def health():
     try:
-        client.search_experiments(max_results=1)
+        _check_mlflow_available()
         return {"status": "ok"}
-    except Exception as exc:
-        return _err(503, "model_unavailable", f"MLflow unavailable: {exc}")
+    except ModelError as exc:
+        return _err(exc.status_code, exc.code, exc.message)
 
 
 @app.post("/predict")

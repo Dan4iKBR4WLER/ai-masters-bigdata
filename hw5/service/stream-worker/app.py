@@ -434,7 +434,7 @@ def _process_event(r: redis.Redis, entry_id: str, fields: dict[str, str]) -> Non
                                 (EVENTS_STREAM, entry_id, ms, seq),
                             )
                             if is_attr:
-                                non_p = 1 if row_kind != "purchase" else 0
+                                non_p = 1 if row_kind == "other" else 0
                                 canc = 1 if row_kind == "cancellation" else 0
                                 cur.execute(
                                     """
@@ -742,15 +742,17 @@ def _worker_loop() -> None:
             time.sleep(1.0)
 
     # Initial recovery of pending entries from any previous consumer
-    try:
-        for eid, fields in _reclaim_pending(r, EVENTS_STREAM):
-            _pause.wait_if_paused()
-            _process_event(r, eid, fields)
-        for eid, fields in _reclaim_pending(r, REQUESTS_STREAM):
-            _pause.wait_if_paused()
-            _process_request(r, eid, fields)
-    except Exception:
-        pass
+    while not _stop_event.is_set():
+        try:
+            for eid, fields in _reclaim_pending(r, EVENTS_STREAM):
+                _pause.wait_if_paused()
+                _process_event(r, eid, fields)
+            for eid, fields in _reclaim_pending(r, REQUESTS_STREAM):
+                _pause.wait_if_paused()
+                _process_request(r, eid, fields)
+            break
+        except Exception:
+            time.sleep(0.5)
 
     last_retry = 0.0
     while not _stop_event.is_set():
