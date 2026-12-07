@@ -171,7 +171,6 @@ def _compute_predictions_and_quality(cur, now_d: date, closed_d: date) -> tuple[
         key = (str(m_name), str(m_ver))
         p_val = float(prob)
         ver_probs.setdefault(key, []).append(p_val)
-        matured_by_ver.setdefault(key, [])
 
         horizon_end = as_of_d + timedelta(days=30)
         if now_d >= horizon_end and closed_d >= horizon_end:
@@ -190,7 +189,7 @@ def _compute_predictions_and_quality(cur, now_d: date, closed_d: date) -> tuple[
                 (cid, as_of_d, horizon_end),
             )
             label = 1 if cur.fetchone() is not None else 0
-            matured_by_ver[key].append((label, p_val))
+            matured_by_ver.setdefault(key, []).append((label, p_val))
         else:
             immature_cnt += 1
 
