@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import tempfile
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -71,13 +72,20 @@ class ModelError(Exception):
         super().__init__(message)
 
 
+
+def _check_mlflow_alive() -> None:
+    try:
+        with urllib.request.urlopen(f"{MLFLOW_URI.rstrip('/')}/health", timeout=1.5) as resp:
+            if resp.status >= 400:
+                raise RuntimeError(f"MLflow returned HTTP {resp.status}")
+    except Exception as exc:
+        raise ModelError(503, "model_unavailable", f"MLflow unreachable: {exc}") from exc
+
+
 def _load_model(model_name: str, model_version: str) -> tuple[Any, list[str]]:
     key = (model_name, model_version)
     if key in _MODEL_CACHE:
-        try:
-            client.search_experiments(max_results=1)
-        except Exception as exc:
-            raise ModelError(503, "model_unavailable", f"MLflow unreachable: {exc}") from exc
+        _check_mlflow_alive()
         return _MODEL_CACHE[key]
 
     if model_name not in ALLOWED_MODELS:
@@ -132,10 +140,10 @@ def _load_model(model_name: str, model_version: str) -> tuple[Any, list[str]]:
 @app.get("/health")
 def health():
     try:
-        client.search_experiments(max_results=1)
+        _check_mlflow_alive()
         return {"status": "ok"}
-    except Exception as exc:
-        return _err(503, "model_unavailable", f"MLflow unavailable: {exc}")
+    except ModelError as exc:
+        return _err(exc.status_code, exc.code, exc.message)
 
 
 @app.post("/predict")
