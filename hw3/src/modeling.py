@@ -50,7 +50,7 @@ def build_pipeline(config: dict[str, Any]) -> Pipeline:
 
     est_params = dict(config.get("estimator_params") or {})
     if family == "constant":
-        estimator = DummyClassifier(strategy="prior")
+        estimator = DummyClassifier(strategy="prior", random_state=2026)
     elif family == "logistic":
         est_params["random_state"] = 2026
         estimator = LogisticRegression(**est_params)
