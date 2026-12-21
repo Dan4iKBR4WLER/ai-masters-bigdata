@@ -74,6 +74,10 @@ class ModelError(Exception):
 def _load_model(model_name: str, model_version: str) -> tuple[Any, list[str]]:
     key = (model_name, model_version)
     if key in _MODEL_CACHE:
+        try:
+            client.search_experiments(max_results=1)
+        except Exception as exc:
+            raise ModelError(503, "model_unavailable", f"MLflow unreachable: {exc}") from exc
         return _MODEL_CACHE[key]
 
     if model_name not in ALLOWED_MODELS:
