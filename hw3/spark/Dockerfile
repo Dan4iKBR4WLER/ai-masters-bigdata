@@ -12,7 +12,7 @@ COPY requirements.lock /requirements.lock
 RUN curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
       "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt" \
       -o /tmp/airflow-constraints.txt && \
-    grep -vE '^(apache-airflow-providers-apache-spark|mlflow|mlflow-skinny|scikit-learn|numpy|scipy|pandas|pyarrow|joblib|boto3|botocore|s3transfer|psycopg2-binary|requests)==' /tmp/airflow-constraints.txt > /tmp/constraints.txt && \
+    grep -vE '^(apache-airflow-providers-apache-spark|grpcio|grpcio-status|protobuf|mlflow|mlflow-skinny|scikit-learn|numpy|scipy|pandas|pyarrow|joblib|boto3|botocore|s3transfer|psycopg2-binary|requests)==' /tmp/airflow-constraints.txt > /tmp/constraints.txt && \
     pip install --no-cache-dir --retries 10 --timeout 60 \
       --constraint /tmp/constraints.txt \
       -r /requirements.lock && \
