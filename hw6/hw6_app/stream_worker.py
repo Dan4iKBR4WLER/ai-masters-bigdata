@@ -18,7 +18,6 @@ from hw6_app.common import (
     PAYLOAD_FIELD,
     REQUESTS_STREAM,
     JsonHandlerBase,
-    compare_entry_ids,
     compute_course_features,
     ensure_schema,
     get_db_conn,
@@ -53,6 +52,10 @@ class PauseController:
         self.armed: bool = False
         self.paused_at: str | None = None
         self.detail: dict[str, Any] | None = None
+
+    def is_armed_for(self, kind: str) -> bool:
+        with self._lock:
+            return self.armed and self.kind == kind
 
     def arm(self, point: str, kind: str | None) -> tuple[bool, dict[str, Any] | str]:
         if point not in VALID_PAUSE_POINTS:
@@ -158,6 +161,23 @@ def _update_watermarks(conn, r: Any) -> None:
     conn.commit()
 
 
+def _bulk_insert(cur, prefix_sql: str, rows: list[tuple[Any, ...]], suffix_sql: str = "", chunk_size: int = 400) -> None:
+    if not rows:
+        return
+    ncols = len(rows[0])
+    row_ph = "(" + ",".join(["%s"] * ncols) + ")"
+    for i in range(0, len(rows), chunk_size):
+        chunk = rows[i : i + chunk_size]
+        vals_sql = ",".join([row_ph] * len(chunk))
+        params: list[Any] = []
+        for r in chunk:
+            params.extend(r)
+        sql = f"{prefix_sql} VALUES {vals_sql}"
+        if suffix_sql:
+            sql = f"{sql} {suffix_sql}"
+        cur.execute(sql, tuple(params))
+
+
 class StreamWorker:
     def __init__(self, pause: PauseController) -> None:
         self.pause = pause
@@ -169,7 +189,24 @@ class StreamWorker:
         self.req_cfg = load_request_config()
         self.obs_from = date.fromisoformat(self.req_cfg["observed_from"])
         self._retry_after: dict[str, float] = {}
+        self._conn = None
+        self._comps_cache: dict[str, dict[str, str]] = {}
+        self._comps_ts: float = 0.0
+        self._schema_cache: dict[tuple[str, str], list[str]] = {}
         self._ensure_groups()
+
+    def _get_conn(self):
+        if self._conn is None:
+            self._conn = get_db_conn()
+        return self._conn
+
+    def _reset_conn(self) -> None:
+        if self._conn is not None:
+            try:
+                self._conn.close()
+            except Exception:
+                pass
+            self._conn = None
 
     def _ensure_groups(self) -> None:
         for stream in (EVENTS_STREAM, REQUESTS_STREAM):
@@ -205,8 +242,240 @@ class StreamWorker:
         )
         return cur.fetchone() is not None
 
+    def _process_events_batch(self, entries: list[tuple[str, dict[str, str]]]) -> None:
+        if not entries:
+            return
+        if self.pause.is_armed_for("event") or len(entries) == 1:
+            for eid, fields in entries:
+                self._process_event(eid, fields)
+            return
+
+        conn = self._get_conn()
+        try:
+            cur = conn.cursor()
+            cur.execute("SELECT pg_advisory_xact_lock(606062)")
+            cur.execute("SELECT closed_until FROM hw6_state WHERE id = 1")
+            closed_until = str(cur.fetchone()[0])
+
+            all_eids = [eid for eid, _ in entries]
+            ph = ",".join(["%s"] * len(all_eids))
+            cur.execute(
+                f"SELECT entry_id FROM hw6_entry_journal WHERE stream_name = %s AND entry_id IN ({ph})",
+                tuple([EVENTS_STREAM] + all_eids),
+            )
+            already_journaled = {str(row[0]) for row in cur.fetchall()}
+
+            parsed_items: list[tuple[str, int, int, bool, str | None, int | None, date | None, str | None, int | None, str | None]] = []
+            cand_event_ids: set[str] = set()
+            cand_dates: set[str] = set()
+
+            for entry_id, fields in entries:
+                if entry_id in already_journaled:
+                    continue
+                ms, seq = parse_entry_id(entry_id)
+                raw_payload = fields.get(PAYLOAD_FIELD)
+                parsed_ev_id: str | None = None
+                parsed_obj: Any = None
+                if isinstance(raw_payload, str):
+                    try:
+                        parsed_obj = json.loads(raw_payload)
+                        if isinstance(parsed_obj, dict) and isinstance(parsed_obj.get("event_id"), str):
+                            parsed_ev_id = parsed_obj["event_id"]
+                    except Exception:
+                        parsed_obj = None
+
+                valid = False
+                event_id = None
+                zone_id = None
+                ev_date = None
+                ev_date_str = None
+                trip_count = None
+                if (
+                    isinstance(parsed_obj, dict)
+                    and set(parsed_obj.keys()) == {"event_id", "zone_id", "date", "trip_count"}
+                ):
+                    e_id = parsed_obj["event_id"]
+                    z_id = parsed_obj["zone_id"]
+                    d_val = parse_iso_date(parsed_obj["date"])
+                    tc = parsed_obj["trip_count"]
+                    if (
+                        isinstance(e_id, str)
+                        and len(e_id) > 0
+                        and isinstance(z_id, int)
+                        and not isinstance(z_id, bool)
+                        and z_id in self.zone_to_slice
+                        and d_val is not None
+                        and isinstance(tc, int)
+                        and not isinstance(tc, bool)
+                        and tc >= 0
+                    ):
+                        valid = True
+                        event_id = e_id
+                        zone_id = z_id
+                        ev_date = d_val
+                        ev_date_str = d_val.isoformat()
+                        trip_count = tc
+                        cand_event_ids.add(e_id)
+                        cand_dates.add(ev_date_str)
+
+                parsed_items.append(
+                    (entry_id, ms, seq, valid, event_id, zone_id, ev_date, ev_date_str, trip_count, parsed_ev_id)
+                )
+
+            reg_map: dict[str, tuple[int, str, int]] = {}
+            if cand_event_ids:
+                ev_list = list(cand_event_ids)
+                for i in range(0, len(ev_list), 500):
+                    chunk = ev_list[i : i + 500]
+                    cph = ",".join(["%s"] * len(chunk))
+                    cur.execute(
+                        f"SELECT event_id, zone_id, event_date, trip_count FROM hw6_events_registry WHERE event_id IN ({cph})",
+                        tuple(chunk),
+                    )
+                    for r_eid, r_z, r_d, r_tc in cur.fetchall():
+                        reg_map[str(r_eid)] = (int(r_z), str(r_d), int(r_tc))
+
+            pair_map: dict[tuple[int, str], int] = {}
+            if cand_dates:
+                dt_list = list(cand_dates)
+                for i in range(0, len(dt_list), 200):
+                    chunk = dt_list[i : i + 200]
+                    cph = ",".join(["%s"] * len(chunk))
+                    cur.execute(
+                        f"SELECT zone_id, event_date, trip_count FROM hw6_daily_zone WHERE event_date IN ({cph})",
+                        tuple(chunk),
+                    )
+                    for r_z, r_d, r_tc in cur.fetchall():
+                        pair_map[(int(r_z), str(r_d))] = int(r_tc)
+
+            now_iso = utc_now_iso()
+            d_received = 0
+            d_invalid = 0
+            d_conflicts = 0
+            d_closed_past = 0
+            d_duplicates = 0
+            d_attributed = 0
+            new_reg_rows: list[tuple[Any, ...]] = []
+            new_daily_rows: list[tuple[Any, ...]] = []
+            new_rej_rows: list[tuple[Any, ...]] = []
+            new_journal_rows: list[tuple[Any, ...]] = []
+
+            for (
+                entry_id,
+                ms,
+                seq,
+                valid,
+                event_id,
+                zone_id,
+                ev_date,
+                ev_date_str,
+                trip_count,
+                parsed_ev_id,
+            ) in parsed_items:
+                d_received += 1
+                if not valid:
+                    outcome = "invalid_event"
+                    d_invalid += 1
+                    new_rej_rows.append(
+                        (entry_id, ms, seq, "event", "invalid_event", parsed_ev_id, None, None, now_iso)
+                    )
+                else:
+                    assert event_id is not None and zone_id is not None and ev_date is not None and ev_date_str is not None and trip_count is not None
+                    reg = reg_map.get(event_id)
+                    if reg is not None:
+                        if reg[0] == zone_id and reg[1] == ev_date_str and reg[2] == trip_count:
+                            outcome = "duplicate"
+                            d_duplicates += 1
+                        else:
+                            outcome = "conflict"
+                            d_conflicts += 1
+                            new_rej_rows.append(
+                                (entry_id, ms, seq, "event", "conflict", event_id, None, "event_id", now_iso)
+                            )
+                    elif ev_date_str < closed_until:
+                        outcome = "closed_past"
+                        d_closed_past += 1
+                        new_rej_rows.append(
+                            (entry_id, ms, seq, "event", "closed_past", event_id, None, None, now_iso)
+                        )
+                    else:
+                        pkey = (zone_id, ev_date_str)
+                        prev_tc = pair_map.get(pkey)
+                        if prev_tc is not None and prev_tc != trip_count:
+                            outcome = "conflict"
+                            d_conflicts += 1
+                            new_rej_rows.append(
+                                (entry_id, ms, seq, "event", "conflict", event_id, None, "daily_pair", now_iso)
+                            )
+                        else:
+                            outcome = "accepted"
+                            d_attributed += 1
+                            reg_map[event_id] = (zone_id, ev_date_str, trip_count)
+                            new_reg_rows.append((event_id, zone_id, ev_date_str, trip_count))
+                            if prev_tc is None:
+                                pair_map[pkey] = trip_count
+                                sl = self.zone_to_slice[zone_id]
+                                wk = week_monday(ev_date).isoformat()
+                                new_daily_rows.append((zone_id, ev_date_str, sl, wk, trip_count, event_id))
+                new_journal_rows.append((EVENTS_STREAM, entry_id, ms, seq, outcome))
+
+            _bulk_insert(
+                cur,
+                "INSERT INTO hw6_events_registry (event_id, zone_id, event_date, trip_count)",
+                new_reg_rows,
+                "ON CONFLICT DO NOTHING",
+            )
+            _bulk_insert(
+                cur,
+                "INSERT INTO hw6_daily_zone (zone_id, event_date, slice_name, week_start, trip_count, first_event_id)",
+                new_daily_rows,
+                "ON CONFLICT DO NOTHING",
+            )
+            _bulk_insert(
+                cur,
+                "INSERT INTO hw6_rejections (entry_id, entry_ms, entry_seq, kind, reason, event_id, request_id, detail, at)",
+                new_rej_rows,
+            )
+            _bulk_insert(
+                cur,
+                "INSERT INTO hw6_entry_journal (stream_name, entry_id, entry_ms, entry_seq, outcome)",
+                new_journal_rows,
+                "ON CONFLICT DO NOTHING",
+            )
+            if d_received > 0:
+                cur.execute(
+                    """
+                    UPDATE hw6_state
+                    SET received_total = received_total + %s,
+                        invalid_events = invalid_events + %s,
+                        conflicts = conflicts + %s,
+                        closed_past_rejected = closed_past_rejected + %s,
+                        duplicates = duplicates + %s,
+                        attributed_new = attributed_new + %s,
+                        since_received = since_received + %s,
+                        since_invalid = since_invalid + %s
+                    WHERE id = 1
+                    """,
+                    (
+                        d_received,
+                        d_invalid,
+                        d_conflicts,
+                        d_closed_past,
+                        d_duplicates,
+                        d_attributed,
+                        d_received,
+                        d_invalid,
+                    ),
+                )
+            conn.commit()
+            self.r.xack(EVENTS_STREAM, CONSUMER_GROUP, *all_eids)
+            _update_watermarks(conn, self.r)
+        except Exception:
+            self._reset_conn()
+            raise
+
     def _process_event(self, entry_id: str, fields: dict[str, str]) -> None:
-        conn = get_db_conn()
+        conn = self._get_conn()
         try:
             if self._journal_has(conn, EVENTS_STREAM, entry_id):
                 self.r.xack(EVENTS_STREAM, CONSUMER_GROUP, entry_id)
@@ -247,7 +516,6 @@ class StreamWorker:
             cur.execute("SELECT closed_until FROM hw6_state WHERE id = 1")
             closed_until = str(cur.fetchone()[0])
 
-            # 1. Schema validation
             valid = False
             event_id = None
             zone_id = None
@@ -302,7 +570,6 @@ class StreamWorker:
                     (entry_id, ms, seq, parsed_ev_id, now_iso),
                 )
             else:
-                # 2. Identity check BEFORE closing
                 cur.execute(
                     "SELECT zone_id, event_date, trip_count FROM hw6_events_registry WHERE event_id = %s",
                     (event_id,),
@@ -340,7 +607,6 @@ class StreamWorker:
                             (entry_id, ms, seq, event_id, now_iso),
                         )
                 elif ev_date_str < closed_until:
-                    # 3. Closing check BEFORE daily_pair conflict
                     outcome = "closed_past"
                     cur.execute(
                         """
@@ -360,7 +626,6 @@ class StreamWorker:
                         (entry_id, ms, seq, event_id, now_iso),
                     )
                 else:
-                    # 4. Daily pair check & accept
                     cur.execute(
                         "SELECT trip_count FROM hw6_daily_zone WHERE zone_id = %s AND event_date = %s",
                         (zone_id, ev_date_str),
@@ -434,8 +699,9 @@ class StreamWorker:
 
             self.r.xack(EVENTS_STREAM, CONSUMER_GROUP, entry_id)
             _update_watermarks(conn, self.r)
-        finally:
-            conn.close()
+        except Exception:
+            self._reset_conn()
+            raise
 
     def _compute_slice_features(self, cur, slice_name: str, as_of_d: date) -> list[float]:
         cur.execute(
@@ -452,23 +718,32 @@ class StreamWorker:
             weekly[date.fromisoformat(wk_s)] = int(tot)
         return compute_course_features(weekly, as_of_d, self.obs_from)
 
-    def _get_components(self) -> dict[str, dict[str, str]]:
+    def _get_components(self, force: bool = False) -> dict[str, dict[str, str]]:
+        now = time.monotonic()
+        if not force and self._comps_cache and (now - self._comps_ts) < 0.5:
+            return self._comps_cache
         try:
             code, data = http_json("GET", f"{self.model_host_url}/components", timeout=3.0)
             if code == 200 and isinstance(data, dict):
-                return data.get("components", {})
+                self._comps_cache = data.get("components", {})
+                self._comps_ts = now
+                return self._comps_cache
         except Exception:
             pass
-        return {}
+        return self._comps_cache
 
     def _build_vector_for_model(self, mname: str, mver: str, course_feats: list[float], as_of_d: date) -> list[float] | None:
-        schema_p = self.models_dir / mname / mver / "schema.json"
-        if not schema_p.is_file():
-            return course_feats
-        try:
-            order = json.loads(schema_p.read_text(encoding="utf-8"))["feature_order"]
-        except Exception:
-            return None
+        key = (mname, mver)
+        order = self._schema_cache.get(key)
+        if order is None:
+            schema_p = self.models_dir / mname / mver / "schema.json"
+            if not schema_p.is_file():
+                return course_feats
+            try:
+                order = list(json.loads(schema_p.read_text(encoding="utf-8"))["feature_order"])
+                self._schema_cache[key] = order
+            except Exception:
+                return None
         if order == COURSE_FEATURE_ORDER:
             return course_feats
         fmap = dict(zip(COURSE_FEATURE_ORDER, course_feats))
@@ -559,7 +834,7 @@ class StreamWorker:
         if now_mono < self._retry_after.get(entry_id, 0.0):
             return
 
-        conn = get_db_conn()
+        conn = self._get_conn()
         try:
             if self._journal_has(conn, REQUESTS_STREAM, entry_id):
                 self.r.xack(REQUESTS_STREAM, CONSUMER_GROUP, entry_id)
@@ -604,7 +879,6 @@ class StreamWorker:
                 cur.execute("SELECT now_date, active_model_name, active_model_version, active_epoch FROM hw6_state WHERE id = 1")
                 cur_now_str, act_m, act_v, act_epoch = cur.fetchone()
 
-                # 1. Schema validation
                 valid_schema = False
                 req_id = None
                 sl = None
@@ -656,7 +930,6 @@ class StreamWorker:
                     _update_watermarks(conn, self.r)
                     return
 
-                # 2. Identity check
                 cur.execute("SELECT slice, as_of FROM hw6_request_choices WHERE request_id = %s", (req_id,))
                 prev = cur.fetchone()
                 if prev is not None:
@@ -698,7 +971,6 @@ class StreamWorker:
                         _update_watermarks(conn, self.r)
                         return
 
-                # 3. New request_id: as_of == now
                 if as_of_str != str(cur_now_str):
                     cur.execute(
                         "UPDATE hw6_state SET requests_invalid = requests_invalid + 1 WHERE id = 1"
@@ -724,7 +996,6 @@ class StreamWorker:
                     _update_watermarks(conn, self.r)
                     return
 
-                # 4. Fix choice (features + batch/active model version)
                 feats = self._compute_slice_features(cur, sl, as_of_d)
                 chosen_m: str | None = None
                 chosen_v: str | None = None
@@ -814,7 +1085,6 @@ class StreamWorker:
                 completed,
             ) = existing_choice
 
-            # If already completed before crash (unlikely since journal check ran first)
             if completed:
                 ms, seq = parse_entry_id(entry_id)
                 cur = conn.cursor()
@@ -832,7 +1102,6 @@ class StreamWorker:
                 _update_watermarks(conn, self.r)
                 return
 
-            # If model was not fixed yet (no active model at arrival), try fixing now
             if not chosen_m or not chosen_v:
                 cur = conn.cursor()
                 cur.execute("SELECT pg_advisory_xact_lock(606063)")
@@ -886,9 +1155,11 @@ class StreamWorker:
                     self._retry_after[entry_id] = time.monotonic() + 0.3
                     return
 
-            # Invoke model component
             comps = self._get_components()
             addr = comps.get(chosen_m, {}).get(chosen_v)
+            if not addr:
+                comps = self._get_components(force=True)
+                addr = comps.get(chosen_m, {}).get(chosen_v)
             if not addr:
                 self._record_call_failure(conn, req_id, chosen_m, chosen_v, chosen_epoch)
                 self._retry_after[entry_id] = time.monotonic() + 0.4
@@ -911,6 +1182,7 @@ class StreamWorker:
                     timeout=2.5,
                 )
             except Exception:
+                self._comps_ts = 0.0
                 self._record_call_failure(conn, req_id, chosen_m, chosen_v, chosen_epoch)
                 self._retry_after[entry_id] = time.monotonic() + 0.4
                 return
@@ -972,13 +1244,14 @@ class StreamWorker:
             self.r.xack(REQUESTS_STREAM, CONSUMER_GROUP, entry_id)
             self._retry_after.pop(entry_id, None)
             _update_watermarks(conn, self.r)
-        finally:
-            conn.close()
+        except Exception:
+            self._reset_conn()
+            raise
 
     def run_forever(self) -> None:
-        # Initial reclaim of any pending entries from prior crashed worker
-        for eid, fields in self._reclaim_all_pending(EVENTS_STREAM):
-            self._process_event(eid, fields)
+        ev_pending = self._reclaim_all_pending(EVENTS_STREAM)
+        if ev_pending:
+            self._process_events_batch(ev_pending)
         pending_requests = self._reclaim_all_pending(REQUESTS_STREAM)
         for eid, fields in pending_requests:
             self._process_request(eid, fields)
@@ -986,18 +1259,15 @@ class StreamWorker:
         while True:
             did_work = False
 
-            # 1. Drain all available events first (strictly ascending ID)
             ev_res = self.r.xreadgroup(
-                CONSUMER_GROUP, self.consumer_name, {EVENTS_STREAM: ">"}, count=200, block=10
+                CONSUMER_GROUP, self.consumer_name, {EVENTS_STREAM: ">"}, count=1000, block=10
             )
             if ev_res:
                 for _sname, entries in ev_res:
-                    for eid, fields in entries:
-                        self._process_event(eid, fields)
-                        did_work = True
+                    self._process_events_batch(entries)
+                    did_work = True
                 continue
 
-            # 2. Retry pending requests that were waiting for model/activation
             try:
                 summary = self.r.xpending(REQUESTS_STREAM, CONSUMER_GROUP)
                 cnt = int(summary["pending"]) if isinstance(summary, dict) else int(summary[0])
@@ -1020,9 +1290,8 @@ class StreamWorker:
             except Exception:
                 pass
 
-            # 3. Read new requests
             rq_res = self.r.xreadgroup(
-                CONSUMER_GROUP, self.consumer_name, {REQUESTS_STREAM: ">"}, count=50, block=50
+                CONSUMER_GROUP, self.consumer_name, {REQUESTS_STREAM: ">"}, count=100, block=50
             )
             if rq_res:
                 for _sname, entries in rq_res:
