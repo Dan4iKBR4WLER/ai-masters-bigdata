@@ -1,0 +1,216 @@
+volumes:
+  postgres_data:
+  redis_data:
+  mlflow_data:
+  prometheus_data:
+  grafana_data:
+
+services:
+  postgres:
+    image: postgres:16.6-bookworm@sha256:557fea37a744d5f4c8faab304b0a90858b53ab119735a88c131fd19dab802f36
+    environment:
+      POSTGRES_USER: hw6
+      POSTGRES_PASSWORD: hw6
+      POSTGRES_DB: hw6
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hw6", "-d", "hw6"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4.2-alpine@sha256:02419de7eddf55aa5bcf49efb74e88fa8d931b4d77c07eff8a6b2144472b6952
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.22.0@sha256:191fb7f5390f92ee7f95b3a08a77ce9eb4c01dd2721107ec2460e5ba37a0a97c
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --default-artifact-root
+      - /mlflow/artifacts
+    volumes:
+      - mlflow_data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  model-host:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "hw6_app.model_host"]
+    environment:
+      HW6_MODELS_DIR: /models
+      HW6_MODEL_HOST: model-host
+      HW6_MODEL_BASE_PORT: "8100"
+      HW6_MODEL_CONTROL_PORT: "8099"
+    volumes:
+      - ./models:/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8099/health', timeout=3)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  stream-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "hw6_app.stream_worker"]
+    environment:
+      HW6_INPUT_DIR: /input
+      HW6_MODELS_DIR: /models
+      HW6_POLICY_PATH: /app/config/policy.json
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: hw6
+      PGPASSWORD: hw6
+      PGDATABASE: hw6
+      REDIS_URL: redis://redis:6379/0
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_HOST_CONTROL_URL: http://model-host:8099
+      MONITOR_URL: http://monitor:8084
+      WORKER_CONTROL_PORT: "8083"
+    volumes:
+      - ${HW6_INPUT_DIR:-./data}:/input:ro
+      - ./models:/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      model-host:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8083/health', timeout=3)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "hw6_app.monitor"]
+    environment:
+      HW6_INPUT_DIR: /input
+      HW6_POLICY_PATH: /app/config/policy.json
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: hw6
+      PGPASSWORD: hw6
+      PGDATABASE: hw6
+      REDIS_URL: redis://redis:6379/0
+      MONITOR_PORT: "8084"
+    volumes:
+      - ${HW6_INPUT_DIR:-./data}:/input:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8084/health', timeout=3)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "hw6_app.gateway"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      HW6_INPUT_DIR: /input
+      HW6_VALIDATION_DIR: /validation
+      HW6_MODELS_DIR: /models
+      HW6_POLICY_PATH: /app/config/policy.json
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: hw6
+      PGPASSWORD: hw6
+      PGDATABASE: hw6
+      REDIS_URL: redis://redis:6379/0
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_HOST_CONTROL_URL: http://model-host:8099
+      WORKER_CONTROL_URL: http://stream-worker:8083
+      MONITOR_URL: http://monitor:8084
+      GATEWAY_PORT: "8080"
+    volumes:
+      - ${HW6_INPUT_DIR:-./data}:/input:ro
+      - ${HW6_VALIDATION_DIR:-./data}:/validation:ro
+      - ./models:/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+      model-host:
+        condition: service_healthy
+      stream-worker:
+        condition: service_healthy
+      monitor:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/live', timeout=3)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  prometheus:
+    image: prom/prometheus:v3.4.2@sha256:3b1d5be5c3eef4f027665ddaa3b1a7de8a58d96a0a6de5dd45629afd267ecaf0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      monitor:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/healthy"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  grafana:
+    image: grafana/grafana:11.6.3@sha256:6128afd8174f01e39a78341cb457588f723bbb9c3b25c4d43c4b775881767069
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_SECURITY_ALLOW_EMBEDDING: "true"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboard.json:/etc/grafana/dashboards/hw6.json:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
