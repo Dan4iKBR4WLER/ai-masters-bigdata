@@ -479,6 +479,7 @@ def _run_retrain(conn, trigger: str) -> dict[str, Any]:
         env["HW6_WORK_DIR"] = str(work_dir)
         env["HW6_TRAIN_TRIGGER"] = trigger
         env["HW6_PUBLISH_DIRECT"] = "0"
+        env["HW6_SKIP_PUBLISH"] = "1"
 
         proc = subprocess.run(
             ["python", "-m", "hw6_app.train"],

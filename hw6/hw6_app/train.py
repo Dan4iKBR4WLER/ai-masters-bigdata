@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import gzip
 import json
+import errno
 import os
+import shutil
 import sys
 from collections import defaultdict
 from datetime import date, timedelta
@@ -239,6 +241,9 @@ def train_and_stage(
     run_id = None
     if log_mlflow and os.environ.get("MLFLOW_TRACKING_URI"):
         try:
+            os.environ.setdefault("GIT_PYTHON_REFRESH", "quiet")
+            os.environ.setdefault("MLFLOW_HTTP_REQUEST_TIMEOUT", "3")
+            os.environ.setdefault("MLFLOW_HTTP_REQUEST_MAX_RETRIES", "1")
             import mlflow
 
             mlflow.set_tracking_uri(os.environ["MLFLOW_TRACKING_URI"])
@@ -279,24 +284,43 @@ def train_and_stage(
         dest_dir = dest_parent / version
         if dest_dir.exists():
             raise FileExistsError(f"Version collision: {dest_dir} already exists")
-        os.replace(stage_dir, dest_dir)
+        try:
+            os.replace(stage_dir, dest_dir)
+        except OSError as exc:
+            if exc.errno == errno.EXDEV:
+                shutil.move(str(stage_dir), str(dest_dir))
+            else:
+                raise
+        try:
+            stage_parent = work_dir / MODEL_NAME
+            if stage_parent.is_dir() and not any(stage_parent.iterdir()):
+                stage_parent.rmdir()
+        except OSError:
+            pass
 
     return manifest_obj
 
 
+def _resolve_models_path(raw: str | None, default: str) -> Path:
+    val = (raw or "").strip() or default
+    p = Path(val)
+    if not p.is_absolute() and (val == "models" or val.startswith("models/")) and Path("/models").is_dir():
+        rel = val[len("models"):].lstrip("/")
+        return Path("/models") / rel if rel else Path("/models")
+    return p
+
+
 def main() -> int:
-    input_dir = Path(os.environ.get("HW6_INPUT_DIR", "/input"))
-    model_out = Path(os.environ.get("HW6_MODEL_OUT", "/models"))
-    work_dir_env = os.environ.get("HW6_WORK_DIR")
-    trigger = os.environ.get("HW6_TRAIN_TRIGGER", "manual")
-    publish = os.environ.get("HW6_PUBLISH_DIRECT", "0") == "1"
+    input_dir = Path((os.environ.get("HW6_INPUT_DIR") or "").strip() or "/input")
+    model_out = _resolve_models_path(os.environ.get("HW6_MODEL_OUT"), "/models")
+    work_dir_env = (os.environ.get("HW6_WORK_DIR") or "").strip()
+    trigger = (os.environ.get("HW6_TRAIN_TRIGGER") or "").strip() or "manual"
     skip_publish = os.environ.get("HW6_SKIP_PUBLISH", "0") == "1"
     if work_dir_env:
-        work_dir = Path(work_dir_env)
-        publish = not skip_publish
+        work_dir = _resolve_models_path(work_dir_env, str(model_out / f".work_{os.getpid()}"))
     else:
         work_dir = model_out / f".work_{os.getpid()}"
-        publish = not skip_publish
+    publish = not skip_publish
     work_dir.mkdir(parents=True, exist_ok=True)
     res = train_and_stage(
         input_dir=input_dir,

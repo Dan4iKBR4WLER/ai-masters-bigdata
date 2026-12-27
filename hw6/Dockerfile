@@ -5,4 +5,6 @@ COPY requirements.lock /app/requirements.lock
 RUN pip install --no-cache-dir -r /app/requirements.lock
 COPY hw6_app /app/hw6_app
 COPY config /app/config
+RUN ln -s /models /app/models
 ENV PYTHONPATH=/app
+ENV GIT_PYTHON_REFRESH=quiet
