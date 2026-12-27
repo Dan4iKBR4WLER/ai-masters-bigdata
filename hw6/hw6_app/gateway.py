@@ -460,17 +460,42 @@ def _run_retrain(conn, trigger: str) -> dict[str, Any]:
                 matured_rows.append({"event_id": eid, "zone_id": int(zid), "date": ed, "trip_count": int(tc)})
 
         out_events = tmp_in / "train" / "events.jsonl"
-        if len(matured_rows) >= 1:
-            with out_events.open("w", encoding="utf-8") as f:
-                for ev in matured_rows:
-                    f.write(json.dumps(ev) + "\n")
-        else:
-            src_ev = _input_dir() / "train" / "events.jsonl"
-            src_gz = _input_dir() / "train" / "events.jsonl.gz"
-            if src_ev.is_file():
-                shutil.copy2(src_ev, out_events)
-            elif src_gz.is_file():
-                shutil.copy2(src_gz, tmp_in / "train" / "events.jsonl.gz")
+        _, _, zone_to_slice = load_slices(_input_dir())
+        seen_pairs: set[tuple[int, str]] = set()
+        merged_rows: list[dict[str, Any]] = []
+
+        src_ev = _input_dir() / "train" / "events.jsonl"
+        src_gz = _input_dir() / "train" / "events.jsonl.gz"
+        if src_ev.is_file() or src_gz.is_file():
+            import gzip as _gzip
+            opener = (lambda p: _gzip.open(p, "rt", encoding="utf-8")) if not src_ev.is_file() else (lambda p: p.open("r", encoding="utf-8"))
+            src_path = src_ev if src_ev.is_file() else src_gz
+            with opener(src_path) as rf:
+                for line in rf:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    ev = json.loads(line)
+                    zid = ev.get("zone_id")
+                    ed = ev.get("date")
+                    if isinstance(zid, int) and isinstance(ed, str) and zid in zone_to_slice:
+                        wk = week_monday(date.fromisoformat(ed)).isoformat()
+                        if (zone_to_slice[zid], wk) in val_exclude:
+                            continue
+                        key = (zid, ed)
+                        if key not in seen_pairs:
+                            seen_pairs.add(key)
+                            merged_rows.append(ev)
+
+        for ev in matured_rows:
+            key = (ev["zone_id"], ev["date"])
+            if key not in seen_pairs:
+                seen_pairs.add(key)
+                merged_rows.append(ev)
+
+        with out_events.open("w", encoding="utf-8") as f:
+            for ev in merged_rows:
+                f.write(json.dumps(ev) + "\n")
 
         work_dir.mkdir(parents=True, exist_ok=True)
         env = os.environ.copy()

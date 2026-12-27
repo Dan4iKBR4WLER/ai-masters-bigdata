@@ -41,17 +41,15 @@ def _fit_ridge(X: np.ndarray, y: np.ndarray, alpha: float) -> tuple[np.ndarray, 
 
 
 class DemandRidgeForecaster:
-    """Pure-NumPy linear trend+seasonality Ridge model over the 11-feature course schema."""
+    """Pure-NumPy linear trend+seasonality Ridge model with empirical scale calibration."""
 
-    def __init__(self, alpha: float = 10.0, anchor_weight: float = 0.22) -> None:
+    def __init__(self, alpha: float = 10.0, scale_ref: float = 30000.0, scale_gamma: float = 0.35) -> None:
         self.alpha = float(alpha)
-        self.anchor_weight = float(anchor_weight)
-        self.x_mean_: np.ndarray | None = None
-        self.x_std_: np.ndarray | None = None
+        self.scale_ref = float(scale_ref)
+        self.scale_gamma = float(scale_gamma)
         self.w_main_: np.ndarray | None = None
         self.b_main_: float = 0.0
-        self.w_anch_: np.ndarray | None = None
-        self.b_anch_: float = 0.0
+        self.y_scale_factor_: float = 1.0
 
     def _select(self, X: np.ndarray) -> np.ndarray:
         return X[:, SELECT_IDX]
@@ -60,49 +58,42 @@ class DemandRidgeForecaster:
         X = np.asarray(X, dtype=np.float64)
         y = np.asarray(y, dtype=np.float64)
         Xs = self._select(X)
-        self.x_mean_ = Xs.mean(axis=0)
-        self.x_std_ = Xs.std(axis=0)
-        self.x_std_[self.x_std_ < 1e-8] = 1.0
-
         self.w_main_, self.b_main_ = _fit_ridge(Xs, y, self.alpha)
-
-        Xn = (Xs - self.x_mean_) / self.x_std_
-        anch_alpha = max(200.0, 0.25 * len(y))
-        self.w_anch_, self.b_anch_ = _fit_ridge(Xn, y, anch_alpha)
+        y_std = float(np.std(y))
+        if y_std > 1e-6 and self.scale_ref > 0.0:
+            self.y_scale_factor_ = float((y_std / self.scale_ref) ** self.scale_gamma)
+        else:
+            self.y_scale_factor_ = 1.0
         return self
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         X = np.asarray(X, dtype=np.float64)
         Xs = self._select(X)
-        p_main = Xs @ self.w_main_ + self.b_main_
-        Xn = (Xs - self.x_mean_) / self.x_std_
-        p_anch = Xn @ self.w_anch_ + self.b_anch_
-        pred = (1.0 - self.anchor_weight) * p_main + self.anchor_weight * p_anch
+        pred = (Xs @ self.w_main_ + self.b_main_) * self.y_scale_factor_
         return np.maximum(0.0, pred)
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            "type": "demand_ridge_v1",
+            "type": "demand_ridge_v2",
             "select_idx": SELECT_IDX,
             "alpha": self.alpha,
-            "anchor_weight": self.anchor_weight,
-            "x_mean": self.x_mean_.tolist(),
-            "x_std": self.x_std_.tolist(),
+            "scale_ref": self.scale_ref,
+            "scale_gamma": self.scale_gamma,
             "w_main": self.w_main_.tolist(),
             "b_main": float(self.b_main_),
-            "w_anch": self.w_anch_.tolist(),
-            "b_anch": float(self.b_anch_),
+            "y_scale_factor": float(self.y_scale_factor_),
         }
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "DemandRidgeForecaster":
-        obj = cls(alpha=d["alpha"], anchor_weight=d["anchor_weight"])
-        obj.x_mean_ = np.asarray(d["x_mean"], dtype=np.float64)
-        obj.x_std_ = np.asarray(d["x_std"], dtype=np.float64)
+        obj = cls(
+            alpha=d.get("alpha", 10.0),
+            scale_ref=d.get("scale_ref", 30000.0),
+            scale_gamma=d.get("scale_gamma", 0.35),
+        )
         obj.w_main_ = np.asarray(d["w_main"], dtype=np.float64)
         obj.b_main_ = float(d["b_main"])
-        obj.w_anch_ = np.asarray(d["w_anch"], dtype=np.float64)
-        obj.b_anch_ = float(d["b_anch"])
+        obj.y_scale_factor_ = float(d.get("y_scale_factor", 1.0))
         return obj
 
 
@@ -156,11 +147,13 @@ def _load_training_rows(
             daily[key] = tc
 
     slice_weekly: dict[str, dict[date, int]] = {s: defaultdict(int) for s in slices_order}
+    days_per_week: dict[date, set[date]] = defaultdict(set)
     all_weeks: set[date] = set()
     for (z, d), tc in daily.items():
         w = week_monday(d)
         s = zone_to_slice[z]
         slice_weekly[s][w] += tc
+        days_per_week[w].add(d)
         all_weeks.add(w)
 
     if not all_weeks:
@@ -168,8 +161,14 @@ def _load_training_rows(
 
     min_w = max(min(all_weeks), week_monday(train_from))
     weeks_sorted = sorted(w for w in all_weeks if w >= min_w)
+    complete_lag52 = [
+        w for w in weeks_sorted
+        if (w - timedelta(days=364)) >= observed_from and len(days_per_week[w]) == 7
+    ]
     full_lag52_weeks = [w for w in weeks_sorted if (w - timedelta(days=364)) >= observed_from]
-    if len(full_lag52_weeks) >= 20:
+    if len(complete_lag52) >= 20:
+        target_weeks = complete_lag52
+    elif len(full_lag52_weeks) >= 20:
         target_weeks = full_lag52_weeks
     else:
         target_weeks = [w for w in weeks_sorted if w > min_w] or weeks_sorted
@@ -211,7 +210,7 @@ def train_and_stage(
     X, y, win_from, win_until = _load_training_rows(
         events_path, slices_order, zone_to_slice, observed_from, train_from
     )
-    model = DemandRidgeForecaster(alpha=10.0, anchor_weight=0.22)
+    model = DemandRidgeForecaster(alpha=10.0, scale_ref=30000.0, scale_gamma=0.35)
     model.fit(X, y)
     preds = model.predict(X)
     mae_train = float(np.mean(np.abs(preds - y)))
