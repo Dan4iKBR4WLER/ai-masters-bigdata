@@ -290,11 +290,13 @@ def main() -> int:
     work_dir_env = os.environ.get("HW6_WORK_DIR")
     trigger = os.environ.get("HW6_TRAIN_TRIGGER", "manual")
     publish = os.environ.get("HW6_PUBLISH_DIRECT", "0") == "1"
+    skip_publish = os.environ.get("HW6_SKIP_PUBLISH", "0") == "1"
     if work_dir_env:
         work_dir = Path(work_dir_env)
+        publish = not skip_publish
     else:
         work_dir = model_out / f".work_{os.getpid()}"
-        publish = True
+        publish = not skip_publish
     work_dir.mkdir(parents=True, exist_ok=True)
     res = train_and_stage(
         input_dir=input_dir,
