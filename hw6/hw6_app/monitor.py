@@ -293,6 +293,9 @@ def compute_report_and_alerts(
                 "warning",
                 f"mae={aq['mae']:.2f}>{quality_threshold},n={aq['n']}",
             )
+        elif "quality" in open_kinds:
+            cur.execute("UPDATE hw6_alerts SET status = 'resolved' WHERE kind = 'quality' AND status = 'open'")
+            open_kinds.discard("quality")
 
     conn.commit()
 
