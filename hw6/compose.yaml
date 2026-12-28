@@ -1,39 +1,28 @@
-x-app-env: &app-env
-  HW6_INPUT_DIR: /input
-  HW6_MODEL_OUT: /models
-  HW6_DB: /state/hw6.sqlite
-  HW6_REDIS_URL: redis://redis:6379/0
-  MLFLOW_TRACKING_URI: http://mlflow:5000
-
-x-application: &application
-  image: hw6-application:local
-  build: .
-  restart: on-failure
-  environment:
-    <<: *app-env
-  volumes:
-    - ${HW6_INPUT_DIR:?stage the course input first}:/input:ro
-    - ${HW6_MODELS_DIR:-./models}:/models
-    - application-state:/state
-    - training-input:/training
-  depends_on:
-    redis:
-      condition: service_healthy
-
 services:
   gateway:
-    <<: *application
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: on-failure
     command: ["python", "-m", "forecast6.app", "gateway"]
     environment:
-      <<: *app-env
+      HW6_INPUT_DIR: /input
       HW6_VALIDATION_DIR: /validation
-    ports: ["8080:8080"]
+      HW6_MODEL_OUT: /models
+      HW6_DB: /state/hw6.sqlite
+      HW6_REDIS_URL: redis://redis:6379/0
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    ports:
+      - "127.0.0.1:8080:8080"
     volumes:
-      - ${HW6_INPUT_DIR:?stage the course input first}:/input:ro
-      - ${HW6_VALIDATION_DIR:?stage the validation input first}:/validation:ro
+      - ${HW6_INPUT_DIR:-./data}:/input:ro
+      - ${HW6_VALIDATION_DIR:-./data}:/validation:ro
       - ${HW6_MODELS_DIR:-./models}:/models:ro
       - application-state:/state
       - training-input:/training
+    depends_on:
+      redis:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/live', timeout=2).close()"]
       interval: 3s
@@ -41,8 +30,22 @@ services:
       retries: 5
 
   worker:
-    <<: *application
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: on-failure
     command: ["python", "-m", "forecast6.app", "worker"]
+    environment:
+      HW6_INPUT_DIR: /input
+      HW6_MODEL_OUT: /models
+      HW6_DB: /state/hw6.sqlite
+      HW6_REDIS_URL: redis://redis:6379/0
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ${HW6_INPUT_DIR:-./data}:/input:ro
+      - ${HW6_MODELS_DIR:-./models}:/models
+      - application-state:/state
+      - training-input:/training
     depends_on:
       redis:
         condition: service_healthy
@@ -55,11 +58,23 @@ services:
       retries: 5
 
   model-host:
-    <<: *application
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: on-failure
     command: ["python", "-m", "forecast6.app", "model-host"]
+    environment:
+      HW6_INPUT_DIR: /input
+      HW6_MODEL_OUT: /models
+      HW6_DB: /state/hw6.sqlite
+      HW6_REDIS_URL: redis://redis:6379/0
+      MLFLOW_TRACKING_URI: http://mlflow:5000
     volumes:
-      - ${HW6_INPUT_DIR:?stage the course input first}:/input:ro
+      - ${HW6_INPUT_DIR:-./data}:/input:ro
       - ${HW6_MODELS_DIR:-./models}:/models:ro
+    depends_on:
+      redis:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8099/live', timeout=2).close()"]
       interval: 3s
@@ -69,7 +84,8 @@ services:
   redis:
     image: redis:7.4.2-alpine@sha256:02419de7eddf55aa5bcf49efb74e88fa8d931b4d77c07eff8a6b2144472b6952
     command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
-    volumes: ["redis-state:/data"]
+    volumes:
+      - redis-state:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 2s
@@ -79,7 +95,8 @@ services:
   mlflow:
     image: ghcr.io/mlflow/mlflow:v2.22.0@sha256:191fb7f5390f92ee7f95b3a08a77ce9eb4c01dd2721107ec2460e5ba37a0a97c
     command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", "--backend-store-uri", "sqlite:////tracking/mlflow.db", "--artifacts-destination", "/tracking/artifacts", "--workers", "1"]
-    volumes: ["mlflow-state:/tracking"]
+    volumes:
+      - mlflow-state:/tracking
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=2).close()"]
       interval: 5s
@@ -88,6 +105,9 @@ services:
 
   prometheus:
     image: prom/prometheus:v3.4.2@sha256:3b1d5be5c3eef4f027665ddaa3b1a7de8a58d96a0a6de5dd45629afd267ecaf0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-state:/prometheus
