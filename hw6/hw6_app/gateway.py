@@ -462,8 +462,7 @@ def _run_retrain(conn, trigger: str) -> dict[str, Any]:
 
         out_events = tmp_in / "train" / "events.jsonl"
         _, _, zone_to_slice = load_slices(_input_dir())
-        seen_pairs: set[tuple[int, str]] = set()
-        merged_rows: list[dict[str, Any]] = []
+        merged_by_key: dict[tuple[int, str], dict[str, Any]] = {}
 
         src_ev = _input_dir() / "train" / "events.jsonl"
         src_gz = _input_dir() / "train" / "events.jsonl.gz"
@@ -484,18 +483,14 @@ def _run_retrain(conn, trigger: str) -> dict[str, Any]:
                         if (zone_to_slice[zid], wk) in val_exclude:
                             continue
                         key = (zid, ed)
-                        if key not in seen_pairs:
-                            seen_pairs.add(key)
-                            merged_rows.append(ev)
+                        if key not in merged_by_key:
+                            merged_by_key[key] = ev
 
         for ev in matured_rows:
-            key = (ev["zone_id"], ev["date"])
-            if key not in seen_pairs:
-                seen_pairs.add(key)
-                merged_rows.append(ev)
+            merged_by_key[(ev["zone_id"], ev["date"])] = ev
 
         with out_events.open("w", encoding="utf-8") as f:
-            for ev in merged_rows:
+            for ev in merged_by_key.values():
                 f.write(json.dumps(ev) + "\n")
 
         work_dir.mkdir(parents=True, exist_ok=True)
