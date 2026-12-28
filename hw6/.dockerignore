@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!requirements.lock
+!manifest.json
+!config/
+!config/policy.json
+!forecast6/
+!forecast6/*.py

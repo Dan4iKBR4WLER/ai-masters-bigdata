@@ -1,8 +1,8 @@
 global:
-  scrape_interval: 2s
-  evaluation_interval: 2s
+  scrape_interval: 5s
+  evaluation_interval: 5s
 
 scrape_configs:
   - job_name: hw6-monitor
     static_configs:
-      - targets: ["monitor:8084"]
+      - targets: ["gateway:8080"]

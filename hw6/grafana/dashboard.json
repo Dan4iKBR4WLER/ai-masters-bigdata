@@ -1,14 +1,13 @@
 {
   "uid": "hw6-forecast",
-  "title": "HW6 — Прогноз недельного спроса NYC TLC",
+  "title": "HW6 Weekly Demand Forecasts",
   "tags": [
-    "hw6",
-    "hw6-forecast-v1"
+    "hw6"
   ],
   "timezone": "utc",
   "schemaVersion": 39,
   "version": 1,
-  "refresh": "5s",
+  "refresh": "10s",
   "time": {
     "from": "now-30m",
     "to": "now"
@@ -17,8 +16,7 @@
     {
       "id": 100,
       "type": "timeseries",
-      "title": "Спрос по срезам",
-      "description": "Сохранённые прогнозы по срезам и версиям (сумма, количество, счётчик).",
+      "title": "Mean forecast by slice",
       "datasource": {
         "type": "prometheus",
         "uid": "hw6-prometheus"
@@ -32,21 +30,15 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "hw6_forecast_value_sum",
-          "legendFormat": "sum {{slice}} ({{model_name}}/{{version}})"
-        },
-        {
-          "refId": "B",
-          "expr": "hw6_forecasts_total",
-          "legendFormat": "total {{model_name}}/{{version}}"
+          "expr": "hw6_forecast_value_sum / hw6_forecast_value_count",
+          "legendFormat": "{{slice}} · {{model_name}}/{{version}}"
         }
       ]
     },
     {
       "id": 101,
       "type": "timeseries",
-      "title": "MAE по версиям",
-      "description": "Накопительная MAE зрелых прогнозов по (model_name, version).",
+      "title": "Matured forecast MAE",
       "datasource": {
         "type": "prometheus",
         "uid": "hw6-prometheus"
@@ -61,15 +53,19 @@
         {
           "refId": "A",
           "expr": "hw6_quality_mae",
-          "legendFormat": "MAE {{model_name}}/{{version}}"
+          "legendFormat": "{{model_name}}/{{version}}"
+        },
+        {
+          "refId": "B",
+          "expr": "hw6_quality_threshold",
+          "legendFormat": "Quality threshold"
         }
       ]
     },
     {
       "id": 102,
       "type": "timeseries",
-      "title": "Сдвиг входов",
-      "description": "Half-L1 статистика сдвига фактического спроса (порог 0.20).",
+      "title": "Demand drift (half L1)",
       "datasource": {
         "type": "prometheus",
         "uid": "hw6-prometheus"
@@ -84,15 +80,37 @@
         {
           "refId": "A",
           "expr": "hw6_drift_statistic",
-          "legendFormat": "drift half-L1"
+          "legendFormat": "Half L1"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 0.2
+              }
+            ]
+          },
+          "custom": {
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          }
+        },
+        "overrides": []
+      }
     },
     {
       "id": 103,
       "type": "timeseries",
-      "title": "Здоровье потока",
-      "description": "Неподтверждённые записи в Redis Streams по потокам events и requests.",
+      "title": "Pending stream entries",
       "datasource": {
         "type": "prometheus",
         "uid": "hw6-prometheus"
@@ -107,20 +125,14 @@
         {
           "refId": "A",
           "expr": "hw6_pending",
-          "legendFormat": "pending {{stream}}"
-        },
-        {
-          "refId": "B",
-          "expr": "hw6_events_total",
-          "legendFormat": "events {{kind}}"
+          "legendFormat": "{{stream}}"
         }
       ]
     },
     {
       "id": 104,
       "type": "timeseries",
-      "title": "Открытые алерты",
-      "description": "Число открытых алертов по пяти видам.",
+      "title": "Open alerts",
       "datasource": {
         "type": "prometheus",
         "uid": "hw6-prometheus"
@@ -135,7 +147,7 @@
         {
           "refId": "A",
           "expr": "hw6_alerts_open",
-          "legendFormat": "open {{kind}}"
+          "legendFormat": "{{kind}}"
         }
       ]
     }

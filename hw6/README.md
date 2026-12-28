@@ -1,47 +1,97 @@
-# HW6. Прогноз недельного спроса на такси NYC TLC (`hw6-forecast-v1`)
+# HW6 weekly taxi demand
 
-## Источники данных и календарь
+The service forecasts Monday-to-Sunday pickup demand for the 43 slices in
+`data/slices.json`. The source is NYC TLC yellow taxi trip data, public domain
+under the NYC Open Data terms. The course ships daily zone totals. [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
 
-- **Источник данных:** NYC TLC Trip Record Data (yellow taxi, public domain, https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page), агрегированные суточные события по 43 фиксированным срезам из `data/slices.json`.
-- **Обучающий корпус:** 104 недели `2015-01-05` — `2017-01-01` (52 недели 2015 года и 52 недели 2016 года, включая переходную неделю `2016-12-26`).
-- **Рекомендуемое тестовое окно самопроверки:** 6 недель `2016-09-26` … `2016-10-31` и открытый прокси-сценарий (`data/proxy/`).
-- **Проверочный календарь:** 52 понедельника 2017 года (`2017-01-02` … `2017-12-25`), `observed_until = 2018-01-01`. Параметры модели и календаря выбираются исключительно по разрешённому обучающему корпусу 2015–2016 без использования фактов 2017 года.
+- Training uses the course training corpus from 2015-01-05 through 2017-01-01. The training input excludes the supplied admission weeks.
+- The recommended development holdout is the six weeks from 2016-09-26 through 2016-10-31. The open proxy uses a synthetic year of weekly events and serves as a ranking reference.
+- The course scores the fixed initial version over 52 weeks starting 2017-01-02. Forecasts use earlier weeks as history. Training targets stay before 2017-01-02.
+- The calendar comes from the forecast date, using ISO weeks and Gregorian months. The runtime clock and policy come from the course request.
 
-## Архитектура
+## Run locally
 
-- `gateway` (`127.0.0.1:8080:8080`) — единая публичная HTTP-граница контракта.
-- `stream-worker` — обработчик Redis Streams (`hw6:events`, `hw6:requests`, группа `hw6-workers`), точки остановки, восстановление и конвейер обучения `python -m hw6_app.train`.
-- `model-host` — запуск отдельного адресуемого HTTP-компонента на каждую версию из `models/` (`host:port`, публикуется в `GET /model/components`).
-- `monitor` — отчёт `/monitor/report`, пять видов алертов, `/metrics` для Prometheus.
-- `postgres`, `redis`, `mlflow`, `prometheus`, `grafana` — хранение, транспорт, трекинг и наблюдаемость.
-
-## Запуск и проверка
-
-Подготовка stage-каталогов и запуск (из `hw6/`):
+Run from `hw6/`. Choose a fresh stage directory and a separate model directory
+when running several copies of the assignment.
 
 ```sh
-sh data/tools/stage_input.sh /tmp/hw6-stage
-export HW6_INPUT_DIR=/tmp/hw6-stage/input HW6_VALIDATION_DIR=/tmp/hw6-stage/validation
+stage=$(mktemp -d)
+sh data/tools/stage_input.sh "$stage"
+export HW6_INPUT_DIR="$stage/input" HW6_VALIDATION_DIR="$stage/validation"
+export HW6_MODELS_DIR="$stage/models"
+mkdir "$HW6_MODELS_DIR"
 docker compose up -d --build
+docker compose exec -T redis redis-cli XINFO GROUPS hw6:events
+docker compose exec -T redis redis-cli XINFO GROUPS hw6:requests
+docker compose exec -T worker python3 -m forecast6.train publish-initial
 ```
 
-Обучение начальной модели и активация:
+Wait for MLflow to be healthy before publishing the initial model. The last
+command trains in a temporary directory, validates the bundle, moves it into
+the model directory, and registers the completed run in MLflow. Use the
+returned model name and version for initial activation.
 
 ```sh
-docker compose run --rm --no-deps -T \
-  -e HW6_INPUT_DIR=/input -e HW6_MODEL_OUT=/models -e HW6_WORK_DIR=/models/.work_init \
-  --entrypoint sh stream-worker -c "python -m hw6_app.train"
-
-curl -s -X POST [http://127.0.0.1:8080/admin/activate](http://127.0.0.1:8080/admin/activate) \
-  -H 'Content-Type: application/json' \
-  -d '{"model_name":"demand-ridge","model_version":"1","activation_id":"a-local-1","initial":true}'
-
-curl -s [http://127.0.0.1:8080/health](http://127.0.0.1:8080/health)
+curl -fsS -X POST localhost:8080/admin/activate -H 'Content-Type: application/json' \
+  -d '{"model_name":"weekly-ridge","model_version":"1","activation_id":"initial-1","initial":true}'
+curl -fsS localhost:8080/health
 ```
 
-Статическая проверка и самопроверка runbook (из корня репозитория):
+For fixture scenarios, copy the version directories from
+`"$HW6_INPUT_DIR/candidates/"` into `"$HW6_MODELS_DIR"`. Activate the fixture
+listed in the course candidate manifest using `POST /admin/activate` without
+an evaluation ID. See [the open scenarios](data/SCENARIOS.md) for payloads and
+the boundary wait. For a clean scenario reset, stop the stack with
+`docker compose down -v` and use a fresh model directory. For restart
+scenarios, keep the volumes and model directory and restart only the named
+service. Remove the per-run stage directory when finished with it.
+
+`python3 -m forecast6.train` stages one bundle in `HW6_WORK_DIR` (by default,
+a temporary directory under `HW6_MODEL_OUT`), verifies it and atomically
+publishes the version in `HW6_MODEL_OUT`. Online retraining supplies a work
+directory and sets `HW6_STAGE_ONLY=1`: the worker verifies the bundle and
+finishes the MLflow run before publishing. The gateway compares the candidate
+with the active model through their prediction ports. Admission does not activate it.
+
+## Runtime
+
+The gateway, worker, and model host share one Python image. The gateway
+handles service operations and exposes Prometheus metrics. The worker
+consumes the two Redis streams independently. Its trainer endpoint reads a
+filtered, read-only-as-input snapshot prepared by the gateway. The
+validation file is mounted on the gateway. A model host listener serves each
+version on its own port. `GET /model/components` resolves the current
+addresses.
+
+SQLite transactions serialize updates to the weekly totals, release state,
+batch assignments, and results. The worker records an outcome before it
+acknowledges the Redis entry. On restart it reclaims pending entries and
+resumes from the journal. Prediction retries reuse the saved feature
+vector and version. A blocked model port leaves its jobs pending while the
+event stream continues.
+
+Only the gateway is published. Compose healthchecks check service liveness.
+Gateway `GET /health` also requires consumer groups and a loaded active
+version. To inspect observability from inside the stack:
 
 ```sh
-sh check.sh HW6
-python3 hw6/data/runbook/selfcheck.py hw6/runbook.md
+docker compose exec -T prometheus wget -qO- http://127.0.0.1:9090/api/v1/targets
+docker compose exec -T grafana wget -qO- http://127.0.0.1:3000/api/dashboards/uid/hw6-forecast
+curl -fsS localhost:8080/monitor/report
 ```
+
+For operational procedures use [the runbook](runbook.md). From the repository
+root, `sh check.sh HW6` checks the submission tree. Run the offline regression
+tests from `hw6/` with `python3 -m unittest discover -s tests -v`. The open
+scenarios exercise the running stack, and the course scores the held-out corpus.
+
+## Model
+
+The trained ridge model pools a level forecast across slices using recent
+demand and the same week a year earlier. The level coefficient uses fixed
+units of 100,000 trips and a regularization correction at a reference
+weekly volume of approximately 67,000 trips. Five fitted corrections
+capture lag disagreement, annual trend, and calendar seasonality. When
+annual lag is unavailable the model uses recent demand for the seasonal
+level. Initial training selects covered weeks with observed annual and
+short lags so a gap in the input corpus cannot become a zero-demand target.
