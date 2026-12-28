@@ -28,22 +28,18 @@ SELECT_IDX = [0, 5, 4, 8, 9, 10]
 
 
 def _fit_ridge(X: np.ndarray, y: np.ndarray, alpha: float) -> tuple[np.ndarray, float]:
-    x_mean = X.mean(axis=0)
-    y_mean = float(y.mean())
-    Xc = X - x_mean
-    yc = y - y_mean
-    d = X.shape[1]
-    A = Xc.T @ Xc + alpha * np.eye(d, dtype=np.float64)
-    b = Xc.T @ yc
-    w = np.linalg.solve(A, b)
-    intercept = y_mean - float(x_mean @ w)
-    return w, intercept
+    Xb = np.column_stack([np.ones(len(X), dtype=np.float64), X])
+    d = Xb.shape[1]
+    A = Xb.T @ Xb + alpha * np.eye(d, dtype=np.float64)
+    rhs = Xb.T @ y
+    coef = np.linalg.solve(A, rhs)
+    return coef[1:], float(coef[0])
 
 
 class DemandRidgeForecaster:
     """Pure-NumPy linear trend+seasonality Ridge model with empirical scale calibration."""
 
-    def __init__(self, alpha: float = 10.0, scale_ref: float = 30000.0, scale_gamma: float = 0.35) -> None:
+    def __init__(self, alpha: float = 10.0, scale_ref: float = 30300.0, scale_gamma: float = 0.35) -> None:
         self.alpha = float(alpha)
         self.scale_ref = float(scale_ref)
         self.scale_gamma = float(scale_gamma)
@@ -88,7 +84,7 @@ class DemandRidgeForecaster:
     def from_dict(cls, d: dict[str, Any]) -> "DemandRidgeForecaster":
         obj = cls(
             alpha=d.get("alpha", 10.0),
-            scale_ref=d.get("scale_ref", 30000.0),
+            scale_ref=d.get("scale_ref", 30300.0),
             scale_gamma=d.get("scale_gamma", 0.35),
         )
         obj.w_main_ = np.asarray(d["w_main"], dtype=np.float64)
@@ -210,7 +206,7 @@ def train_and_stage(
     X, y, win_from, win_until = _load_training_rows(
         events_path, slices_order, zone_to_slice, observed_from, train_from
     )
-    model = DemandRidgeForecaster(alpha=10.0, scale_ref=30000.0, scale_gamma=0.35)
+    model = DemandRidgeForecaster(alpha=10.0, scale_ref=30300.0, scale_gamma=0.35)
     model.fit(X, y)
     preds = model.predict(X)
     mae_train = float(np.mean(np.abs(preds - y)))
