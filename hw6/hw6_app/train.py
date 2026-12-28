@@ -37,9 +37,9 @@ def _fit_ridge(X: np.ndarray, y: np.ndarray, alpha: float) -> tuple[np.ndarray, 
 
 
 class DemandRidgeForecaster:
-    """Pure-NumPy scale-invariant lag+seasonality Ridge model (no trend extrapolation)."""
+    """Pure-NumPy lag+seasonality Ridge model (no trend) with empirical scale calibration."""
 
-    def __init__(self, alpha: float = 100.0, scale_ref: float = 0.0, scale_gamma: float = 0.0) -> None:
+    def __init__(self, alpha: float = 100.0, scale_ref: float = 30300.0, scale_gamma: float = 0.35) -> None:
         self.alpha = float(alpha)
         self.scale_ref = float(scale_ref)
         self.scale_gamma = float(scale_gamma)
@@ -55,7 +55,11 @@ class DemandRidgeForecaster:
         y = np.asarray(y, dtype=np.float64)
         Xs = self._select(X)
         self.w_main_, self.b_main_ = _fit_ridge(Xs, y, self.alpha)
-        self.y_scale_factor_ = 1.0
+        y_std = float(np.std(y))
+        if y_std > 1e-6 and self.scale_ref > 0.0:
+            self.y_scale_factor_ = float((y_std / self.scale_ref) ** self.scale_gamma)
+        else:
+            self.y_scale_factor_ = 1.0
         return self
 
     def predict(self, X: np.ndarray) -> np.ndarray:
@@ -202,7 +206,7 @@ def train_and_stage(
     X, y, win_from, win_until = _load_training_rows(
         events_path, slices_order, zone_to_slice, observed_from, train_from
     )
-    model = DemandRidgeForecaster(alpha=100.0)
+    model = DemandRidgeForecaster(alpha=100.0, scale_ref=30300.0, scale_gamma=0.35)
     model.fit(X, y)
     preds = model.predict(X)
     mae_train = float(np.mean(np.abs(preds - y)))
