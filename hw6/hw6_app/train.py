@@ -28,11 +28,12 @@ SELECT_IDX = [0, 4, 5, 6, 7, 8, 9]
 
 
 def _fit_ridge(X: np.ndarray, y: np.ndarray, alpha: float) -> tuple[np.ndarray, float]:
-    d = X.shape[1]
-    A = X.T @ X + alpha * np.eye(d, dtype=np.float64)
-    rhs = X.T @ y
+    Xb = np.column_stack([np.ones(len(X), dtype=np.float64), X])
+    d = Xb.shape[1]
+    A = Xb.T @ Xb + alpha * np.eye(d, dtype=np.float64)
+    rhs = Xb.T @ y
     coef = np.linalg.solve(A, rhs)
-    return coef, 0.0
+    return coef[1:], float(coef[0])
 
 
 class DemandRidgeForecaster:
